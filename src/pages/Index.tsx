@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ArrowRight, Plus, Minus } from "lucide-react";
 import { books } from "@/data/books";
 import { records } from "@/data/records";
@@ -10,12 +10,8 @@ import { VibesBody } from "@/content/words/VibesBody";
 import { SleevesBody } from "@/content/words/SleevesBody";
 import { ClaudeBody } from "@/content/words/ClaudeBody";
 import { Row } from "@/components/Row";
-import monteCarloWritesScreen from "@/assets/montecarlo/mcd-writes.png";
-import monteCarloWriteScreen from "@/assets/montecarlo/mcd-write.png";
-import monteCarloIntegrationsScreen from "@/assets/montecarlo/mcd-addint.png";
-import taniumAssetScreen from "@/assets/tanium/tanium-asset-vendor.png";
-import taniumAssuranceScreen from "@/assets/tanium/tanium-assurance-findings.png";
-import taniumDiscoverScreen from "@/assets/tanium/tanium-discover-interfaces.png";
+import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
+import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
 import {
   Table,
   TableBody,
@@ -112,51 +108,21 @@ function FeaturedProject({
   title,
   blurb,
   to,
-  images,
+  image,
+  imageAlt,
 }: {
   title: string;
   blurb: string;
   to: string;
-  images: { src: string; alt: string }[];
+  image: string;
+  imageAlt: string;
 }) {
-  const [activeImage, setActiveImage] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const paused = hovered || focused;
-
-  useEffect(() => {
-    if (paused || reduceMotion || images.length < 2) return;
-    const interval = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % images.length);
-    }, 5000);
-    return () => window.clearInterval(interval);
-  }, [images.length, paused, reduceMotion]);
-
   return (
     <Link
       to={to}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
       className="link-motion group block min-w-0 p-5 md:p-10 transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
     >
-      <div className="relative aspect-[8/5] overflow-hidden rounded-none border border-border/40">
-        {images.map((image, index) => (
-          <motion.img
-            key={image.src}
-            src={image.src}
-            alt={index === activeImage ? image.alt : ""}
-            aria-hidden={index !== activeImage}
-            loading={index === 0 ? "eager" : "lazy"}
-            initial={false}
-            animate={{ opacity: index === activeImage ? 1 : 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}
-            className="absolute inset-0 h-full w-full object-contain"
-          />
-        ))}
-      </div>
+      <img src={image} alt={imageAlt} className="w-full aspect-[8/5] object-contain rounded-none border border-border/40" />
       <h3 className="mt-5 text-lg font-medium tracking-tight text-foreground">
         {title}
       </h3>
@@ -177,39 +143,15 @@ const FEATURED = [
   {
     company: "Monte Carlo AI",
     to: "/work/montecarlo",
-    images: [
-      {
-        src: monteCarloWritesScreen,
-        alt: "Monte Carlo write queries dashboard with credit usage and performance trends",
-      },
-      {
-        src: monteCarloWriteScreen,
-        alt: "Monte Carlo query detail with an observability agent explaining performance",
-      },
-      {
-        src: monteCarloIntegrationsScreen,
-        alt: "Monte Carlo integration catalog with data warehouse and orchestration connections",
-      },
-    ],
+    image: monteCarloScreen,
+    imageAlt: "Monte Carlo write queries dashboard with credit usage and performance trends",
     blurb: "Agent trust platform. Founding designer, now Head of Design.",
   },
   {
     company: "Tanium",
     to: "/work/tanium",
-    images: [
-      {
-        src: taniumAssetScreen,
-        alt: "Tanium Asset Adobe software inventory with installation counts and usage charts",
-      },
-      {
-        src: taniumAssuranceScreen,
-        alt: "Tanium Assurance findings with MITRE ATT&CK coverage and priority issues",
-      },
-      {
-        src: taniumDiscoverScreen,
-        alt: "Tanium Discover interfaces with endpoint investigation results",
-      },
-    ],
+    image: taniumScreen,
+    imageAlt: "Tanium Asset Adobe software inventory with installation counts and usage charts",
     blurb:
       "Unified endpoint management and cybersecurity platform. Senior IC across five products.",
   },
@@ -245,7 +187,7 @@ export default function Index() {
       >
         <div className="-mx-5 md:-mx-10 grid grid-cols-1 md:grid-cols-2 gap-0">
           {FEATURED.map((f) => (
-            <FeaturedProject key={f.company} title={f.company} blurb={f.blurb} to={f.to} images={f.images} />
+            <FeaturedProject key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} imageAlt={f.imageAlt} />
           ))}
         </div>
 
