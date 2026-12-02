@@ -5143,5 +5143,11 @@ export const records: Record[] = [
     artist: "Neil Young",
     album: "Second Song",
   },
+  {
+    id: 860,
+    year: 2003,
+    artist: "Brightblack Morning Light",
+    album: "Ala.Cali.Tucky",
+  },
 ];
 
