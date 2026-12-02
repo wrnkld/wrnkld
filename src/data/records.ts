@@ -5137,5 +5137,11 @@ export const records: Record[] = [
     artist: "White Fence",
     album: "Orange",
   },
+  {
+    id: 859,
+    year: 2026,
+    artist: "Neil Young",
+    album: "Second Song",
+  },
 ];
 
