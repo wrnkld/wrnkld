@@ -37,7 +37,7 @@ export default function Books() {
   return (
     <DetailLayout title="Books">
       <p className="lead">
-        I started tracking the books I read. Recs in pink.
+        I started tracking the books I read. Recs in raspberry.
       </p>
 
       <CollectionSearch
