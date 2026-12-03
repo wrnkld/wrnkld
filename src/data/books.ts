@@ -3219,7 +3219,7 @@ export const books: Book[] = [
     title: "Stag Dance",
     author: "Torrey Peters",
     year: 2025,
-    recommended: false,
+    recommended: true,
   },
   {
     id: 461,
