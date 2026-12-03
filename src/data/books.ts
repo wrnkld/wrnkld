@@ -3212,7 +3212,7 @@ export const books: Book[] = [
     title: "A Manual for Cleaning Women",
     author: "Lucia Berlin",
     year: 2015,
-    recommended: false,
+    recommended: true,
   },
   {
     id: 460,
