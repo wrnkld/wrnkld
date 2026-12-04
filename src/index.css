@@ -235,7 +235,7 @@
     flex-direction: column;
     gap: 0.25rem;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .home-grid {
       display: grid;
       grid-template-columns: var(--home-col-1) minmax(0, 1fr) var(--home-col-3);
@@ -247,7 +247,7 @@
 
   /* Table columns that land on the same x as .home-grid's: the outer gutter and
      one gap are folded into the column boxes, so cell text lines up exactly. */
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .home-list-col-1 { width: calc(2.5rem + var(--home-col-1) + var(--home-grid-gap)); }
     .home-list-col-3 { width: calc(2.5rem + var(--home-col-3)); }
   }

@@ -40,13 +40,13 @@ function Band({
   return (
     <section>
       <div className="max-w-6xl mx-auto px-6">
-        <div className="px-5 md:px-10 home-section-gap home-heading-gap flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <div className="px-5 sm:px-10 home-section-gap home-heading-gap flex flex-wrap items-baseline gap-x-4 gap-y-2">
           <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"} max-w-3xl`}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
         </div>
-        {children && <div className="px-5 md:px-10">{children}</div>}
+        {children && <div className="px-5 sm:px-10">{children}</div>}
       </div>
     </section>
   );
@@ -67,7 +67,7 @@ function ProjectRow({
   image?: string;
 }) {
   const cls =
-    "link-motion group block px-5 md:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
+    "link-motion group block px-5 sm:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
   const inner = (
     <div className="home-grid">
       <span className="company-name text-foreground">{title}</span>
@@ -121,9 +121,9 @@ export default function Index() {
   return (
     <div className="homepage relative z-10 min-h-screen text-foreground">
       {/* header */}
-      <div className="pt-16 md:pt-24">
+      <div className="pt-16 sm:pt-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="px-5 md:px-10 py-4">
+          <div className="px-5 sm:px-10 py-4">
             <span className="text-lg font-medium tracking-tight">Matthew Stevens</span>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function Index() {
       />
 
       <Band kicker="Selected work" headline="Selected work">
-        <div className="-mx-5 md:-mx-10">
+        <div className="-mx-5 sm:-mx-10">
           {FEATURED.map((f) => (
             <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
           ))}
@@ -146,7 +146,7 @@ export default function Index() {
         kicker="02 — Independent projects"
         headline="Things I've built"
       >
-        <div className="-mx-5 md:-mx-10">
+        <div className="-mx-5 sm:-mx-10">
           <ProjectRow
             title="StudyDrop"
             blurb="Surveys, card sorting, and usability testing."
@@ -161,9 +161,9 @@ export default function Index() {
       </Band>
 
       <Band kicker="03 — Experience" headline="Experience">
-        <div className="-mx-5 md:-mx-10 border-t border-border/70">
+        <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {experience.slice(0, 3).map((j) => (
-            <Row key={j.company} className="md:px-10 home-grid">
+            <Row key={j.company} className="sm:px-10 home-grid">
               <span className="company-name text-foreground">{j.company}</span>
               <span className="text-muted-foreground">{j.role}</span>
               <span className="text-muted-foreground tabular-nums">{j.years}</span>
@@ -196,7 +196,7 @@ export default function Index() {
       </Band>
 
       <Band kicker="05 — Words from January 2026" headline="Design and AI" date="January 2026">
-        <div className="-mx-5 md:-mx-10 border-t border-border/70">
+        <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
             <WordRow key={w.title} {...w} />
           ))}
@@ -204,7 +204,7 @@ export default function Index() {
       </Band>
 
       <div className="max-w-6xl mx-auto px-6">
-        <div className="px-5 md:px-10 home-section-gap pb-16 md:pb-24 flex items-baseline justify-between gap-4">
+        <div className="px-5 sm:px-10 home-section-gap pb-16 sm:pb-24 flex items-baseline justify-between gap-4">
           <a
             href="mailto:hello@wrnkld.tv"
             className="text-lg font-medium tracking-tight text-link hover:text-link-hover transition-colors duration-200"
@@ -228,7 +228,7 @@ function ListColumn({
 }) {
   return (
     <div>
-      <ul className="md:hidden -mx-5 border-y border-border/70">
+      <ul className="sm:hidden -mx-5 border-y border-border/70">
         {rows.map((row) => (
           <li key={row.id} className="px-5 py-3 border-b border-border/70 last:border-b-0">
             <div className="text-foreground">{row.secondary}</div>
@@ -236,7 +236,7 @@ function ListColumn({
           </li>
         ))}
       </ul>
-      <div className="hidden md:block -mx-10 border-y border-border/70 overflow-hidden table-gutter">
+      <div className="hidden sm:block -mx-10 border-y border-border/70 overflow-hidden table-gutter">
         <Table className="table-fixed">
           <colgroup>
             <col className="home-list-col-1" />
@@ -249,9 +249,9 @@ function ListColumn({
                 key={row.id}
                 className="border-b border-border/70 transition-colors surface-tint-hover"
               >
-                <TableCell className="text-muted-foreground md:pr-0">{row.primary}</TableCell>
-                <TableCell className="text-foreground md:pl-0 md:pr-8">{row.secondary}</TableCell>
-                <TableCell className="text-muted-foreground tabular-nums text-right hidden md:table-cell md:pl-0">{row.meta}</TableCell>
+                <TableCell className="text-muted-foreground sm:pr-0">{row.primary}</TableCell>
+                <TableCell className="text-foreground sm:pl-0 sm:pr-8">{row.secondary}</TableCell>
+                <TableCell className="text-muted-foreground tabular-nums text-right hidden sm:table-cell sm:pl-0">{row.meta}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -284,7 +284,7 @@ function WordRow({
     <div className="border-b border-border/70">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-5 md:px-10 py-4 text-base flex items-baseline justify-between gap-4 transition-colors surface-tint-hover"
+        className="w-full text-left px-5 sm:px-10 py-4 text-base flex items-baseline justify-between gap-4 transition-colors surface-tint-hover"
       >
         <span className="text-foreground">{title}</span>
         <AnimatePresence mode="wait" initial={false}>
@@ -308,7 +308,7 @@ function WordRow({
             transition={{ duration: 0.25, ease: "easeOut" }}
             style={{ overflow: "hidden" }}
           >
-            <div className="px-5 md:px-10 pb-10 pt-2">
+            <div className="px-5 sm:px-10 pb-10 pt-2">
               <Body />
             </div>
           </motion.div>
