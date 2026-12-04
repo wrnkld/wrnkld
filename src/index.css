@@ -44,6 +44,10 @@
     --home-col-1: 14rem;
     --home-col-3: 7rem;
     --home-grid-gap: 2rem;
+    /* Essay footnotes: a fixed narrow rail beside the prose, reverse of the
+       homepage Experience grid (wide content left, short column right). */
+    --essay-notes-col: 16rem;
+    --essay-notes-gap: 3rem;
 
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body:    'Inter', system-ui, sans-serif;
@@ -256,6 +260,22 @@
   @media (min-width: 640px) {
     .home-list-col-1 { width: calc(2.5rem + var(--home-col-1) + var(--home-grid-gap)); }
     .home-list-col-3 { width: calc(2.5rem + var(--home-col-3)); }
+  }
+
+  /* Essay layout: prose fills the left, footnotes sit in the narrow right rail.
+     Below 1024px the rail drops under the prose, so the text keeps its measure. */
+  .essay-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .essay-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--essay-notes-col);
+      column-gap: var(--essay-notes-gap);
+      align-items: end;
+    }
   }
 
   /* Case-study media and tables reach past the container gutter on wide screens. */

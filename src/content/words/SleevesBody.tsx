@@ -1,12 +1,22 @@
 
 
+import { EssayLayout } from "@/components/EssayLayout";
+
 function FootnoteRef({ number }: { number: number }) {
   return <sup className="text-muted-foreground">{number}</sup>;
 }
 
 export function SleevesBody() {
   return (
-    <article className="text-body space-y-6">
+    <EssayLayout
+      footnotes={
+        <>
+          <p><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=gPNdFHSLAeI</a></p>
+          <p><sup>2</sup> Less cursing, less ALL CAPS</p>
+          <p><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=RFZZEpNKjg0</a></p>
+        </>
+      }
+    >
         <p>
           You can't really quibble with Pt 1 — it's basically my life story. You could 
           nitpick Pt 2, especially when I admit I haven't explored Figma Make. But Pt 3 
@@ -85,12 +95,6 @@ export function SleevesBody() {
           I learned a lot building it.
         </p>
 
-        <hr className="-mx-5 border-t border-border/70" />
-        <div className="text-base text-muted-foreground space-y-2">
-          <p><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=gPNdFHSLAeI</a></p>
-          <p><sup>2</sup> Less cursing, less ALL CAPS</p>
-          <p><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=RFZZEpNKjg0</a></p>
-        </div>
-      </article>
+    </EssayLayout>
   );
 }

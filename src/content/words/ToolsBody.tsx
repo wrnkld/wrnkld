@@ -1,12 +1,23 @@
 
 
+import { EssayLayout } from "@/components/EssayLayout";
+
 function FootnoteRef({ number }: { number: number }) {
   return <sup className="text-muted-foreground">{number}</sup>;
 }
 
 export function ToolsBody() {
   return (
-    <article className="text-body space-y-6">
+    <EssayLayout
+      footnotes={
+        <>
+          <p><sup>1</sup> Psychology major = no ragrets</p>
+          <p><sup>2</sup> Shout out Josh Hart</p>
+          <p><sup>3</sup> Expression Blend somehow more complicated than Photoshop</p>
+          <p><sup>4</sup> Maybe slightly less</p>
+        </>
+      }
+    >
         <p>
           Every time I log into LinkedIn, a product designer is sharing how they took 
           their MCP server, plugged it into Perplexity, and generated design tokens 
@@ -75,13 +86,6 @@ export function ToolsBody() {
           So, can AI help do that? I'll get into that in Pt 2.
         </p>
 
-        <hr className="-mx-5 border-t border-border/70" />
-        <div className="text-base text-muted-foreground space-y-2">
-          <p><sup>1</sup> Psychology major = no ragrets</p>
-          <p><sup>2</sup> Shout out Josh Hart</p>
-          <p><sup>3</sup> Expression Blend somehow more complicated than Photoshop</p>
-          <p><sup>4</sup> Maybe slightly less</p>
-        </div>
-      </article>
+    </EssayLayout>
   );
 }

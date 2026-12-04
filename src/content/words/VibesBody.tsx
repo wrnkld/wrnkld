@@ -1,7 +1,9 @@
 
+import { EssayLayout } from "@/components/EssayLayout";
+
 export function VibesBody() {
   return (
-    <article className="text-body space-y-6">
+    <EssayLayout>
         <p>
           Pt 1 was probably too much information about my history with design 
           tools. Pt 2 is simpler: it's about all the new stuff.
@@ -53,6 +55,6 @@ export function VibesBody() {
           Whatever happens, I still wanted to try building something real 
           from scratch—on my own, mistakes and all (Pt 3 soon).
         </p>
-      </article>
+    </EssayLayout>
   );
 }

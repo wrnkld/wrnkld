@@ -1,7 +1,9 @@
 
+import { EssayLayout } from "@/components/EssayLayout";
+
 export function ClaudeBody() {
   return (
-    <article className="text-body space-y-6">
+    <EssayLayout>
         <p>One more quick update on design and AI.</p>
 
         <p>
@@ -48,6 +50,6 @@ export function ClaudeBody() {
         </p>
 
         <p>Sorry if this is, in fact, a think piece.</p>
-      </article>
+    </EssayLayout>
   );
 }
