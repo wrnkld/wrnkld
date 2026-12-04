@@ -274,7 +274,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) var(--essay-notes-col);
       column-gap: var(--essay-notes-gap);
-      align-items: end;
+      align-items: start;
     }
   }
 
@@ -307,3 +307,6 @@
 .sankey-manual { color: hsl(var(--sankey-manual)); }
 .sankey-automatic { color: hsl(var(--sankey-automatic)); }
 
+@media (min-width: 1024px) {
+  .essay-notes { position: relative; }
+}

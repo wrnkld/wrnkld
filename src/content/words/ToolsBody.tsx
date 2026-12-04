@@ -3,7 +3,7 @@
 import { EssayLayout } from "@/components/EssayLayout";
 
 function FootnoteRef({ number }: { number: number }) {
-  return <sup className="text-muted-foreground">{number}</sup>;
+  return <sup data-note={number} className="text-muted-foreground">{number}</sup>;
 }
 
 export function ToolsBody() {
@@ -11,10 +11,10 @@ export function ToolsBody() {
     <EssayLayout
       footnotes={
         <>
-          <p><sup>1</sup> Psychology major = no ragrets</p>
-          <p><sup>2</sup> Shout out Josh Hart</p>
-          <p><sup>3</sup> Expression Blend somehow more complicated than Photoshop</p>
-          <p><sup>4</sup> Maybe slightly less</p>
+          <p data-note-for="1"><sup>1</sup> Psychology major = no ragrets</p>
+          <p data-note-for="2"><sup>2</sup> Shout out Josh Hart</p>
+          <p data-note-for="3"><sup>3</sup> Expression Blend somehow more complicated than Photoshop</p>
+          <p data-note-for="4"><sup>4</sup> Maybe slightly less</p>
         </>
       }
     >

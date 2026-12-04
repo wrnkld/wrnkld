@@ -3,7 +3,7 @@
 import { EssayLayout } from "@/components/EssayLayout";
 
 function FootnoteRef({ number }: { number: number }) {
-  return <sup className="text-muted-foreground">{number}</sup>;
+  return <sup data-note={number} className="text-muted-foreground">{number}</sup>;
 }
 
 export function SleevesBody() {
@@ -11,9 +11,9 @@ export function SleevesBody() {
     <EssayLayout
       footnotes={
         <>
-          <p><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=gPNdFHSLAeI</a></p>
-          <p><sup>2</sup> Less cursing, less ALL CAPS</p>
-          <p><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=RFZZEpNKjg0</a></p>
+          <p data-note-for="1"><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=gPNdFHSLAeI</a></p>
+          <p data-note-for="2"><sup>2</sup> Less cursing, less ALL CAPS</p>
+          <p data-note-for="3"><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=RFZZEpNKjg0</a></p>
         </>
       }
     >
