@@ -67,7 +67,7 @@ function ProjectRow({
   image?: string;
 }) {
   const cls =
-    "link-motion group block px-5 sm:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
+    "link-motion group block border-b border-border/70 px-5 sm:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
   const inner = (
     <div className="home-grid">
       <span className="company-name text-foreground">{title}</span>
@@ -135,7 +135,7 @@ export default function Index() {
       />
 
       <Band kicker="Selected work" headline="Selected work">
-        <div className="-mx-5 sm:-mx-10">
+        <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {FEATURED.map((f) => (
             <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
           ))}
@@ -146,7 +146,7 @@ export default function Index() {
         kicker="02 — Independent projects"
         headline="Things I've built"
       >
-        <div className="-mx-5 sm:-mx-10">
+        <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           <ProjectRow
             title="StudyDrop"
             blurb="Surveys, card sorting, and usability testing."
