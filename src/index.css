@@ -39,6 +39,11 @@
     --reading-width: 34rem;
     --home-section-gap: 3.5rem;
     --home-heading-gap: 1.25rem;
+    /* One three-column rhythm for every homepage list section: fixed outer
+       columns so content length never shifts the middle one. */
+    --home-col-1: 12rem;
+    --home-col-3: 7rem;
+    --home-grid-gap: 2rem;
 
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body:    'Inter', system-ui, sans-serif;
@@ -216,11 +221,37 @@
     letter-spacing: 0;
   }
   .company-name { font-weight: 400; letter-spacing: 0; }
+  /* Section headings sit one step down from the content they introduce. */
+  .homepage .heading-section { color: hsl(var(--muted-foreground)); }
   /* Homepage rhythm: one gap between sections, one between heading and content. */
   .home-section-gap { padding-top: var(--home-section-gap); }
   .home-heading-gap { padding-bottom: var(--home-heading-gap); }
   .home-link-gap { padding-top: 1rem; }
   .reading { max-width: var(--reading-width); }
+
+  /* Shared homepage grid: stacked on phones, three fixed columns on desktop. */
+  .home-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  @media (min-width: 768px) {
+    .home-grid {
+      display: grid;
+      grid-template-columns: var(--home-col-1) minmax(0, 1fr) var(--home-col-3);
+      column-gap: var(--home-grid-gap);
+      align-items: start;
+    }
+    .home-grid > :last-child { justify-self: end; }
+  }
+
+  /* Table columns that land on the same x as .home-grid's: the outer gutter and
+     one gap are folded into the column boxes, so cell text lines up exactly. */
+  .home-list-col-3 { width: 0; }
+  @media (min-width: 768px) {
+    .home-list-col-1 { width: calc(2.5rem + var(--home-col-1) + var(--home-grid-gap)); }
+    .home-list-col-3 { width: calc(2.5rem + var(--home-col-3)); }
+  }
 
   /* Case-study media and tables reach past the container gutter on wide screens. */
   @media (min-width: 1280px) {

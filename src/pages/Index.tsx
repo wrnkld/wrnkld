@@ -69,10 +69,10 @@ function ProjectRow({
   const cls =
     "link-motion group block px-5 md:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
   const inner = (
-    <div className="flex flex-col gap-1 md:grid md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-start md:gap-8">
+    <div className="home-grid">
       <span className="company-name text-foreground">{title}</span>
       <span className="text-muted-foreground">{blurb}</span>
-      <span className="inline-flex items-center gap-1 md:justify-end text-link group-hover:text-link-hover transition-colors duration-200">
+      <span className="inline-flex items-center gap-1 text-link group-hover:text-link-hover transition-colors duration-200">
         {href ? <>Visit <ArrowUpRight className="link-arrow link-arrow-external h-4 w-4" /></> : <>Case study <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" /></>}
       </span>
     </div>
@@ -101,7 +101,7 @@ const FEATURED = [
     image: taniumScreen,
     imageAlt: "Tanium Asset Adobe software inventory with installation counts and usage charts",
     blurb:
-      "Unified endpoint management and cybersecurity platform. Senior IC across five products.",
+      "Enterprise cybersecurity. Senior IC across five products.",
   },
 ];
 
@@ -149,12 +149,12 @@ export default function Index() {
         <div className="-mx-5 md:-mx-10">
           <ProjectRow
             title="StudyDrop"
-            blurb="UX research without the friction. Surveys, card sorting, tree testing, and first-click testing."
+            blurb="Surveys, card sorting, and usability testing."
             href="https://studydrop.app"
           />
           <ProjectRow
             title="Sleeves"
-            blurb="Track albums, make lists, and follow friends. Built with React, Supabase, and Vercel."
+            blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
           />
         </div>
@@ -163,10 +163,10 @@ export default function Index() {
       <Band kicker="03 — Experience" headline="Experience">
         <div className="-mx-5 md:-mx-10 border-t border-border/70">
           {experience.slice(0, 3).map((j) => (
-            <Row key={j.company} className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
+            <Row key={j.company} className="md:px-10 home-grid">
               <span className="company-name text-foreground">{j.company}</span>
               <span className="text-muted-foreground">{j.role}</span>
-              <span className="text-muted-foreground tabular-nums md:text-right">{j.years}</span>
+              <span className="text-muted-foreground tabular-nums">{j.years}</span>
             </Row>
           ))}
         </div>
@@ -230,15 +230,20 @@ function ListColumn({
     <div>
       <div className="-mx-5 md:-mx-10 border-y border-border/70 overflow-hidden table-gutter">
         <Table className="table-fixed">
+          <colgroup>
+            <col className="home-list-col-1" />
+            <col className="home-list-col-2" />
+            <col className="home-list-col-3" />
+          </colgroup>
           <TableBody>
             {rows.map((row) => (
               <TableRow
                 key={row.id}
                 className="border-b border-border/70 transition-colors surface-tint-hover"
               >
-                <TableCell className="text-muted-foreground">{row.primary}</TableCell>
-                <TableCell className="text-foreground">{row.secondary}</TableCell>
-                <TableCell className="text-muted-foreground tabular-nums text-right hidden md:table-cell">{row.meta}</TableCell>
+                <TableCell className="text-muted-foreground md:pr-0">{row.primary}</TableCell>
+                <TableCell className="text-foreground md:pl-0 md:pr-8">{row.secondary}</TableCell>
+                <TableCell className="text-muted-foreground tabular-nums text-right hidden md:table-cell md:pl-0">{row.meta}</TableCell>
               </TableRow>
             ))}
           </TableBody>
