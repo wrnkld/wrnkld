@@ -233,7 +233,7 @@ export default function MonteCarlo() {
                 <FeedbackSortHeader field="role">Role</FeedbackSortHeader>
               </TableHead>
               <TableHead className="text-right w-[90px]">
-                <FeedbackSortHeader field="studies">Studies</FeedbackSortHeader>
+                <FeedbackSortHeader field="studies">Sessions</FeedbackSortHeader>
               </TableHead>
             </TableRow>
           </TableHeader>
