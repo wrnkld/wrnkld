@@ -73,7 +73,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 400;
   }
 }
 
@@ -89,6 +89,7 @@
      homepage's opening voice. */
   .lead {
     font-family: var(--font-body);
+    font-weight: 400;
     font-size: 1.0546875rem;
     line-height: 1.7;
     color: hsl(var(--foreground));
@@ -192,19 +193,27 @@
     font-family: var(--font-display);
     font-size: 1.171875rem;
     line-height: 1.45;
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-weight: 400;
+    letter-spacing: 0;
     color: hsl(var(--foreground));
   }
-  .heading-intro { line-height: 1.5; }
+  .heading-intro { font-size: 1.0546875rem; line-height: 1.5; }
   .heading-section {
     font-family: var(--font-display);
-    font-size: 1.0546875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
-    font-weight: 500;
-    letter-spacing: -0.006em;
+    font-weight: 400;
+    letter-spacing: 0;
     color: hsl(var(--foreground));
   }
+  .heading-project {
+    font-family: var(--font-display);
+    font-size: 1.0546875rem;
+    line-height: 1.5556;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .company-name { font-weight: 400; letter-spacing: 0; }
   .reading { max-width: var(--reading-width); }
 
   /* Case-study media and tables reach past the container gutter on wide screens. */

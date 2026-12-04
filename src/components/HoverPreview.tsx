@@ -1,8 +1,9 @@
-import { ReactNode, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-/* Floating, cursor-following image preview (nelson.co style). Only on fine
-   pointers; touch devices and reduced motion just see the wrapped content. */
+/* Floating preview in the whitespace beyond the content container. Touch,
+   reduced motion, and viewports without enough room show only the content. */
 export function HoverPreview({
   image,
   children,
@@ -15,50 +16,63 @@ export function HoverPreview({
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 300, damping: 30, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 300, damping: 30, mass: 0.5 });
+  const [position, setPosition] = useState({ left: 0, top: 0 });
+
+  useEffect(() => {
+    const hide = () => setShow(false);
+    window.addEventListener("resize", hide);
+    window.addEventListener("scroll", hide, true);
+    return () => {
+      window.removeEventListener("resize", hide);
+      window.removeEventListener("scroll", hide, true);
+    };
+  }, []);
 
   if (!image) return <div className={className}>{children}</div>;
 
   const move = (e: React.PointerEvent) => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    x.set(e.clientX - r.left + 24);
-    y.set(e.clientY - r.top - 90);
+    if (e.pointerType !== "mouse" || reduce) return;
+    const container = ref.current?.closest(".max-w-6xl");
+    if (!container) return;
+    const right = container.getBoundingClientRect().right;
+    const width = 288;
+    const height = width * 5 / 8;
+    const gap = 24;
+    if (window.innerWidth - right < width + gap * 2 || window.innerHeight < height + gap * 2) {
+      setShow(false);
+      return;
+    }
+    setPosition({
+      left: right + gap,
+      top: Math.max(gap, Math.min(e.clientY - height / 2, window.innerHeight - height - gap)),
+    });
+    setShow(true);
   };
 
   return (
     <div
       ref={ref}
       className={`relative ${className}`}
-      onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse" || reduce) return;
-        const r = ref.current!.getBoundingClientRect();
-        x.jump(e.clientX - r.left + 24);
-        y.jump(e.clientY - r.top - 90);
-        setShow(true);
-      }}
+      onPointerEnter={move}
       onPointerMove={move}
       onPointerLeave={() => setShow(false)}
     >
       {children}
-      <AnimatePresence>
-        {show && (
+      {createPortal(<AnimatePresence>
+        {show && !reduce && (
           <motion.img
             src={image}
             alt=""
             aria-hidden
-            className="pointer-events-none absolute left-0 top-0 z-20 hidden md:block w-72 aspect-[8/5] object-cover object-left-top rounded-none border border-border/40 bg-background"
-            style={{ x: sx, y: sy }}
+            className="pointer-events-none fixed z-20 w-72 aspect-[8/5] object-cover object-left-top rounded-none border border-border/40 bg-background"
+            style={position}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
           />
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </div>
   );
 }

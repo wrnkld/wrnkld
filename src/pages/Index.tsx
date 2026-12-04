@@ -40,13 +40,13 @@ function Band({
   return (
     <section>
       <div className="max-w-6xl mx-auto px-6">
-        <div className="px-5 md:px-10 pt-12 pb-6 md:pb-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <div className="px-5 md:px-10 pt-10 pb-5 md:pb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
           <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"} max-w-3xl`}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
         </div>
-        {children && <div className="px-5 md:px-10 pb-6 md:pb-8">{children}</div>}
+        {children && <div className="px-5 md:px-10 pb-5 md:pb-6">{children}</div>}
       </div>
     </section>
   );
@@ -74,7 +74,7 @@ function Callout({
         </div>
       )}
       <div>
-        <h3 className="text-lg font-medium tracking-tight">
+        <h3 className="heading-project">
           {title}
         </h3>
         <p className="font-body text-base leading-relaxed text-muted-foreground mt-1 max-w-md">{blurb}</p>
@@ -124,7 +124,7 @@ function FeaturedProject({
       className="link-motion group block min-w-0 p-5 md:p-10 transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <img src={image} alt={imageAlt} className="w-full aspect-[8/5] object-contain rounded-none border border-border/40" />
-      <h3 className="mt-5 text-lg font-medium tracking-tight text-foreground">
+      <h3 className="mt-5 heading-project text-foreground">
         {title}
       </h3>
       <p className="mt-2 font-body text-base leading-relaxed text-muted-foreground">
@@ -223,7 +223,7 @@ export default function Index() {
           {experience.slice(0, 3).map((j) => (
             <HoverPreview key={j.company} image={PREVIEWS[j.company]}>
             <Row className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
-              <span className="font-medium text-foreground">{j.company}</span>
+              <span className="company-name text-foreground">{j.company}</span>
               <span className="text-muted-foreground">{j.role}</span>
               <span className="text-muted-foreground tabular-nums md:text-right">{j.years}</span>
             </Row>
@@ -240,21 +240,19 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="04 — Lists" headline="Lists">
-        <div className="space-y-12">
+      <Band kicker="04 — Books" headline="Books">
           <ListColumn
-            heading="Books"
             to="/about/books"
             linkLabel="All books"
             rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
           />
+      </Band>
+      <Band kicker="04 — Records" headline="Records">
           <ListColumn
-            heading="Records"
             to="/about/records"
             linkLabel="All records"
             rows={recentRecords.map((r) => ({ id: r.id, primary: r.artist, secondary: r.album, meta: r.year }))}
           />
-        </div>
       </Band>
 
       <Band kicker="05 — Words from January 2026" headline="Design and AI" date="January 2026">
@@ -280,19 +278,16 @@ export default function Index() {
 }
 
 function ListColumn({
-  heading,
   to,
   linkLabel,
   rows,
 }: {
-  heading: string;
   to: string;
   linkLabel: string;
   rows: { id: number; primary: string; secondary: string; meta: number }[];
 }) {
   return (
     <div>
-      <h3 className="text-lg font-medium text-foreground mb-4">{heading}</h3>
       <div className="-mx-5 md:-mx-10 border-y border-border/70 overflow-hidden table-gutter">
         <Table className="table-fixed">
           <TableBody>
