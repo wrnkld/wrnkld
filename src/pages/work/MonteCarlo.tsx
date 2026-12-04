@@ -17,7 +17,7 @@ import mcdIntegrations from "@/assets/montecarlo/mcd-addint.png";
 import mcdJob from "@/assets/montecarlo/mcd-job.png";
 import { SankeyDiagram } from "@/components/SankeyDiagram";
 import { troubleshootingSankey } from "@/data/troubleshooting";
-import { customerFeedback, representativeFeedback, researchStats } from "@/data/customerResearch";
+import { customerFeedback, representativeFeedback } from "@/data/customerResearch";
 import { pullRequests } from "@/data/monteCarloPullRequests";
 import dualAssetSelectorDoc from "@/content/agent-docs/dual-asset-selector.md?raw";
 import tableDoc from "@/content/agent-docs/table.md?raw";
@@ -209,19 +209,6 @@ export default function MonteCarlo() {
         Built a customer advisory board and a lightweight research practice to keep design decisions grounded in real usage. Ran structured interviews, feedback sessions, and quarterly reviews with data teams, then turned those insights into roadmap input, clearer prioritization, and tighter product–design–engineering alignment.
       </p>
 
-      <dl className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4 not-prose font-body">
-        {[
-          { value: researchStats.participants, label: "Participants" },
-          { value: researchStats.companies, label: "Companies" },
-          { value: researchStats.studies, label: "Studies" },
-        ].map((stat) => (
-          <div key={stat.label} className="flex min-w-0 flex-col-reverse gap-2">
-            <dt className="text-meta">{stat.label}</dt>
-            <dd className="text-4xl text-foreground tabular-nums">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-
       <div className="full-bleed border-y border-border/70 overflow-hidden table-gutter">
         <Table>
           <TableHeader>
@@ -233,7 +220,7 @@ export default function MonteCarlo() {
                 <FeedbackSortHeader field="role">Role</FeedbackSortHeader>
               </TableHead>
               <TableHead className="text-right w-[90px]">
-                <FeedbackSortHeader field="studies">Sessions</FeedbackSortHeader>
+                <FeedbackSortHeader field="studies">Studies</FeedbackSortHeader>
               </TableHead>
             </TableRow>
           </TableHeader>
