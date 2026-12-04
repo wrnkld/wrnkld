@@ -41,7 +41,7 @@
     --home-heading-gap: 1.25rem;
     /* One three-column rhythm for every homepage list section: fixed outer
        columns so content length never shifts the middle one. */
-    --home-col-1: 12rem;
+    --home-col-1: 14rem;
     --home-col-3: 7rem;
     --home-grid-gap: 2rem;
 
