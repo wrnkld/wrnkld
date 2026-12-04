@@ -12,5 +12,5 @@ export const WORDS = [
 
 /** Old LinkedIn-era /designai/* slugs mapped to current essay slugs. */
 export const OLD_SLUGS: Record<string, string> = {
-  tools: "tools", tmi: "tools", vibes: "vibes", sleeves: "sleeves", realreal: "sleeves", claude: "claude",
+  tools: "tools", vibes: "vibes", sleeves: "sleeves",
 };
