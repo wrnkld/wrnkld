@@ -183,7 +183,7 @@ export default function Index() {
 
       <Band
         kicker="01 — Hello"
-        headline="Product design leader for complex software. I lead teams, stay hands-on, and work directly with customers to turn difficult problems into simple, elegant products."
+        headline="Product design for complex software. I lead teams, stay hands-on, and work directly with customers to turn difficult problems into simple, elegant products."
       >
         <div className="-mx-5 md:-mx-10 grid grid-cols-1 md:grid-cols-2 gap-0">
           {FEATURED.map((f) => (
