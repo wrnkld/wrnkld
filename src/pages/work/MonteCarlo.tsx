@@ -103,7 +103,7 @@ export default function MonteCarlo() {
   );
 
   return (
-    <DetailLayout title="Monte Carlo AI" editorial>
+    <DetailLayout title="Monte Carlo AI">
       <p className="lead">
         Monte Carlo helps data teams detect, investigate, and resolve data quality issues across their data and AI systems.
       </p>

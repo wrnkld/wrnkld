@@ -15,7 +15,7 @@ import taniumEnforce from "@/assets/tanium/tanium-enforce.mp4";
 
 export default function Tanium() {
   return (
-    <DetailLayout title="Tanium" editorial>
+    <DetailLayout title="Tanium">
       <p className="lead">
         Tanium is a unified endpoint management and cybersecurity platform used by some of the world's biggest organizations to manage, secure, and respond across millions of devices in real time. I worked on the product during a period of rapid growth and sustained pressure.
       </p>
