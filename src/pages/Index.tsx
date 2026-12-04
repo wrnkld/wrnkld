@@ -36,7 +36,7 @@ function Band({
     <section>
       <div className="max-w-6xl mx-auto px-6">
         <div className="px-5 sm:px-10 home-section-gap home-heading-gap flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"} max-w-3xl`}>
+          <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"}`}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
