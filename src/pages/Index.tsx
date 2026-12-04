@@ -1,14 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ArrowRight, Plus, Minus } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { books } from "@/data/books";
 import { records } from "@/data/records";
 import { experience } from "@/data/experience";
-import { ToolsBody } from "@/content/words/ToolsBody";
-import { VibesBody } from "@/content/words/VibesBody";
-import { SleevesBody } from "@/content/words/SleevesBody";
-import { ClaudeBody } from "@/content/words/ClaudeBody";
+import { WORDS } from "@/content/words";
 import { Row } from "@/components/Row";
 import { HoverPreview } from "@/components/HoverPreview";
 import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
@@ -105,12 +100,7 @@ const FEATURED = [
   },
 ];
 
-const WORDS = [
-  { title: "Pt 1 → Tools", note: "TMI", date: "Jan 2026", Body: ToolsBody },
-  { title: "Pt 2 → Vibes", note: "Prompts v boxes", date: "Jan 2026", Body: VibesBody },
-  { title: "Pt 3 → Sleeves", note: "I built an app", date: "Jan 2026", Body: SleevesBody },
-  { title: "Pt 4 → Claude", note: "Working with agents", date: "Jan 2026", Body: ClaudeBody },
-];
+
 
 /* ---------- page ---------- */
 
@@ -195,10 +185,19 @@ export default function Index() {
           />
       </Band>
 
-      <Band kicker="05 — Words from January 2026" headline="Design and AI" date="January 2026">
+      <Band kicker="05 — Words" headline="Words, once in a blue moon">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
-            <WordRow key={w.title} {...w} />
+            <Row key={w.slug} className="sm:px-10 home-grid">
+              <span className="text-foreground">{w.title}</span>
+              <span className="text-muted-foreground tabular-nums">{w.date}</span>
+              <Link
+                to={`/words/${w.slug}`}
+                className="link-motion inline-flex items-center gap-1 text-link hover:text-link-hover transition-colors duration-200"
+              >
+                Read <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
+              </Link>
+            </Row>
           ))}
         </div>
       </Band>
@@ -266,54 +265,6 @@ function ListColumn({
           {linkLabel} <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
         </Link>
       </div>
-    </div>
-  );
-}
-
-function WordRow({
-  title,
-  Body,
-}: {
-  title: string;
-  note: string;
-  date: string;
-  Body: () => React.ReactElement;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-border/70">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="w-full text-left px-5 sm:px-10 py-4 text-base flex items-baseline justify-between gap-4 transition-colors surface-tint-hover"
-      >
-        <span className="text-foreground">{title}</span>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={open ? "minus" : "plus"}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.15 }}
-          >
-            {open ? <Minus className="h-4 w-4 shrink-0" /> : <Plus className="h-4 w-4 shrink-0" />}
-          </motion.span>
-        </AnimatePresence>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            style={{ overflow: "hidden" }}
-          >
-            <div className="px-5 sm:px-10 pb-10 pt-2">
-              <Body />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
