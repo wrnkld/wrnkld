@@ -10,6 +10,7 @@ import { VibesBody } from "@/content/words/VibesBody";
 import { SleevesBody } from "@/content/words/SleevesBody";
 import { ClaudeBody } from "@/content/words/ClaudeBody";
 import { Row } from "@/components/Row";
+import { HoverPreview } from "@/components/HoverPreview";
 import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
 import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
 import {
@@ -40,7 +41,7 @@ function Band({
     <section>
       <div className="max-w-6xl mx-auto px-6">
         <div className="px-5 md:px-10 pt-12 pb-6 md:pb-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h2 className={`${isIntro ? `text-[1.640625rem] ${headlineSize ?? ""} font-medium leading-snug md:leading-relaxed tracking-tight text-foreground` : "text-2xl font-medium leading-snug tracking-tight text-foreground"} max-w-3xl`}>
+          <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"} max-w-3xl`}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
@@ -157,6 +158,12 @@ const FEATURED = [
   },
 ];
 
+/* Hover previews reuse the featured case-study screens. */
+const PREVIEWS: Record<string, string> = {
+  "Monte Carlo AI": monteCarloScreen,
+  Tanium: taniumScreen,
+};
+
 const WORDS = [
   { title: "Pt 1 → Tools", note: "TMI", date: "Jan 2026", Body: ToolsBody },
   { title: "Pt 2 → Vibes", note: "Prompts v boxes", date: "Jan 2026", Body: VibesBody },
@@ -214,11 +221,13 @@ export default function Index() {
       <Band kicker="03 — Experience" headline="Experience">
         <div className="-mx-5 md:-mx-10 border-t border-border/70">
           {experience.slice(0, 3).map((j) => (
-            <Row key={j.company} className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
+            <HoverPreview key={j.company} image={PREVIEWS[j.company]}>
+            <Row className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
               <span className="font-medium text-foreground">{j.company}</span>
               <span className="text-muted-foreground">{j.role}</span>
               <span className="text-muted-foreground tabular-nums md:text-right">{j.years}</span>
             </Row>
+            </HoverPreview>
           ))}
         </div>
         <div className="pt-4">

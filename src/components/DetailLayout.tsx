@@ -5,11 +5,13 @@ import { ArrowLeft } from "lucide-react";
 interface DetailLayoutProps {
   title: string;
   children: ReactNode;
+  /** Case studies get a narrower prose measure and wider media. */
+  caseStudy?: boolean;
 }
 
-export function DetailLayout({ title, children }: DetailLayoutProps) {
+export function DetailLayout({ title, children, caseStudy = false }: DetailLayoutProps) {
   return (
-    <div className="detail-page relative z-10 min-h-screen text-foreground">
+    <div className={`detail-page ${caseStudy ? "case-study" : ""} relative z-10 min-h-screen text-foreground`}>
       <header className="pt-16 md:pt-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="px-5 md:px-10">
@@ -21,7 +23,7 @@ export function DetailLayout({ title, children }: DetailLayoutProps) {
               <ArrowLeft className="link-arrow link-arrow-back h-4 w-4" />
               Back
             </Link>
-            <h1 className="text-2xl md:text-[1.640625rem] font-medium leading-tight tracking-tight max-w-3xl">
+            <h1 className={`heading-title ${caseStudy ? "reading" : "max-w-3xl"}`}>
               {title}
             </h1>
           </div>
@@ -29,7 +31,7 @@ export function DetailLayout({ title, children }: DetailLayoutProps) {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 pt-3 pb-10 md:pt-4 animate-fade-in">
-        <div className="px-5 md:px-10 space-y-6 md:space-y-8 [&>p]:max-w-3xl">{children}</div>
+        <div className={`px-5 md:px-10 space-y-6 md:space-y-8 ${caseStudy ? "[&>:is(p,h2)]:max-w-[var(--reading-width)]" : "[&>p]:max-w-3xl"}`}>{children}</div>
       </main>
     </div>
   );

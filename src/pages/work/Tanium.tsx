@@ -15,12 +15,12 @@ import taniumEnforce from "@/assets/tanium/tanium-enforce.mp4";
 
 export default function Tanium() {
   return (
-    <DetailLayout title="Tanium">
+    <DetailLayout caseStudy title="Tanium">
       <p className="lead">
         Tanium is a unified endpoint management and cybersecurity platform used by some of the world's biggest organizations to manage, secure, and respond across millions of devices in real time. I worked on the product during a period of rapid growth and sustained pressure.
       </p>
 
-      <h2 className="font-display text-2xl font-medium text-foreground">Challenge</h2>
+      <h2 className="heading-section">Challenge</h2>
       <p className="font-body text-base text-muted-foreground leading-relaxed">
         Supported multiple products through a period of rapid growth, tight timelines, and high-stakes enterprise security work.
       </p>
@@ -29,7 +29,7 @@ export default function Tanium() {
         <video src={taniumNavigation} poster={taniumNavigationViews} autoPlay loop muted playsInline className="w-full h-auto border border-border/40" />
       </div>
 
-      <h2 className="font-display text-2xl font-medium text-foreground">Reinvent</h2>
+      <h2 className="heading-section">Reinvent</h2>
       <p className="font-body text-base text-muted-foreground leading-relaxed">
         Redesigned three flagship products—Discover, Asset, and Threat Response—simplifying dense interfaces, tightening information architecture, and speeding up core security workflows.
       </p>
@@ -47,7 +47,7 @@ export default function Tanium() {
         <img src={taniumAssetVendor} alt="Tanium Asset vendor view" className="w-full h-auto border border-border/40" />
       </div>
 
-      <h2 className="font-display text-2xl font-medium text-foreground">Ship</h2>
+      <h2 className="heading-section">Ship</h2>
       <p className="font-body text-base text-muted-foreground leading-relaxed">
         Built and shipped two entirely new products from scratch: Assurance, focused on MITRE ATT&CK visibility, and Enforce, designed for policy enforcement at enterprise scale.
       </p>

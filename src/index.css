@@ -35,6 +35,9 @@
     --sankey-manual: 330 55% 48%;
     --sankey-automatic: 38 70% 43%;
 
+    /* Detail-page prose measure: ~half the 1024px content column, so media reads as clearly wider. */
+    --reading-width: 34rem;
+
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body:    'Inter', system-ui, sans-serif;
     --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -91,6 +94,7 @@
     color: hsl(var(--foreground));
     max-width: 48rem;
   }
+  .case-study .lead { max-width: var(--reading-width); }
 
   /* Scoped dark palette for the Monte Carlo CLI console. Only the terminal
      panel goes dark; the rest of the page stays on the site's slate tokens. */
@@ -181,6 +185,33 @@
   .full-bleed {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
+  }
+
+  /* Shared heading ramp: deliberately flat — size steps stay small, weight 500. */
+  .heading-title {
+    font-family: var(--font-display);
+    font-size: 1.171875rem;
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: hsl(var(--foreground));
+  }
+  .heading-intro { line-height: 1.5; }
+  .heading-section {
+    font-family: var(--font-display);
+    font-size: 1.0546875rem;
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.006em;
+    color: hsl(var(--foreground));
+  }
+  .reading { max-width: var(--reading-width); }
+
+  /* Case-study media and tables reach past the container gutter on wide screens. */
+  @media (min-width: 1280px) {
+    .case-study .full-bleed { margin-left: -4rem; margin-right: -4rem; }
+    .case-study .full-bleed.table-gutter :is(th, td):first-child { padding-left: 4rem; }
+    .case-study .full-bleed.table-gutter :is(th, td):last-child { padding-right: 4rem; }
   }
 
   /* Single treatment for kickers, eyebrows and any small metadata label. */
