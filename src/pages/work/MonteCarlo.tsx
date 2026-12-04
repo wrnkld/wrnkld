@@ -215,9 +215,9 @@ export default function MonteCarlo() {
           { value: researchStats.companies, label: "Companies" },
           { value: researchStats.studies, label: "Studies" },
         ].map((stat) => (
-          <div key={stat.label} className="min-w-0 rounded-lg border border-border/70 p-4">
+          <div key={stat.label} className="flex min-w-0 flex-col-reverse gap-2">
             <dt className="text-meta">{stat.label}</dt>
-            <dd className="mt-2 text-4xl text-foreground tabular-nums">{stat.value}</dd>
+            <dd className="text-4xl text-foreground tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>
