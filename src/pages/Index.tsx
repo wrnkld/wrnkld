@@ -113,14 +113,8 @@ export default function Index() {
       {/* header */}
       <div className="pt-16 sm:pt-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="px-5 sm:px-10 py-4 flex items-baseline justify-between gap-4">
+          <div className="px-5 sm:px-10 py-4">
             <span className="heading-title">Matthew Stevens</span>
-            <a
-              href="mailto:hello@wrnkld.tv"
-              className="heading-project text-link hover:text-link-hover transition-colors duration-200 hidden sm:inline"
-            >
-              hello@wrnkld.tv
-            </a>
           </div>
         </div>
       </div>
