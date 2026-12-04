@@ -8,3 +8,4 @@
 - Heading sizes and regular weights come from shared `.heading-title`, `.heading-intro`, `.heading-section`, `.heading-project`, and `.company-name` classes in index.css, keeping the hierarchy changeable in one place.
 - Case studies opt into `DetailLayout caseStudy` for the narrower `--reading-width` prose and wider xl media; Experience/Books/Records keep the default layout.
 - Floating hover previews use the shared `HoverPreview` component with existing screenshots, mouse-only and off for reduced motion; portal them into right-hand viewport whitespace only when the entire image fits outside the content container, preventing overlap and layout shifts.
+- Homepage section rhythm comes from `--home-section-gap`/`--home-heading-gap` tokens in index.css; projects are rows on the Experience 3-column grid with floating previews only.

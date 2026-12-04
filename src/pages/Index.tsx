@@ -40,100 +40,47 @@ function Band({
   return (
     <section>
       <div className="max-w-6xl mx-auto px-6">
-        <div className="px-5 md:px-10 pt-10 pb-5 md:pb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <div className="px-5 md:px-10 home-section-gap home-heading-gap flex flex-wrap items-baseline gap-x-4 gap-y-2">
           <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"} max-w-3xl`}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
         </div>
-        {children && <div className="px-5 md:px-10 pb-5 md:pb-6">{children}</div>}
+        {children && <div className="px-5 md:px-10">{children}</div>}
       </div>
     </section>
   );
 }
 
-function Callout({
+/* One project per row on the Experience column grid; screenshots appear as floating previews. */
+function ProjectRow({
   title,
   blurb,
-  media,
   to,
   href,
+  image,
 }: {
   title: string;
   blurb: string;
-  media?: string;
   to?: string;
   href?: string;
+  image?: string;
 }) {
-  const isExternal = Boolean(href);
+  const cls =
+    "link-motion group block px-5 md:px-10 py-4 text-base border-b border-border/70 transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
   const inner = (
-    <div className="group flex flex-col gap-4 h-full">
-      {media && (
-        <div className="aspect-[4/3] overflow-hidden border border-border/40 bg-muted/30">
-          <img src={media} alt="" loading="lazy" className="w-full h-full object-cover object-left-top" />
-        </div>
-      )}
-      <div>
-        <h3 className="heading-project">
-          {title}
-        </h3>
-        <p className="font-body text-base leading-relaxed text-muted-foreground mt-1 max-w-md">{blurb}</p>
-        {isExternal ? (
-          <p className="mt-4 inline-flex items-center gap-1 text-base text-link group-hover:text-link-hover transition-colors">
-            Visit <ArrowUpRight className="link-arrow link-arrow-external h-4 w-4" />
-          </p>
-        ) : (
-          <p className="mt-4 inline-flex items-center gap-1 text-base text-link group-hover:text-link-hover transition-colors">
-            Case study <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
-          </p>
-        )}
-      </div>
+    <div className="flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
+      <span className="company-name text-foreground">{title}</span>
+      <span className="text-muted-foreground">{blurb}</span>
+      <span className="inline-flex items-center gap-1 md:justify-end text-link group-hover:text-link-hover transition-colors duration-200">
+        {href ? <>Visit <ArrowUpRight className="link-arrow link-arrow-external h-4 w-4" /></> : <>Case study <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" /></>}
+      </span>
     </div>
   );
-  const linkClasses =
-    "link-motion block p-5 md:p-10 surface-tint-hover transition-colors duration-200";
-  if (to) return (
-    <Link to={to} className={linkClasses}>
-      {inner}
-    </Link>
-  );
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={linkClasses}>
-      {inner}
-    </a>
-  );
-}
-
-/* Paired, unboxed case-study features reuse the product screens from each study. */
-function FeaturedProject({
-  title,
-  blurb,
-  to,
-  image,
-  imageAlt,
-}: {
-  title: string;
-  blurb: string;
-  to: string;
-  image: string;
-  imageAlt: string;
-}) {
-  return (
-    <Link
-      to={to}
-      className="link-motion group block min-w-0 p-5 md:p-10 transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
-    >
-      <img src={image} alt={imageAlt} className="w-full aspect-[8/5] object-contain rounded-none border border-border/40" />
-      <h3 className="mt-5 heading-project text-foreground">
-        {title}
-      </h3>
-      <p className="mt-2 font-body text-base leading-relaxed text-muted-foreground">
-        {blurb}
-      </p>
-      <p className="mt-4 inline-flex items-center gap-1 text-base text-link group-hover:text-link-hover transition-colors duration-200">
-        View case study <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
-      </p>
-    </Link>
+    <HoverPreview image={image}>
+      {to ? <Link to={to} className={cls}>{inner}</Link> : <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>}
+    </HoverPreview>
   );
 }
 
@@ -157,12 +104,6 @@ const FEATURED = [
       "Unified endpoint management and cybersecurity platform. Senior IC across five products.",
   },
 ];
-
-/* Hover previews reuse the featured case-study screens. */
-const PREVIEWS: Record<string, string> = {
-  "Monte Carlo AI": monteCarloScreen,
-  Tanium: taniumScreen,
-};
 
 const WORDS = [
   { title: "Pt 1 → Tools", note: "TMI", date: "Jan 2026", Body: ToolsBody },
@@ -191,26 +132,27 @@ export default function Index() {
       <Band
         kicker="01 — Hello"
         headline="Product design leader for complex software. I lead teams, stay hands-on, and work directly with customers to turn difficult problems into simple, elegant products."
-      >
-        <div className="-mx-5 md:-mx-10 grid grid-cols-1 md:grid-cols-2 gap-0">
+      />
+
+      <Band kicker="Selected work" headline="Selected work">
+        <div className="-mx-5 md:-mx-10 border-t border-border/70">
           {FEATURED.map((f) => (
-            <FeaturedProject key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} imageAlt={f.imageAlt} />
+            <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
           ))}
         </div>
-
       </Band>
 
       <Band
         kicker="02 — Independent projects"
-        headline="Independent projects"
+        headline="Things I've built"
       >
-        <div className="-mx-5 md:-mx-10 grid grid-cols-1 md:grid-cols-2 gap-0">
-          <Callout
+        <div className="-mx-5 md:-mx-10 border-t border-border/70">
+          <ProjectRow
             title="StudyDrop"
             blurb="UX research without the friction. Surveys, card sorting, tree testing, and first-click testing."
             href="https://studydrop.app"
           />
-          <Callout
+          <ProjectRow
             title="Sleeves"
             blurb="Track albums, make lists, and follow friends. Built with React, Supabase, and Vercel."
             href="https://sleeves.app"
@@ -221,16 +163,14 @@ export default function Index() {
       <Band kicker="03 — Experience" headline="Experience">
         <div className="-mx-5 md:-mx-10 border-t border-border/70">
           {experience.slice(0, 3).map((j) => (
-            <HoverPreview key={j.company} image={PREVIEWS[j.company]}>
-            <Row className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
+            <Row key={j.company} className="md:px-10 flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
               <span className="company-name text-foreground">{j.company}</span>
               <span className="text-muted-foreground">{j.role}</span>
               <span className="text-muted-foreground tabular-nums md:text-right">{j.years}</span>
             </Row>
-            </HoverPreview>
           ))}
         </div>
-        <div className="pt-4">
+        <div className="home-link-gap">
           <Link
             to="/about/experience"
             className="link-motion inline-flex items-center gap-1 text-base text-link hover:text-link-hover transition-colors duration-200"
@@ -240,14 +180,14 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="04 — Books" headline="Books">
+      <Band kicker="04 — Books" headline="Books I've read">
           <ListColumn
             to="/about/books"
             linkLabel="All books"
             rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
           />
       </Band>
-      <Band kicker="04 — Records" headline="Records">
+      <Band kicker="04 — Records" headline="Records I like">
           <ListColumn
             to="/about/records"
             linkLabel="All records"
@@ -264,7 +204,7 @@ export default function Index() {
       </Band>
 
       <div className="max-w-6xl mx-auto px-6">
-        <div className="px-5 md:px-10 pt-12 pb-16 md:pb-24 flex items-baseline justify-between gap-4">
+        <div className="px-5 md:px-10 home-section-gap pb-16 md:pb-24 flex items-baseline justify-between gap-4">
           <a
             href="mailto:hello@wrnkld.tv"
             className="text-lg font-medium tracking-tight text-link hover:text-link-hover transition-colors duration-200"
@@ -305,7 +245,7 @@ function ListColumn({
         </Table>
       </div>
 
-      <div className="pt-4">
+      <div className="home-link-gap">
         <Link
           to={to}
           className="link-motion inline-flex items-center gap-1 text-base text-link hover:text-link-hover transition-colors duration-200"

@@ -37,6 +37,8 @@
 
     /* Detail-page prose measure: ~half the 1024px content column, so media reads as clearly wider. */
     --reading-width: 34rem;
+    --home-section-gap: 3.5rem;
+    --home-heading-gap: 1.25rem;
 
     --font-display: 'Inter', system-ui, sans-serif;
     --font-body:    'Inter', system-ui, sans-serif;
@@ -214,6 +216,10 @@
     letter-spacing: 0;
   }
   .company-name { font-weight: 400; letter-spacing: 0; }
+  /* Homepage rhythm: one gap between sections, one between heading and content. */
+  .home-section-gap { padding-top: var(--home-section-gap); }
+  .home-heading-gap { padding-bottom: var(--home-heading-gap); }
+  .home-link-gap { padding-top: 1rem; }
   .reading { max-width: var(--reading-width); }
 
   /* Case-study media and tables reach past the container gutter on wide screens. */
