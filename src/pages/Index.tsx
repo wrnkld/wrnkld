@@ -241,8 +241,11 @@ function ListColumn({
                 key={row.id}
                 className="border-b border-border/70 transition-colors surface-tint-hover"
               >
-                <TableCell className="text-muted-foreground md:pr-0">{row.primary}</TableCell>
-                <TableCell className="text-foreground md:pl-0 md:pr-8">{row.secondary}</TableCell>
+                <TableCell className="text-muted-foreground md:pr-0">
+                  <span className="block md:hidden text-foreground">{row.secondary}</span>
+                  {row.primary}
+                </TableCell>
+                <TableCell className="text-foreground hidden md:table-cell md:pl-0 md:pr-8">{row.secondary}</TableCell>
                 <TableCell className="text-muted-foreground tabular-nums text-right hidden md:table-cell md:pl-0">{row.meta}</TableCell>
               </TableRow>
             ))}
