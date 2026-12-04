@@ -173,16 +173,19 @@ export default function Index() {
       <Band kicker="05 — Words" headline="Words, once in a blue moon">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
-            <Row key={w.slug} className="sm:px-10 home-grid">
-              <span className="text-foreground">{w.title}</span>
-              <span className="text-muted-foreground tabular-nums">{w.date}</span>
-              <Link
-                to={`/words/${w.slug}`}
-                className="link-motion inline-flex items-center gap-1 text-link hover:text-link-hover transition-colors duration-200"
-              >
-                Read <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
-              </Link>
-            </Row>
+            <Link
+              key={w.slug}
+              to={`/words/${w.slug}`}
+              className="link-motion group block border-b border-border/70 px-5 sm:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring"
+            >
+              <div className="home-grid">
+                <span className="text-foreground">{w.title}</span>
+                <span className="text-muted-foreground tabular-nums">{w.date}</span>
+                <span className="inline-flex items-center gap-1 text-link group-hover:text-link-hover transition-colors duration-200">
+                  Read <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </Band>
