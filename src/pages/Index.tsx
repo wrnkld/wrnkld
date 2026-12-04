@@ -170,21 +170,6 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="04 — Books" headline="Books I've read">
-          <ListColumn
-            to="/about/books"
-            linkLabel="All books"
-            rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
-          />
-      </Band>
-      <Band kicker="04 — Records" headline="Records I like">
-          <ListColumn
-            to="/about/records"
-            linkLabel="All records"
-            rows={recentRecords.map((r) => ({ id: r.id, primary: r.artist, secondary: r.album, meta: r.year }))}
-          />
-      </Band>
-
       <Band kicker="05 — Words" headline="Words, once in a blue moon">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
@@ -201,6 +186,22 @@ export default function Index() {
           ))}
         </div>
       </Band>
+
+      <Band kicker="04 — Books" headline="Books I've read">
+          <ListColumn
+            to="/about/books"
+            linkLabel="All books"
+            rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
+          />
+      </Band>
+      <Band kicker="04 — Records" headline="Records I like">
+          <ListColumn
+            to="/about/records"
+            linkLabel="All records"
+            rows={recentRecords.map((r) => ({ id: r.id, primary: r.artist, secondary: r.album, meta: r.year }))}
+          />
+      </Band>
+
 
       <div className="max-w-6xl mx-auto px-6">
         <div className="px-5 sm:px-10 home-section-gap pb-16 sm:pb-24 flex items-baseline justify-between gap-4">
