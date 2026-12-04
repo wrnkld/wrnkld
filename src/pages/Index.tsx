@@ -67,9 +67,9 @@ function ProjectRow({
   image?: string;
 }) {
   const cls =
-    "link-motion group block px-5 md:px-10 py-4 text-base border-b border-border/70 transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
+    "link-motion group block px-5 md:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
   const inner = (
-    <div className="flex flex-col gap-1 md:grid md:grid-cols-3 md:gap-8">
+    <div className="flex flex-col gap-1 md:grid md:grid-cols-[10rem_minmax(0,1fr)_auto] md:items-start md:gap-8">
       <span className="company-name text-foreground">{title}</span>
       <span className="text-muted-foreground">{blurb}</span>
       <span className="inline-flex items-center gap-1 md:justify-end text-link group-hover:text-link-hover transition-colors duration-200">
@@ -135,7 +135,7 @@ export default function Index() {
       />
 
       <Band kicker="Selected work" headline="Selected work">
-        <div className="-mx-5 md:-mx-10 border-t border-border/70">
+        <div className="-mx-5 md:-mx-10">
           {FEATURED.map((f) => (
             <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
           ))}
@@ -146,7 +146,7 @@ export default function Index() {
         kicker="02 — Independent projects"
         headline="Things I've built"
       >
-        <div className="-mx-5 md:-mx-10 border-t border-border/70">
+        <div className="-mx-5 md:-mx-10">
           <ProjectRow
             title="StudyDrop"
             blurb="UX research without the friction. Surveys, card sorting, tree testing, and first-click testing."
