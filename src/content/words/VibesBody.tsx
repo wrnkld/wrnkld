@@ -1,7 +1,7 @@
 
 export function VibesBody() {
   return (
-    <article className="font-body text-base text-muted-foreground leading-relaxed space-y-6">
+    <article className="text-body space-y-6">
         <p>
           Pt 1 was probably too much information about my history with design 
           tools. Pt 2 is simpler: it's about all the new stuff.

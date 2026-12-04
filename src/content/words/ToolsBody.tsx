@@ -6,7 +6,7 @@ function FootnoteRef({ number }: { number: number }) {
 
 export function ToolsBody() {
   return (
-    <article className="font-body text-base text-muted-foreground leading-relaxed space-y-6">
+    <article className="text-body space-y-6">
         <p>
           Every time I log into LinkedIn, a product designer is sharing how they took 
           their MCP server, plugged it into Perplexity, and generated design tokens 

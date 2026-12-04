@@ -21,7 +21,7 @@ export default function Tanium() {
       </p>
 
       <h2 className="heading-section">Challenge</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Supported multiple products through a period of rapid growth, tight timelines, and high-stakes enterprise security work.
       </p>
 
@@ -30,7 +30,7 @@ export default function Tanium() {
       </div>
 
       <h2 className="heading-section">Reinvent</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Redesigned three flagship products—Discover, Asset, and Threat Response—simplifying dense interfaces, tightening information architecture, and speeding up core security workflows.
       </p>
 
@@ -48,7 +48,7 @@ export default function Tanium() {
       </div>
 
       <h2 className="heading-section">Ship</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Built and shipped two entirely new products from scratch: Assurance, focused on MITRE ATT&CK visibility, and Enforce, designed for policy enforcement at enterprise scale.
       </p>
 

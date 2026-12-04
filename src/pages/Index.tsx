@@ -124,7 +124,7 @@ export default function Index() {
       <div className="pt-16 sm:pt-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="px-5 sm:px-10 py-4">
-            <span className="text-lg font-medium tracking-tight">Matthew Stevens</span>
+            <span className="heading-title">Matthew Stevens</span>
           </div>
         </div>
       </div>
@@ -207,7 +207,7 @@ export default function Index() {
         <div className="px-5 sm:px-10 home-section-gap pb-16 sm:pb-24 flex items-baseline justify-between gap-4">
           <a
             href="mailto:hello@wrnkld.tv"
-            className="text-lg font-medium tracking-tight text-link hover:text-link-hover transition-colors duration-200"
+            className="heading-project text-link hover:text-link-hover transition-colors duration-200"
           >
             hello@wrnkld.tv
           </a>

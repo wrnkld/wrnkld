@@ -1,7 +1,7 @@
 
 export function ClaudeBody() {
   return (
-    <article className="font-body text-base text-muted-foreground leading-relaxed space-y-6">
+    <article className="text-body space-y-6">
         <p>One more quick update on design and AI.</p>
 
         <p>

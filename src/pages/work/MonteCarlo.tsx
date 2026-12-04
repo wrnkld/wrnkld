@@ -109,12 +109,12 @@ export default function MonteCarlo() {
       </p>
 
       <h2 className="heading-section">Role</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Joined as founding designer and built the design function while remaining hands-on across the product. Partnered with founders, product, and engineering to shape the platform, hired and mentored designers, and established research and design-system practices.
       </p>
 
       <h2 className="heading-section">Understanding adoption</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Analyzed troubleshooting agent usage across 470 paying customers over two months. Nearly half never used the agent, while only 21 enabled automatic runs. The analysis highlighted opportunities to improve adoption and encourage more sustained usage.
       </p>
       <figure className="full-bleed overflow-x-auto touch-auto">
@@ -122,7 +122,7 @@ export default function MonteCarlo() {
       </figure>
 
       <h2 className="heading-section">Query performance</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Designed investigation workflows that connect query costs, latency, execution history, and AI-generated analysis across Snowflake, dbt, Airflow, and Looker.
       </p>
 
@@ -135,7 +135,7 @@ export default function MonteCarlo() {
 </div>
 
 <h2 className="heading-section">Integrations</h2>
-<p className="font-body text-base text-muted-foreground leading-relaxed">
+<p className="text-body">
   Designed a unified framework for connecting data warehouses, orchestration tools, repositories, BI platforms, and incident-response systems.
 </p>
 
@@ -148,7 +148,7 @@ export default function MonteCarlo() {
 </div>
 
       <h2 className="heading-section">Design engineer</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Contributed directly to the production frontend through AI-assisted development, with more than 300 closed pull requests spanning AI workflows, product features, design systems, accessibility, and UX improvements.
       </p>
 
@@ -194,7 +194,7 @@ export default function MonteCarlo() {
       </div>
 
       <h2 className="heading-section">Design system for agents</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Translated our design system into structured Markdown guidance for AI coding agents, defining component usage, interaction rules, and implementation constraints so AI-generated interfaces follow established product patterns.
       </p>
 
@@ -205,7 +205,7 @@ export default function MonteCarlo() {
       </div>
 
       <h2 className="heading-section">Customer advisory board</h2>
-      <p className="font-body text-base text-muted-foreground leading-relaxed">
+      <p className="text-body">
         Built a customer advisory board and a lightweight research practice to keep design decisions grounded in real usage. Ran structured interviews, feedback sessions, and quarterly reviews with data teams, then turned those insights into roadmap input, clearer prioritization, and tighter product–design–engineering alignment.
       </p>
 
@@ -216,8 +216,8 @@ export default function MonteCarlo() {
           { value: researchStats.studies, label: "Studies" },
         ].map((stat) => (
           <div key={stat.label} className="min-w-0 rounded-lg border border-border/70 p-4">
-            <dt className="text-sm text-muted-foreground leading-relaxed">{stat.label}</dt>
-            <dd className="mt-2 text-4xl font-medium text-foreground tabular-nums">{stat.value}</dd>
+            <dt className="text-meta">{stat.label}</dt>
+            <dd className="mt-2 text-4xl text-foreground tabular-nums">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -255,7 +255,7 @@ export default function MonteCarlo() {
 
 function MarkdownDoc({ source }: { source: string }) {
   return (
-    <pre className="font-mono text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+    <pre className="font-mono text-sm text-foreground leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
       {source}
     </pre>
   );
