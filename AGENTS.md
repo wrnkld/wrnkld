@@ -5,5 +5,6 @@
 - Keep PR count provenance in the PR dataset (illustrative flags) without inventing GitHub identifiers; identifiers and counts come from the user's research screenshot.
 - Homepage case-study features reuse existing case-study screenshots rather than duplicate media, keeping previews consistent with the linked work.
 - Keep optional homepage section dates separate from heading text and allow their shared heading row to wrap, preserving semantic hierarchy on narrow screens.
-- Layout uses two shared widths on one centre axis: `.reading` (~640px) for text and `.full-bleed` for media/tables, so every page aligns without page-specific containers.
+- Experience, Books and Records keep the original max-w-6xl detail layout; only case studies and essays opt into `DetailLayout editorial` (≈640px prose, `.full-bleed` media at the original expanded width), because different content types share foundations, not layouts.
 - Design and AI essays are routed pages from `src/data/writing.ts` (`/writing/:slug`), so the homepage only lists them.
+- Homepage is a ~640px column with muted section labels; dividers only on tabular content (Books, Records).

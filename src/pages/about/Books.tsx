@@ -40,7 +40,6 @@ export default function Books() {
         I started tracking the books I read. Recs in raspberry.
       </p>
 
-      <div className="full-bleed px-6">
       <CollectionSearch
         value={query}
         onChange={setQuery}
@@ -54,8 +53,6 @@ export default function Books() {
           ],
         }}
       />
-
-      </div>
 
       <CollectionTable
         items={filtered}

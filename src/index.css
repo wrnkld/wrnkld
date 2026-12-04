@@ -48,7 +48,6 @@
   }
 
   html, body {
-    overflow-x: clip;
     background: hsl(var(--background));
     color: hsl(var(--foreground));
   }
@@ -168,24 +167,32 @@
       transform: none !important;
     }
   }
-  /* Two shared widths on one centre axis: the reading column (.reading, ~640px)
-     and the expanded width (.full-bleed), which breaks out of the reading column
-     to the old max-w-6xl container (edge-to-edge on phones). */
-  .reading { max-width: 40rem; margin-left: auto; margin-right: auto; }
-  .full-bleed {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: 0;
-  }
+  /* Full-bleed tables: outer cells align with the page's px-5 text gutter. */
+  .table-gutter :is(th, td):first-child { padding-left: 1.25rem; }
+  .table-gutter :is(th, td):last-child { padding-right: 1.25rem; }
+
   @media (min-width: 768px) {
-    .full-bleed {
-      width: min(calc(100vw - 3rem), 69rem);
-      margin-left: calc(50% - min(calc(50vw - 1.5rem), 34.5rem));
-    }
+    :is(.homepage, .detail-page) .table-gutter :is(th, td):first-child { padding-left: 2.5rem; }
+    :is(.homepage, .detail-page) .table-gutter :is(th, td):last-child { padding-right: 2.5rem; }
+    .detail-page .full-bleed { margin-left: -2.5rem; margin-right: -2.5rem; }
   }
-  /* Expanded rows/tables: outer cells sit on a 1.5rem inner gutter. */
-  .table-gutter :is(th, td):first-child { padding-left: 1.5rem; }
-  .table-gutter :is(th, td):last-child { padding-right: 1.5rem; }
+
+  /* Break out of a px-5 wrapper so a full-width element touches the outer gutter. */
+  .full-bleed {
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+  }
+
+  /* Editorial detail pages (case studies, essays): headings and prose sit in a
+     ~640px centred column; .full-bleed media keeps the original expanded width. */
+  .editorial-head,
+  .editorial > :not(.full-bleed):not(article),
+  .editorial > article > :not(.full-bleed) {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .editorial-head { box-sizing: content-box; }
 
   /* Single treatment for kickers, eyebrows and any small metadata label. */
   .meta-label {

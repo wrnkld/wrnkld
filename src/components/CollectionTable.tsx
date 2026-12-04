@@ -58,13 +58,13 @@ export function CollectionTable<T extends Row>({
 
   return (
     <div className="full-bleed overflow-hidden table-gutter">
-      <Table className="w-full table-fixed">
+      <Table className="w-full">
         <TableHeader>
           <TableRow className="border-b border-border/70 hover:bg-transparent">
             {columns.map((column) => (
               <TableHead
                 key={column.key}
-                className={`text-muted-foreground whitespace-nowrap ${column.key === "year" ? "w-24" : ""} ${
+                className={`text-muted-foreground whitespace-nowrap ${
                   column.hiddenOnMobile ? "hidden md:table-cell" : ""
                 }`}
               >

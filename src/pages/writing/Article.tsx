@@ -4,6 +4,10 @@ import { DetailLayout } from "@/components/DetailLayout";
 import { articles } from "@/data/writing";
 import NotFound from "@/pages/NotFound";
 
+const linkClass =
+  "link-motion inline-flex items-center gap-1 text-base text-link hover:text-link-hover transition-colors duration-200";
+
+/* Essays share the case-study layout: narrow prose; any .full-bleed media inside expands. */
 export default function ArticlePage() {
   const { slug } = useParams();
   const index = articles.findIndex((a) => a.slug === slug);
@@ -11,11 +15,9 @@ export default function ArticlePage() {
   const { title, date, Body } = articles[index];
   const prev = articles[index - 1];
   const next = articles[index + 1];
-  const linkClass =
-    "link-motion inline-flex items-center gap-1 text-base text-link hover:text-link-hover transition-colors duration-200";
 
   return (
-    <DetailLayout title={title} meta={`Design and AI · ${date}`}>
+    <DetailLayout title={title} meta={`Design and AI · ${date}`} editorial>
       <Body />
       <nav aria-label="More in this series" className="flex justify-between gap-4 pt-6 border-t border-border/70">
         {prev ? (
