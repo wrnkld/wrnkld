@@ -247,10 +247,8 @@
 
   /* Table columns that land on the same x as .home-grid's: the outer gutter and
      one gap are folded into the column boxes, so cell text lines up exactly. */
-  .home-list-col-2, .home-list-col-3 { width: 0; }
   @media (min-width: 768px) {
     .home-list-col-1 { width: calc(2.5rem + var(--home-col-1) + var(--home-grid-gap)); }
-    .home-list-col-2 { width: auto; }
     .home-list-col-3 { width: calc(2.5rem + var(--home-col-3)); }
   }
 
