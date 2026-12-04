@@ -75,7 +75,7 @@ export function ToolsBody() {
           So, can AI help do that? I'll get into that in Pt 2.
         </p>
 
-        <hr className="-mx-5 border-t border-border/70" />
+        <hr className="border-t border-border/70" />
         <div className="text-base text-muted-foreground space-y-2">
           <p><sup>1</sup> Psychology major = no ragrets</p>
           <p><sup>2</sup> Shout out Josh Hart</p>

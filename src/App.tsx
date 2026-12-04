@@ -10,6 +10,7 @@ import MonteCarlo from "./pages/work/MonteCarlo";
 import Tanium from "./pages/work/Tanium";
 import Books from "./pages/about/Books";
 import Records from "./pages/about/Records";
+import Article from "./pages/writing/Article";
 
 const App = () => (
   <TooltipProvider>
@@ -24,6 +25,7 @@ const App = () => (
         <Route path="/work/tanium" element={<Tanium />} />
         <Route path="/about/books" element={<Books />} />
         <Route path="/about/records" element={<Records />} />
+        <Route path="/writing/:slug" element={<Article />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

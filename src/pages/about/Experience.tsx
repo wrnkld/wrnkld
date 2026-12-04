@@ -1,40 +1,25 @@
 import { DetailLayout } from "@/components/DetailLayout";
-import { Row } from "@/components/Row";
 import { experience, education } from "@/data/experience";
 
 export default function ExperiencePage() {
   return (
     <DetailLayout title="Experience">
-      <div className="full-bleed">
+      <ol className="border-t border-border/70">
         {experience.map((job) => (
-          <Row
-            key={job.company}
-            noHover
-            className="md:px-10 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-1 md:gap-8 border-b-0 font-body text-base leading-relaxed"
-          >
-            <div className="flex flex-col gap-1">
+          <li key={job.company} className="py-5 border-b border-border/70 font-body text-base leading-relaxed">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <span className="font-medium text-foreground">{job.company}</span>
               <span className="text-muted-foreground tabular-nums">{job.years}</span>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-foreground">{job.role}</span>
-              {job.description && (
-                <span className="text-muted-foreground">
-                  {job.description}
-                </span>
-              )}
-            </div>
-          </Row>
+            <p className="text-foreground">{job.role}</p>
+            {job.description && <p className="mt-1 text-muted-foreground">{job.description}</p>}
+          </li>
         ))}
-        <Row
-          noHover
-          className="md:px-10 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-1 md:gap-8 border-b-0 font-body text-base leading-relaxed"
-        >
+        <li className="py-5 border-b border-border/70 font-body text-base leading-relaxed">
           <span className="font-medium text-foreground">{education.school}</span>
-          <span className="text-foreground">{education.degree}</span>
-        </Row>
-
-      </div>
+          <p className="text-foreground">{education.degree}</p>
+        </li>
+      </ol>
     </DetailLayout>
   );
 }

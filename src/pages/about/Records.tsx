@@ -32,7 +32,10 @@ export default function Records() {
         A relatively exhaustive list of records I like. Updated often.
       </p>
 
+      <div className="full-bleed px-6">
       <CollectionSearch value={query} onChange={setQuery} placeholder={`Search ${records.length} records`} />
+
+      </div>
 
       <CollectionTable
         items={filtered}
