@@ -23,7 +23,7 @@ export function DetailLayout({ title, children, caseStudy = false }: DetailLayou
               <ArrowLeft className="link-arrow link-arrow-back h-4 w-4" />
               Back
             </Link>
-            <h1 className={`heading-title ${caseStudy ? "reading" : "max-w-3xl"}`}>
+            <h1 className="heading-title">
               {title}
             </h1>
           </div>
@@ -31,7 +31,7 @@ export function DetailLayout({ title, children, caseStudy = false }: DetailLayou
       </header>
 
       <main className="max-w-6xl mx-auto px-6 pt-3 pb-10 md:pt-4 animate-fade-in">
-        <div className={`px-5 md:px-10 space-y-6 md:space-y-8 ${caseStudy ? "[&>:is(p,h2)]:max-w-[var(--reading-width)]" : "[&>p]:max-w-3xl"}`}>{children}</div>
+        <div className={`px-5 md:px-10 space-y-6 md:space-y-8`}>{children}</div>
       </main>
     </div>
   );

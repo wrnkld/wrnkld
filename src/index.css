@@ -100,9 +100,7 @@
     font-size: 1.0546875rem;
     line-height: 1.7;
     color: hsl(var(--foreground));
-    max-width: 48rem;
   }
-  .case-study .lead { max-width: var(--reading-width); }
 
   /* Scoped dark palette for the Monte Carlo CLI console. Only the terminal
      panel goes dark; the rest of the page stays on the site's slate tokens. */
