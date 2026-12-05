@@ -8,7 +8,12 @@ export function BrightblackBody() {
   return (
     <EssayLayout
       footnotes={
-        <p data-note-for="1"><sup>1</sup> The Lowdown, the Ethan Hawke show</p>
+        <>
+          <p data-note-for="1"><sup>1</sup> Everybody Daylight.</p>
+          <p data-note-for="2"><sup>2</sup> Lots of JJ Cale.</p>
+          <p data-note-for="3"><sup>3</sup> I don't own a CD player. My son's Subaru Crosstrek has one.</p>
+          <p data-note-for="4"><sup>4</sup> Apparently I type suspiciously fast.</p>
+        </>
       }
     >
       <p>
@@ -48,8 +53,40 @@ export function BrightblackBody() {
       <p>
         A friend recently told me that one of their songs<FootnoteRef number={1} />{" "}
         was used in an episode of The Lowdown, the Ethan Hawke show I haven't
-        watched yet. This led me to an interview on Aquarium Drunkard.
+        watched yet. This led me to an interview on Aquarium Drunkard with Sterlin
+        Harjo (who also made Reservation Dogs) about the music in the show.<FootnoteRef number={2} />
       </p>
+
+      <p>
+        Harjo mentioned that he'd actually wanted to use something from their
+        first record.
+      </p>
+
+      <p>
+        Ala.Cali.Tucky is long out of print, and I couldn't find it on any
+        streaming service. My only copy was an MP3 I'd ripped from YouTube. For a
+        band I love this much, I knew embarrassingly little about it.
+      </p>
+
+      <p>
+        So I ordered a CD from someone in Berlin on eBay.<FootnoteRef number={3} />
+      </p>
+
+      <p>
+        It arrived in a cardboard sleeve (so much better than jewel cases),
+        complete with lyrics. The lyrics are exactly what you'd expect if you've
+        listened to the band — some relatively sparse, stonery poetry about
+        nature.
+      </p>
+
+      <p>
+        Which brings me back to Genius.com. There was something satisfying and a
+        little old-school about adding something to the internet that wasn't there
+        before. Even if Genius made me wait five minutes between submitting
+        songs.<FootnoteRef number={4} />
+      </p>
+
+      <p>Anyway, I really love this band.</p>
     </EssayLayout>
   );
 }
