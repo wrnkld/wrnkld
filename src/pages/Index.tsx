@@ -236,6 +236,7 @@ function ListColumn({
           <li key={row.id} className="px-5 py-3 border-b border-border/70 last:border-b-0">
             <div className="text-foreground">{row.secondary}</div>
             <div className="text-muted-foreground">{row.primary}</div>
+            <div className="text-muted-foreground tabular-nums">{row.meta}</div>
           </li>
         ))}
       </ul>
