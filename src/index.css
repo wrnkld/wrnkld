@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    /* Editorial olive-paper palette; all surfaces and text share these roles. */
-    --background: 73.333 20% 91.176%;       /* pale olive #EBEDE4 */
-    --foreground: 82.5 11.111% 14.118%;     /* dark ink #252820 */
-    --surface: 73.333 25% 96.5%;            /* near-white panel surface */
+    /* Pink newsprint palette; every surface and state stays in the ink/rose family. */
+    --background: 343.846154 68.421053% 92.549020%; /* #F9DFE6 */
+    --foreground: 316.153846 29.545455% 17.254902%; /* #391F32 */
+    --surface: 343.846154 68.421053% 96%;
 
-    --popover: 73.333 25% 96.5%;
-    --popover-foreground: 82.5 11.111% 14.118%;
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
 
-    --primary: 82.5 11.111% 14.118%;
-    --primary-foreground: 73.333 20% 91.176%;
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
 
-    --muted: 77 14% 85%;
-    --muted-foreground: 85 6.186% 38.039%;  /* olive-gray #62675B */
+    --muted: 334.5 34.482759% 87%;
+    --muted-foreground: 316.153846 29.545455% 39%; /* lighter primary ink, not gray */
 
-    --border: 77.143 12.069% 77.255%;       /* subtle olive border #C8CCBE */
-    --surface-hover: 77.143 12.069% 77.255% / 0.3;
-    --input: 77.143 12.069% 77.255%;
-    --ring: 85 8% 45%;
+    --border: 334.5 34.482759% 77.254902%; /* #D9B1C2 */
+    --surface-hover: var(--border) / 0.3;
+    --input: var(--border);
+    --ring: var(--link);
 
     --radius: 0.5rem;
-    /* The single accent hue for text links (bold vermilion) — never blue. */
-    --link: 8.276 80.556% 42.353%;          /* vermilion #C32D15 */
-    --link-hover: 8.276 80.556% 33%;
-    --sankey-active: 198 45% 38%;
-    --sankey-free: 85 30% 34%;
-    --sankey-manual: 8.276 80.556% 42.353%;
-    --sankey-automatic: 35 72% 32%;
+    /* One accent for links, recommendations, and keyboard focus. */
+    --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
+    --link-hover: 342.253521 73.958333% 29%;
+    --sankey-active: var(--foreground);
+    --sankey-free: var(--muted-foreground);
+    --sankey-manual: var(--link);
+    --sankey-automatic: 334.5 45% 43%;
 
     /* Detail-page prose measure: ~half the 1024px content column, so media reads as clearly wider. */
     --reading-width: 34rem;
@@ -105,43 +105,39 @@
     color: hsl(var(--foreground));
   }
 
-  /* Scoped dark palette for the Monte Carlo CLI console. Only the terminal
-     panel goes dark; the rest of the page stays on the site's slate tokens. */
+  /* The console uses a dark plum inversion of the same newsprint palette. */
   .mc-terminal {
-    /* Derived from the site's olive-ink tokens: same 82.5 hue as --foreground,
-       carried down into the dark end of the ramp, so the terminal reads as
-       olive rather than a neutral black. */
-    --term-bg:     82.5 12% 6%;
-    --term-nav:    82.5 12% 7%;
-    --term-body:   82.5 12% 6%;
-    --term-hover:  82.5 10% 10%;
-    --term-active: 82.5 10% 12%;
-    --term-block:  80 12% 95% / 0.04;
-    --term-border: 82 10% 16%;
-    --term-t1:     80 12% 95%;    /* near-white ink */
-    --term-t2:     82 8% 55%;     /* olive-gray, same family as --muted-foreground */
-    --term-t3:     82 8% 40%;
-    --term-get:    85 45% 52%;
-    --term-accent: 8.276 80.556% 55%;
+    --term-bg:     316.153846 29.545455% 8%;
+    --term-nav:    316.153846 29.545455% 10%;
+    --term-body:   var(--term-bg);
+    --term-hover:  316.153846 29.545455% 14%;
+    --term-active: 316.153846 29.545455% 18%;
+    --term-block:  var(--background) / 0.04;
+    --term-border: 316.153846 29.545455% 28%;
+    --term-t1:     var(--background);
+    --term-t2:     334.5 34.482759% 72%;
+    --term-t3:     334.5 34.482759% 62%;
+    --term-get:    342.253521 73.958333% 76%;
+    --term-accent: 342.253521 73.958333% 70%;
   }
   .mc-terminal .tk-key,
   .mc-terminal .tk-value,
-  .mc-terminal .tk-path { color: hsl(190 55% 72%); }
-  .mc-terminal .tk-str { color: hsl(45 65% 74%); }
-  .mc-terminal .tk-num { color: hsl(258 50% 78%); }
-  .mc-terminal .tk-bool { color: hsl(85 35% 66%); }
-  .mc-terminal .tk-null { color: hsl(8 65% 68%); }
+  .mc-terminal .tk-path { color: hsl(var(--term-t1)); }
+  .mc-terminal .tk-str { color: hsl(var(--term-get)); }
+  .mc-terminal .tk-num { color: hsl(var(--term-t2)); }
+  .mc-terminal .tk-bool { color: hsl(var(--term-get)); }
+  .mc-terminal .tk-null { color: hsl(var(--term-accent)); }
   .mc-terminal .tk-punc,
   .mc-terminal .tk-plain { color: hsl(var(--term-t3)); }
   .mc-terminal .tk-prompt { color: hsl(var(--term-get)); user-select: none; }
   .mc-terminal .tk-cmd { color: hsl(var(--term-t1)); }
-  .mc-terminal .tk-flag { color: hsl(45 65% 74%); }
+  .mc-terminal .tk-flag { color: hsl(var(--term-get)); }
   .mc-terminal .tk-comment { color: hsl(var(--term-t3)); }
   .mc-terminal .tk-header { color: hsl(var(--term-t2)); }
-  .mc-terminal .tk-method-get { color: hsl(85 45% 58%); font-weight: 500; }
-  .mc-terminal .tk-method-post { color: hsl(190 60% 62%); font-weight: 500; }
-  .mc-terminal .tk-method-patch { color: hsl(35 72% 52%); font-weight: 500; }
-  .mc-terminal .tk-method-delete { color: hsl(8 70% 62%); font-weight: 500; }
+  .mc-terminal .tk-method-get { color: hsl(var(--term-get)); font-weight: 500; }
+  .mc-terminal .tk-method-post { color: hsl(var(--term-t1)); font-weight: 500; }
+  .mc-terminal .tk-method-patch { color: hsl(var(--term-t2)); font-weight: 500; }
+  .mc-terminal .tk-method-delete { color: hsl(var(--term-accent)); font-weight: 500; }
   .mc-terminal .term-cursor {
     display: inline-block; width: 6px; height: 13px;
     background: hsl(var(--term-t1)); vertical-align: text-bottom;
@@ -149,7 +145,7 @@
   }
   @keyframes term-blink { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 
-  .text-additions { color: hsl(85 40% 32%); }
+  .text-additions { color: hsl(var(--foreground)); }
   .text-deletions { color: hsl(var(--link)); }
 
   @keyframes fade-in-up {
@@ -198,7 +194,7 @@
 
   /* Semantic type set — every text role on the site maps to one of these:
      page title (primary, 500), section heading (secondary, 400),
-     body/item title (primary, 400), meta (secondary, 400), links (raspberry). */
+     body/item title (primary, 400), meta (secondary, 400), links (accent). */
   .heading-title {
     font-family: var(--font-display);
     font-size: 1.171875rem;
