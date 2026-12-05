@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    /* Pink newsprint palette; every surface and state stays in the ink/rose family. */
-    --background: 343.846154 68.421053% 92.549020%; /* #F9DFE6 */
+    /* Dusty-blush newsprint: restrained surfaces, dark ink, selective raspberry. */
+    --background: 348 26.315789% 92.549020%; /* #F1E7E9 */
     --foreground: 316.153846 29.545455% 17.254902%; /* #391F32 */
-    --surface: 343.846154 68.421053% 96%;
+    --surface: 348 24% 96%;
 
     --popover: var(--surface);
     --popover-foreground: var(--foreground);
@@ -15,11 +15,11 @@
     --primary: var(--foreground);
     --primary-foreground: var(--background);
 
-    --muted: 334.5 34.482759% 87%;
-    --muted-foreground: 316.153846 29.545455% 39%; /* lighter primary ink, not gray */
+    --muted: 338.823529 19.540230% 89%;
+    --muted-foreground: 316.153846 18% 39%; /* quieter primary-derived plum ink */
 
-    --border: 334.5 34.482759% 77.254902%; /* #D9B1C2 */
-    --surface-hover: var(--border) / 0.3;
+    --border: 338.823529 19.540230% 82.941176%; /* #DCCBD1 */
+    --surface-hover: var(--border) / 0.22;
     --input: var(--border);
     --ring: var(--link);
 
@@ -30,7 +30,7 @@
     --sankey-active: var(--foreground);
     --sankey-free: var(--muted-foreground);
     --sankey-manual: var(--link);
-    --sankey-automatic: 334.5 45% 43%;
+    --sankey-automatic: 40 19.402985% 37%; /* subdued olive counterpoint, AA on blush */
 
     /* Detail-page prose measure: ~half the 1024px content column, so media reads as clearly wider. */
     --reading-width: 34rem;
@@ -115,10 +115,10 @@
     --term-block:  var(--background) / 0.04;
     --term-border: 316.153846 29.545455% 28%;
     --term-t1:     var(--background);
-    --term-t2:     334.5 34.482759% 72%;
-    --term-t3:     334.5 34.482759% 62%;
-    --term-get:    342.253521 73.958333% 76%;
-    --term-accent: 342.253521 73.958333% 70%;
+    --term-t2:     338.823529 19.540230% 72%;
+    --term-t3:     338.823529 19.540230% 62%;
+    --term-get:    342.253521 45% 76%;
+    --term-accent: 342.253521 45% 70%;
   }
   .mc-terminal .tk-key,
   .mc-terminal .tk-value,
