@@ -3,6 +3,7 @@
 - [x] Update adoption description and verify the page.
 
 # Homepage updates
+- [x] Explore editorial typography and a paper/near-black/raspberry palette using shared tokens only; verify existing layout, links, and mobile rendering.
 - [x] Refine shared typography and section spacing, separate Books and Records, and verify whitespace-only hover previews across viewport sizes.
 - [x] Simplify section headings and retain January 2026 on the writing heading; verify desktop/mobile.
 - [x] Match detail-page desktop insets and separate homepage heading sizes; verify alignment and mobile overflow.

@@ -1,35 +1,43 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 
+@font-face {
+  font-family: 'Tiempos Text';
+  src: url('/fonts/tiempos-text-web-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Tailwind / shadcn slate family */
-    --background: 0 0% 98%;        /* off-white #fafafa */
-    --foreground: 222 47% 11%;      /* slate-900 */
+    /* Editorial paper palette; all surfaces and text share these roles. */
+    --background: 42.857 33.333% 95.882%; /* paper #F8F6F1 */
+    --foreground: 40 4.615% 12.745%; /* warm near-black */
     --surface: 0 0% 100%;           /* white panel surface */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 40 4.615% 12.745%;
 
-    --primary: 222 47% 11%;         /* slate-900 */
-    --primary-foreground: 210 40% 98%;
+    --primary: 40 4.615% 12.745%;
+    --primary-foreground: 42.857 33.333% 95.882%;
 
-    --muted: 210 40% 96%;           /* slate-100 */
-    --muted-foreground: 215 16% 47%;/* slate-500 */
+    --muted: 40 16% 93%;
+    --muted-foreground: 30 5% 44%;
 
-    --border: 214 32% 91%;          /* slate-200 */
-    --surface-hover: 214 32% 91% / 0.3;
-    --input: 214 32% 91%;
-    --ring: 215 20% 65%;            /* slate-400 */
+    --border: 40 12% 85%;
+    --surface-hover: 40 12% 85% / 0.3;
+    --input: 40 12% 85%;
+    --ring: 30 5% 60%;
 
     --radius: 0.5rem;
     /* The single accent hue for text links (dark raspberry) — never blue. */
-    --link: 338.361 59.804% 40%;
-    --link-hover: 338.361 59.804% 30%;
+    --link: 338 69% 38%;
+    --link-hover: 338 69% 29%;
     --sankey-active: 205 65% 44%;
     --sankey-free: 168 44% 40%;
     --sankey-manual: 330 55% 48%;
@@ -49,7 +57,7 @@
     --essay-notes-col: 16rem;
     --essay-notes-gap: 3rem;
 
-    --font-display: 'Inter', system-ui, sans-serif;
+    --font-display: 'Tiempos Text', Georgia, serif;
     --font-body:    'Inter', system-ui, sans-serif;
     --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
   }
