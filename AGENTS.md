@@ -1,6 +1,6 @@
 # Architecture rules
 
-- Load editorial heading fonts from the existing local webfont assets through shared CSS font roles; keep body and monospace roles independent so typography experiments do not change layouts or code samples.
+- Load the site's variable typeface through a Google Fonts head stylesheet and shared CSS font roles with inherited automatic optical sizing; keep sizes and layout independent so font experiments remain typography-only.
 - Keep case-study Sankey datasets separate from the reusable d3-sankey SVG renderer so customer counts can be tested without rendering a page.
 - Keep confirmed full-research summary totals separate from the partial research matrix and representative rows so presentation changes cannot alter reported totals.
 - Keep PR count provenance in the PR dataset (illustrative flags) without inventing GitHub identifiers; identifiers and counts come from the user's research screenshot.

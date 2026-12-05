@@ -3,6 +3,7 @@
 - [x] Update adoption description and verify the page.
 
 # Homepage updates
+- [x] Switch site typography to Bricolage Grotesque with automatic optical sizing while preserving existing sizes, spacing, layout, and colors.
 - [x] Explore editorial typography and a paper/near-black/raspberry palette using shared tokens only; verify existing layout, links, and mobile rendering.
 - [x] Refine shared typography and section spacing, separate Books and Records, and verify whitespace-only hover previews across viewport sizes.
 - [x] Simplify section headings and retain January 2026 on the writing heading; verify desktop/mobile.
