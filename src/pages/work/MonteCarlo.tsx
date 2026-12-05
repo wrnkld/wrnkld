@@ -1,5 +1,6 @@
 import { DetailLayout } from "@/components/DetailLayout";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useSortedRows } from "@/lib/useSortedRows";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpDown, Plus, Minus } from "lucide-react";
 import {
@@ -17,7 +18,7 @@ import mcdIntegrations from "@/assets/montecarlo/mcd-addint.png";
 import mcdJob from "@/assets/montecarlo/mcd-job.png";
 import { SankeyDiagram } from "@/components/SankeyDiagram";
 import { troubleshootingSankey } from "@/data/troubleshooting";
-import { customerFeedback, representativeFeedback } from "@/data/customerResearch";
+import { representativeFeedback } from "@/data/customerResearch";
 import { pullRequests } from "@/data/monteCarloPullRequests";
 import dualAssetSelectorDoc from "@/content/agent-docs/dual-asset-selector.md?raw";
 import tableDoc from "@/content/agent-docs/table.md?raw";
@@ -31,75 +32,40 @@ const AGENT_DOCS = [
   { title: "table-lists.md", body: tableDoc },
 ];
 
+type PullRequest = (typeof pullRequests)[number];
+type Feedback = (typeof representativeFeedback)[number];
+type PullRequestSortField = "order" | "title" | "files" | "additions" | "deletions";
+type FeedbackSortField = "customer" | "role" | "studies";
 
-
-export default function MonteCarlo() {
-  type SortField = "order" | "title" | "files" | "additions" | "deletions";
-  const [sortField, setSortField] = useState<SortField>("order");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
-
-  type FeedbackSortField = "customer" | "role" | "studies";
-  const [feedbackSortField, setFeedbackSortField] = useState<FeedbackSortField>("customer");
-  const [feedbackSortDirection, setFeedbackSortDirection] = useState<"asc" | "desc">("asc");
-
-  const handleSort = (field: SortField) => {
-    if (sortField === field) {
-      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
-    } else {
-      setSortField(field);
-      setSortDirection("asc");
-    }
-  };
-
-  const sortedPullRequests = useMemo(() => {
-    const value = (pr: (typeof pullRequests)[number]) => pr[sortField];
-    return [...pullRequests].sort((a, b) => {
-      const av = value(a);
-      const bv = value(b);
-      const comparison =
-        typeof av === "string" && typeof bv === "string" ? av.localeCompare(bv) : Number(av) - Number(bv);
-      return sortDirection === "asc" ? comparison : -comparison;
-    });
-  }, [sortField, sortDirection]);
-
-  const handleFeedbackSort = (field: FeedbackSortField) => {
-    if (feedbackSortField === field) {
-      setFeedbackSortDirection(feedbackSortDirection === "asc" ? "desc" : "asc");
-    } else {
-      setFeedbackSortField(field);
-      setFeedbackSortDirection("asc");
-    }
-  };
-
-  const sortedFeedback = useMemo(() => {
-    const value = (fb: (typeof customerFeedback)[number]) => fb[feedbackSortField];
-    return [...representativeFeedback].sort((a, b) => {
-      const av = value(a);
-      const bv = value(b);
-      const comparison =
-        typeof av === "string" && typeof bv === "string" ? av.localeCompare(bv) : Number(av) - Number(bv);
-      return feedbackSortDirection === "asc" ? comparison : -comparison;
-    });
-  }, [feedbackSortField, feedbackSortDirection]);
-
-  const SortHeader = ({ field, children }: { field: SortField; children: React.ReactNode }) => (
+function SortHeader<Field extends string>({
+  field,
+  onSort,
+  children,
+}: {
+  field: Field;
+  onSort: (field: Field) => void;
+  children: React.ReactNode;
+}) {
+  return (
     <button
-      onClick={() => handleSort(field)}
+      onClick={() => onSort(field)}
       className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200"
     >
       {children}
       <ArrowUpDown className="h-3 w-3" />
     </button>
   );
+}
 
-  const FeedbackSortHeader = ({ field, children }: { field: FeedbackSortField; children: React.ReactNode }) => (
-    <button
-      onClick={() => handleFeedbackSort(field)}
-      className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200"
-    >
-      {children}
-      <ArrowUpDown className="h-3 w-3" />
-    </button>
+export default function MonteCarlo() {
+  const { sortedRows: sortedPullRequests, handleSort } = useSortedRows<PullRequest, PullRequestSortField>(
+    pullRequests,
+    "order",
+    "desc",
+  );
+  const { sortedRows: sortedFeedback, handleSort: handleFeedbackSort } = useSortedRows<Feedback, FeedbackSortField>(
+    representativeFeedback,
+    "customer",
   );
 
   return (
@@ -126,26 +92,26 @@ export default function MonteCarlo() {
         Designed investigation workflows that connect query costs, latency, execution history, and AI-generated analysis across Snowflake, dbt, Airflow, and Looker.
       </p>
 
-<div className="full-bleed">
-  <img src={mcdWrites} alt="Monte Carlo write queries overview showing total credits and query performance trends" className="w-full h-auto border border-border/40" />
-</div>
+      <div className="full-bleed">
+        <img src={mcdWrites} alt="Monte Carlo write queries overview showing total credits and query performance trends" className="w-full h-auto border border-border/40" />
+      </div>
 
-<div className="full-bleed">
-  <img src={mcdWrite} alt="Monte Carlo write query detail with observability agent explaining performance" className="w-full h-auto border border-border/40" />
-</div>
+      <div className="full-bleed">
+        <img src={mcdWrite} alt="Monte Carlo write query detail with observability agent explaining performance" className="w-full h-auto border border-border/40" />
+      </div>
 
-<h2 className="heading-section">Integrations</h2>
-<p className="text-body">
-  Designed a unified framework for connecting data warehouses, orchestration tools, repositories, BI platforms, and incident-response systems.
-</p>
+      <h2 className="heading-section">Integrations</h2>
+      <p className="text-body">
+        Designed a unified framework for connecting data warehouses, orchestration tools, repositories, BI platforms, and incident-response systems.
+      </p>
 
-<div className="full-bleed">
-  <img src={mcdIntegrations} alt="Monte Carlo add integration page showing integration categories and popular connections" className="w-full h-auto border border-border/40" />
-</div>
+      <div className="full-bleed">
+        <img src={mcdIntegrations} alt="Monte Carlo add integration page showing integration categories and popular connections" className="w-full h-auto border border-border/40" />
+      </div>
 
-<div className="full-bleed">
-  <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
-</div>
+      <div className="full-bleed">
+        <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
+      </div>
 
       <h2 className="heading-section">Design engineer</h2>
       <p className="text-body">
@@ -157,19 +123,19 @@ export default function MonteCarlo() {
           <TableHeader>
             <TableRow className="surface-tint-hover border-b-border/70">
               <TableHead className="w-[90px] hidden md:table-cell">
-                <SortHeader field="order">PR</SortHeader>
+                <SortHeader onSort={handleSort} field="order">PR</SortHeader>
               </TableHead>
               <TableHead>
-                <SortHeader field="title">Title</SortHeader>
+                <SortHeader onSort={handleSort} field="title">Title</SortHeader>
               </TableHead>
               <TableHead className="text-right w-[90px] hidden md:table-cell">
-                <SortHeader field="files">Files</SortHeader>
+                <SortHeader onSort={handleSort} field="files">Files</SortHeader>
               </TableHead>
               <TableHead className="text-right w-[70px] hidden md:table-cell">
-                <SortHeader field="additions">Added</SortHeader>
+                <SortHeader onSort={handleSort} field="additions">Added</SortHeader>
               </TableHead>
               <TableHead className="text-right w-[70px] hidden md:table-cell">
-                <SortHeader field="deletions">Removed</SortHeader>
+                <SortHeader onSort={handleSort} field="deletions">Removed</SortHeader>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -214,13 +180,13 @@ export default function MonteCarlo() {
           <TableHeader>
             <TableRow className="surface-tint-hover border-b-border/70">
               <TableHead className="w-[180px]">
-                <FeedbackSortHeader field="customer">Customer</FeedbackSortHeader>
+                <SortHeader onSort={handleFeedbackSort} field="customer">Customer</SortHeader>
               </TableHead>
               <TableHead className="w-[160px]">
-                <FeedbackSortHeader field="role">Role</FeedbackSortHeader>
+                <SortHeader onSort={handleFeedbackSort} field="role">Role</SortHeader>
               </TableHead>
               <TableHead className="text-right w-[90px]">
-                <FeedbackSortHeader field="studies">Studies</FeedbackSortHeader>
+                <SortHeader onSort={handleFeedbackSort} field="studies">Studies</SortHeader>
               </TableHead>
             </TableRow>
           </TableHeader>

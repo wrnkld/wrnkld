@@ -1,10 +1,4 @@
-
-
-import { EssayLayout } from "@/components/EssayLayout";
-
-function FootnoteRef({ number }: { number: number }) {
-  return <sup data-note={number} className="text-muted-foreground">{number}</sup>;
-}
+import { EssayLayout, FootnoteRef } from "@/components/EssayLayout";
 
 export function ToolsBody() {
   return (

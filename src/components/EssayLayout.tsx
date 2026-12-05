@@ -8,6 +8,10 @@ interface EssayLayoutProps {
 
 const NOTE_GAP = 12;
 
+export function FootnoteRef({ number }: { number: number }) {
+  return <sup data-note={number} className="text-muted-foreground">{number}</sup>;
+}
+
 /** On wide screens, places each note level with its marker line, pushing down to avoid overlap. */
 export function EssayLayout({ children, footnotes }: EssayLayoutProps) {
   const proseRef = useRef<HTMLDivElement>(null);

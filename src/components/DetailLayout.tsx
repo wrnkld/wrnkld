@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 interface DetailLayoutProps {
   title: string;
   children: ReactNode;
-  /** Case studies get a narrower prose measure and wider media. */
+  /** Case studies widen media beyond the standard container at xl. */
   caseStudy?: boolean;
 }
 

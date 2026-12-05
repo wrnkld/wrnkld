@@ -19,24 +19,21 @@ import {
 /* ---------- shared bits ---------- */
 
 function Band({
-  kicker,
   headline,
-  headlineSize,
+  intro = false,
   date,
   children,
 }: {
-  kicker: string;
   headline: string;
-  headlineSize?: string;
+  intro?: boolean;
   date?: string;
   children?: React.ReactNode;
 }) {
-  const isIntro = kicker === "01 — Hello";
   return (
     <section>
       <div className="max-w-6xl mx-auto px-6">
         <div className="px-5 sm:px-10 home-section-gap home-heading-gap flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h2 className={`${isIntro ? `heading-title heading-intro ${headlineSize ?? ""}` : "heading-section"}`}>
+          <h2 className={intro ? "heading-title heading-intro" : "heading-section"}>
             {headline}
           </h2>
           {date && <span className="ml-auto text-right font-body text-base text-muted-foreground tabular-nums">{date}</span>}
@@ -87,14 +84,12 @@ const FEATURED = [
     company: "Monte Carlo AI",
     to: "/work/montecarlo",
     image: monteCarloScreen,
-    imageAlt: "Monte Carlo write queries dashboard with credit usage and performance trends",
     blurb: "Agent trust platform. Founding designer, now Head of Design.",
   },
   {
     company: "Tanium",
     to: "/work/tanium",
     image: taniumScreen,
-    imageAlt: "Tanium Asset Adobe software inventory with installation counts and usage charts",
     blurb:
       "Enterprise cybersecurity. Senior IC across five products.",
   },
@@ -120,11 +115,11 @@ export default function Index() {
       </div>
 
       <Band
-        kicker="01 — Hello"
+        intro
         headline="Product design leader for complex software. I lead teams, stay hands-on, and work directly with customers to turn difficult problems into simple, elegant products."
       />
 
-      <Band kicker="Selected work" headline="Selected work">
+      <Band headline="Selected work">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {FEATURED.map((f) => (
             <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
@@ -132,10 +127,7 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band
-        kicker="02 — Independent projects"
-        headline="Things I've built"
-      >
+      <Band headline="Things I've built">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           <ProjectRow
             title="StudyDrop"
@@ -150,7 +142,7 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="03 — Experience" headline="Experience">
+      <Band headline="Experience">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {experience.slice(0, 3).map((j) => (
             <Row key={j.company} className="sm:px-10 home-grid">
@@ -170,7 +162,7 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="05 — Words" headline="Words, once in a blue moon">
+      <Band headline="Words, once in a blue moon">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
             <Link
@@ -190,14 +182,14 @@ export default function Index() {
         </div>
       </Band>
 
-      <Band kicker="04 — Books" headline="Books I've read">
+      <Band headline="Books I've read">
           <ListColumn
             to="/about/books"
             linkLabel="All books"
             rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
           />
       </Band>
-      <Band kicker="04 — Records" headline="Records I like">
+      <Band headline="Records I like">
           <ListColumn
             to="/about/records"
             linkLabel="All records"

@@ -32,8 +32,6 @@
     --sankey-manual: var(--link);
     --sankey-automatic: 40 19.402985% 37%; /* subdued olive counterpoint, AA on blush */
 
-    /* Detail-page prose measure: ~half the 1024px content column, so media reads as clearly wider. */
-    --reading-width: 34rem;
     --home-section-gap: 5rem;
     --home-heading-gap: 1.25rem;
     /* One three-column rhythm for every homepage list section: fixed outer
@@ -154,9 +152,6 @@
   }
   .animate-fade-in { animation: fade-in-up 0.3s ease-out forwards; }
 
-  /* Shared surface tint for card hover and table row hover.
-     Kept translucent so the page gridlines stay visible underneath. */
-  .surface-tint { background-color: hsl(var(--border) / 0.45); }
   .link-motion .link-arrow {
     transition: transform 200ms ease-out;
   }
@@ -231,7 +226,6 @@
   .home-section-gap { padding-top: var(--home-section-gap); }
   .home-heading-gap { padding-bottom: var(--home-heading-gap); }
   .home-link-gap { padding-top: 1rem; }
-  .reading { max-width: var(--reading-width); }
 
   /* Shared homepage grid: stacked on phones, three fixed columns on desktop. */
   .home-grid {

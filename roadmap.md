@@ -1,3 +1,8 @@
+# Codebase cleanup
+- [x] Remove unused components, packages, styles, and homepage props.
+- [x] Consolidate Monte Carlo sorting and essay footnote markers without behavior changes.
+- [x] Fix the Tailwind lint error and verify tests, desktop/mobile pages, and interactions.
+
 # Monte Carlo updates
 - [x] Replace Shipping copy and show ten PRs with clear count provenance.
 - [x] Update adoption description and verify the page.
