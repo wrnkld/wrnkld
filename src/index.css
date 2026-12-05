@@ -19,7 +19,7 @@
     --muted-foreground: 316.153846 18% 39%; /* quieter primary-derived plum ink */
 
     --border: 338.823529 19.540230% 82.941176%; /* #DCCBD1 */
-    --surface-hover: var(--border) / 0.22;
+    --surface-hover: 0 100% 98.823529%; /* near-white #FFF9F9 */
     --input: var(--border);
     --ring: var(--link);
 
@@ -157,7 +157,6 @@
   /* Shared surface tint for card hover, table row hover and the toggle track.
      Kept translucent so the page gridlines stay visible underneath. */
   .surface-tint { background-color: hsl(var(--border) / 0.45); }
-  .surface-tint-hover:hover { background-color: hsl(var(--surface-hover)); }
   .link-motion .link-arrow {
     transition: transform 200ms ease-out;
   }
@@ -291,6 +290,10 @@
   }
 
 }
+
+/* Override generic transition utilities so row hover changes only its background. */
+.surface-tint-hover { transition: background-color 120ms ease-out; }
+.surface-tint-hover:hover { background-color: hsl(var(--surface-hover)); }
 
 /* Sankey tone classes. Deliberately OUTSIDE @layer utilities: the class name is
    built at runtime (`sankey-${tone}`), so Tailwind's scanner never sees a literal

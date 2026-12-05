@@ -67,7 +67,7 @@ function ProjectRow({
     <div className="home-grid">
       <span className="company-name text-foreground">{title}</span>
       <span className="text-muted-foreground">{blurb}</span>
-      <span className="inline-flex items-center gap-1 text-link group-hover:text-link-hover transition-colors duration-200">
+      <span className="inline-flex items-center gap-1 text-link">
         {href ? <>Visit <ArrowUpRight className="link-arrow link-arrow-external h-4 w-4" /></> : <>Case study <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" /></>}
       </span>
     </div>
@@ -181,7 +181,7 @@ export default function Index() {
               <div className="home-grid">
                 <span className="text-foreground">{w.title}</span>
                 <span className="text-muted-foreground tabular-nums">{w.date}</span>
-                <span className="inline-flex items-center gap-1 text-link group-hover:text-link-hover transition-colors duration-200">
+                <span className="inline-flex items-center gap-1 text-link">
                   Read <ArrowRight className="link-arrow link-arrow-forward h-4 w-4" />
                 </span>
               </div>
