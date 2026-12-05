@@ -20,6 +20,9 @@
 
     --border: 338.823529 19.540230% 82.941176%; /* #DCCBD1 */
     --surface-hover: 0 100% 98.823529%; /* near-white #FFF9F9 */
+    --segment-track: 340 42.857143% 86.274510%; /* #EBCDD7 */
+    --segment-selected: var(--surface-hover);
+    --segment-text: 330.731707 20.398010% 39.411765%; /* #795064 */
     --input: var(--border);
     --ring: var(--link);
 
