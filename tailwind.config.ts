@@ -22,10 +22,8 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        segment: {
-          track: "hsl(var(--segment-track))",
-          selected: "hsl(var(--segment-selected))",
-          text: "hsl(var(--segment-text))",
+        surface: {
+          hover: "hsl(var(--surface-hover))",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

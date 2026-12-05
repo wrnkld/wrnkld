@@ -20,9 +20,6 @@
 
     --border: 338.823529 19.540230% 82.941176%; /* #DCCBD1 */
     --surface-hover: 0 100% 98.823529%; /* near-white #FFF9F9 */
-    --segment-track: 340 42.857143% 86.274510%; /* #EBCDD7 */
-    --segment-selected: var(--surface-hover);
-    --segment-text: 330.731707 20.398010% 39.411765%; /* #795064 */
     --input: var(--border);
     --ring: var(--link);
 
@@ -157,7 +154,7 @@
   }
   .animate-fade-in { animation: fade-in-up 0.3s ease-out forwards; }
 
-  /* Shared surface tint for card hover, table row hover and the toggle track.
+  /* Shared surface tint for card hover and table row hover.
      Kept translucent so the page gridlines stay visible underneath. */
   .surface-tint { background-color: hsl(var(--border) / 0.45); }
   .link-motion .link-arrow {
