@@ -174,9 +174,15 @@
   .table-gutter :is(th, td):first-child { padding-left: 1.25rem; }
   .table-gutter :is(th, td):last-child { padding-right: 1.25rem; }
 
+  /* Homepage rows switch to the 2.5rem gutter at sm, so tables must too. */
+  @media (min-width: 640px) {
+    .homepage .table-gutter :is(th, td):first-child { padding-left: 2.5rem; }
+    .homepage .table-gutter :is(th, td):last-child { padding-right: 2.5rem; }
+  }
+
   @media (min-width: 768px) {
-    :is(.homepage, .detail-page) .table-gutter :is(th, td):first-child { padding-left: 2.5rem; }
-    :is(.homepage, .detail-page) .table-gutter :is(th, td):last-child { padding-right: 2.5rem; }
+    .detail-page .table-gutter :is(th, td):first-child { padding-left: 2.5rem; }
+    .detail-page .table-gutter :is(th, td):last-child { padding-right: 2.5rem; }
     .detail-page .full-bleed { margin-left: -2.5rem; margin-right: -2.5rem; }
   }
 
