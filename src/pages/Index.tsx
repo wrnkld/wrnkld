@@ -162,6 +162,21 @@ export default function Index() {
         </div>
       </Band>
 
+      <Band headline="Books I've read">
+          <ListColumn
+            to="/about/books"
+            linkLabel="All books"
+            rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
+          />
+      </Band>
+      <Band headline="Records I like">
+          <ListColumn
+            to="/about/records"
+            linkLabel="All records"
+            rows={recentRecords.map((r) => ({ id: r.id, primary: r.artist, secondary: r.album, meta: r.year }))}
+          />
+      </Band>
+
       <Band headline="Words, once in a blue moon">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {WORDS.map((w) => (
@@ -180,21 +195,6 @@ export default function Index() {
             </Link>
           ))}
         </div>
-      </Band>
-
-      <Band headline="Books I've read">
-          <ListColumn
-            to="/about/books"
-            linkLabel="All books"
-            rows={recentBooks.map((b) => ({ id: b.id, primary: b.author, secondary: b.title, meta: b.year }))}
-          />
-      </Band>
-      <Band headline="Records I like">
-          <ListColumn
-            to="/about/records"
-            linkLabel="All records"
-            rows={recentRecords.map((r) => ({ id: r.id, primary: r.artist, secondary: r.album, meta: r.year }))}
-          />
       </Band>
 
 
