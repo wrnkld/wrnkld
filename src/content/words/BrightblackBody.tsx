@@ -5,7 +5,7 @@ export function BrightblackBody() {
     <EssayLayout
       footnotes={
         <>
-          <p data-note-for="1"><sup>1</sup> <a href="https://www.youtube.com/watch?v=UdigxGFhmFk" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors break-all">https://www.youtube.com/watch?v=UdigxGFhmFk</a>.</p>
+          <p data-note-for="1"><sup>1</sup> <a href="https://www.youtube.com/watch?v=UdigxGFhmFk" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors break-all">youtube.com/watch?v=UdigxGFhmFk</a></p>
           <p data-note-for="2"><sup>2</sup> Lots of JJ Cale.</p>
           <p data-note-for="3"><sup>3</sup> I don't own a CD player. My son's Subaru Crosstrek has one.</p>
           <p data-note-for="4"><sup>4</sup> Apparently I type suspiciously fast.</p>
