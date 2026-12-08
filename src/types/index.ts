@@ -11,4 +11,5 @@ export interface Record {
   year: number;
   artist: string;
   album: string;
+  vinyl?: boolean;
 }

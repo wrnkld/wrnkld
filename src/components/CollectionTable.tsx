@@ -22,12 +22,14 @@ interface CollectionTableProps<T extends Row> {
   items: T[];
   columns: Column<T>[];
   initialSort?: { key: Extract<keyof T, string>; direction: "asc" | "desc" };
+  isHighlighted?: (row: T) => boolean;
 }
 
 export function CollectionTable<T extends Row>({
   items,
   columns,
   initialSort,
+  isHighlighted = (row) => Boolean(row.recommended),
 }: CollectionTableProps<T>) {
   const [sortKey, setSortKey] = useState<Extract<keyof T, string> | null>(
     initialSort?.key ?? null,
@@ -101,7 +103,7 @@ export function CollectionTable<T extends Row>({
                   className={`${
                     column.key === "year" ? "whitespace-nowrap" : "[overflow-wrap:anywhere]"
                   } ${column.hiddenOnMobile ? "hidden md:table-cell" : ""} align-top ${
-                    row.recommended
+                    isHighlighted(row)
                       ? "text-recommended"
                       : column.tone === "primary"
                         ? "text-foreground"

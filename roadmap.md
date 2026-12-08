@@ -3,6 +3,11 @@
 - [x] Consolidate Monte Carlo sorting and essay footnote markers without behavior changes.
 - [x] Fix the Tailwind lint error and verify tests, desktop/mobile pages, and interactions.
 
+# Records toggle
+- [x] Match Books with All / Vinyl and raspberry ownership highlighting.
+- [ ] Populate vinyl ownership flags; waiting for the owner's album list.
+- [x] Verify filtering, search, and desktop/mobile controls.
+
 # Monte Carlo updates
 - [x] Replace Shipping copy and show ten PRs with clear count provenance.
 - [x] Update adoption description and verify the page.

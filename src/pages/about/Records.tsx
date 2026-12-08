@@ -3,6 +3,7 @@ import { DetailLayout } from "@/components/DetailLayout";
 import { CollectionTable, type Column } from "@/components/CollectionTable";
 import { CollectionSearch } from "@/components/CollectionSearch";
 import { records } from "@/data/records";
+import { selectRecords } from "@/data/recordSelection";
 
 type Record = (typeof records)[number];
 
@@ -14,34 +15,43 @@ const columns: Column<Record>[] = [
 
 export default function Records() {
   const [query, setQuery] = useState("");
+  const [tab, setTab] = useState("all");
+  const vinylOnly = tab === "vinyl";
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return records;
-    return records.filter(
-      (record) =>
-        record.album.toLowerCase().includes(q) ||
-        record.artist.toLowerCase().includes(q) ||
-        String(record.year).includes(q),
-    );
-  }, [query]);
+  const filtered = useMemo(() => selectRecords(records, query, vinylOnly), [query, vinylOnly]);
+  const scopeCount = vinylOnly ? records.filter((record) => record.vinyl).length : records.length;
 
   return (
     <DetailLayout title="Records">
       <p className="lead">
-        A relatively exhaustive list of records I like. Updated often.
+        A relatively exhaustive list of records I like. Updated often. Vinyl in raspberry.
       </p>
 
-      <CollectionSearch value={query} onChange={setQuery} placeholder={`Search ${records.length} records`} />
+      <CollectionSearch
+        value={query}
+        onChange={setQuery}
+        placeholder={`Search ${scopeCount} ${vinylOnly ? "vinyl " : ""}records`}
+        tabs={{
+          value: tab,
+          onChange: setTab,
+          options: [
+            { value: "all", label: "All" },
+            { value: "vinyl", label: "Vinyl" },
+          ],
+        }}
+      />
 
       <CollectionTable
         items={filtered}
         columns={columns}
         initialSort={{ key: "id", direction: "desc" }}
+        isHighlighted={(record) => Boolean(record.vinyl)}
       />
 
       {filtered.length === 0 && (
-        <p className="text-muted-foreground mt-8">No records match your search.</p>
+        <p className="text-muted-foreground mt-8">
+          {vinylOnly && scopeCount === 0 ? "No vinyl records marked yet." : "No records match your search."}
+        </p>
       )}
     </DetailLayout>
   );
