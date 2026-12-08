@@ -8,6 +8,8 @@ import { Row } from "@/components/Row";
 import { HoverPreview } from "@/components/HoverPreview";
 import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
 import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
+import studyDropScreen from "@/assets/projects/studydrop.png.asset.json";
+import sleevesScreen from "@/assets/projects/sleeves.png.asset.json";
 import {
   Table,
   TableBody,
@@ -133,11 +135,13 @@ export default function Index() {
             title="StudyDrop"
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
+            image={studyDropScreen.url}
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
+            image={sleevesScreen.url}
           />
         </div>
       </Band>
