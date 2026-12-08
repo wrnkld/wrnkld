@@ -68,7 +68,7 @@ export function BrightblackBody() {
       </p>
 
       <p>
-        It arrived in a cardboard sleeve (so much better than jewel cases),
+        It arrived in a cardboard sleeve (so much cooler than jewel cases),
         complete with lyrics. The lyrics are exactly what you'd expect if you've
         listened to the band — some relatively sparse, stonery poetry about
         nature.
