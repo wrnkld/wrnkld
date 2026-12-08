@@ -40,7 +40,7 @@ export function HoverPreview({
 
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || reduce) return;
-    const width = 288;
+    const width = 384;
     const height = width * 5 / 8;
     const gap = 24;
     if (window.innerWidth < width + gap * 2 || window.innerHeight < height + gap * 2) {
@@ -71,11 +71,11 @@ export function HoverPreview({
             src={image}
             alt=""
             aria-hidden
-            className="pointer-events-none fixed z-20 w-72 aspect-[8/5] object-cover object-left-top rounded-lg border border-border/40 bg-background shadow-hover-preview"
+            className="pointer-events-none fixed z-20 w-96 aspect-[8/5] object-cover object-left-top rounded-lg border border-border/40 bg-background shadow-hover-preview"
             style={position}
-            initial={{ opacity: 0, scale: 0.94, rotate: -7, y: 12 }}
-            animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, rotate: -5, y: 8 }}
+            initial={{ opacity: 0, scale: 0.94, rotate: 9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, rotate: 4, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, rotate: 6, y: 8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
           />
         )}
