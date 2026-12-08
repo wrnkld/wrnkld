@@ -5,6 +5,7 @@
 - Keep confirmed full-research summary totals separate from the partial research matrix and representative rows so presentation changes cannot alter reported totals.
 - Keep PR count provenance in the PR dataset (illustrative flags) without inventing GitHub identifiers; identifiers and counts come from the user's research screenshot.
 - Homepage case-study features reuse existing case-study screenshots rather than duplicate media, keeping previews consistent with the linked work.
+- Import the standalone project preview PNGs from src/assets/projects so they ship with the site on any deployment; retain historical hosted asset pointers for earlier versions.
 - Keep optional homepage section dates separate from heading text and allow their shared heading row to wrap, preserving semantic hierarchy on narrow screens.
 - Typography roles (page title 500, section heading muted, `.text-body`, `.text-meta`) plus sizes come from shared `.heading-title`, `.heading-intro`, `.heading-section`, `.heading-project`, and `.company-name` classes in index.css, keeping the hierarchy changeable in one place.
 - Detail-page prose uses the full standard container (no extra max-width); `DetailLayout caseStudy` only widens xl media bleed; Experience/Books/Records keep the default layout.

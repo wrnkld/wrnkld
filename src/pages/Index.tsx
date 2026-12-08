@@ -8,8 +8,8 @@ import { Row } from "@/components/Row";
 import { HoverPreview } from "@/components/HoverPreview";
 import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
 import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
-import studyDropScreen from "@/assets/projects/studydrop.png.asset.json";
-import sleevesScreen from "@/assets/projects/sleeves.png.asset.json";
+import studyDropScreen from "@/assets/projects/studydrop.png";
+import sleevesScreen from "@/assets/projects/sleeves.png";
 import {
   Table,
   TableBody,
@@ -17,9 +17,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-
-const studyDropPreview = new URL(studyDropScreen.url, "https://wrnkld.lovable.app").toString();
-const sleevesPreview = new URL(sleevesScreen.url, "https://wrnkld.lovable.app").toString();
 
 /* ---------- shared bits ---------- */
 
@@ -138,13 +135,13 @@ export default function Index() {
             title="StudyDrop"
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
-            image={studyDropPreview}
+            image={studyDropScreen}
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
-            image={sleevesPreview}
+            image={sleevesScreen}
           />
         </div>
       </Band>
