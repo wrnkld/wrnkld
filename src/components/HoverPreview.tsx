@@ -1,9 +1,9 @@
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-/* Floating preview in the whitespace beyond the content container. Touch,
-   reduced motion, and viewports without enough room show only the content. */
+/* Floating preview beside the cursor. Touch, reduced motion, and viewports
+   without enough room show only the content. */
 export function HoverPreview({
   image,
   children,
@@ -15,7 +15,6 @@ export function HoverPreview({
 }) {
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ left: 0, top: 0 });
 
   useEffect(() => {
@@ -32,18 +31,18 @@ export function HoverPreview({
 
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || reduce) return;
-    const container = ref.current?.closest(".max-w-6xl");
-    if (!container) return;
-    const right = container.getBoundingClientRect().right;
     const width = 288;
     const height = width * 5 / 8;
     const gap = 24;
-    if (window.innerWidth - right < width + gap * 2 || window.innerHeight < height + gap * 2) {
+    if (window.innerWidth < width + gap * 2 || window.innerHeight < height + gap * 2) {
       setShow(false);
       return;
     }
+    const left = e.clientX + width + gap > window.innerWidth - gap
+      ? e.clientX - width - gap
+      : e.clientX + gap;
     setPosition({
-      left: right + gap,
+      left: Math.max(gap, left),
       top: Math.max(gap, Math.min(e.clientY - height / 2, window.innerHeight - height - gap)),
     });
     setShow(true);
@@ -51,7 +50,6 @@ export function HoverPreview({
 
   return (
     <div
-      ref={ref}
       className={`relative ${className}`}
       onPointerEnter={move}
       onPointerMove={move}
