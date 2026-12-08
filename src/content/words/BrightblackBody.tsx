@@ -14,8 +14,7 @@ export function BrightblackBody() {
     >
       <p>
         I spent part of my weekend entering the lyrics to a 2004 record into
-        Genius.com. The record wasn't listed on the site. I'm not entirely sure
-        who I'm doing this for.
+        Genius.com. Kinda losing it over here.
       </p>
 
       <p>Brightblack Morning Light made three proper records:</p>
