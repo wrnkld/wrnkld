@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
@@ -16,6 +16,15 @@ export function HoverPreview({
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
   const [position, setPosition] = useState({ left: 0, top: 0 });
+  const preloadedImage = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (!image) return;
+    const preload = new Image();
+    preloadedImage.current = preload;
+    preload.src = image;
+    void preload.decode().catch(() => undefined);
+  }, [image]);
 
   useEffect(() => {
     const hide = () => setShow(false);
