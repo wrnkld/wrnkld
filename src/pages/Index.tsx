@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/table";
 
 
+const studyDropPreview = new URL(studyDropScreen.url, "https://wrnkld.lovable.app").toString();
+const sleevesPreview = new URL(sleevesScreen.url, "https://wrnkld.lovable.app").toString();
+
 /* ---------- shared bits ---------- */
 
 function Band({
@@ -135,13 +138,13 @@ export default function Index() {
             title="StudyDrop"
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
-            image={studyDropScreen.url}
+            image={studyDropPreview}
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
-            image={sleevesScreen.url}
+            image={sleevesPreview}
           />
         </div>
       </Band>
