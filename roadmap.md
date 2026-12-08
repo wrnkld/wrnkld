@@ -1,4 +1,5 @@
 # Codebase cleanup
+- [x] Small sweep: remove unused console styles and tooltip support, share sorting with regression tests, and verify unchanged pages.
 - [x] Remove unused components, packages, styles, and homepage props.
 - [x] Consolidate Monte Carlo sorting and essay footnote markers without behavior changes.
 - [x] Fix the Tailwind lint error and verify tests, desktop/mobile pages, and interactions.

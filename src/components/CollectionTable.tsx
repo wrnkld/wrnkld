@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useSortedRows } from "@/lib/useSortedRows";
+import { compareCollectionValues } from "@/lib/sorting";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import {
   Table,
@@ -31,32 +32,12 @@ export function CollectionTable<T extends Row>({
   initialSort,
   isHighlighted = (row) => Boolean(row.recommended),
 }: CollectionTableProps<T>) {
-  const [sortKey, setSortKey] = useState<Extract<keyof T, string> | null>(
+  const { sortedRows: sorted, sortField: sortKey, sortDirection: direction, handleSort } = useSortedRows<T, Extract<keyof T, string>>(
+    items,
     initialSort?.key ?? null,
-  );
-  const [direction, setDirection] = useState<"asc" | "desc">(
     initialSort?.direction ?? "asc",
+    compareCollectionValues,
   );
-
-  const sorted = useMemo(() => {
-    if (!sortKey) return items;
-    const factor = direction === "asc" ? 1 : -1;
-    return [...items].sort((a, b) => {
-      const av = a[sortKey];
-      const bv = b[sortKey];
-      if (typeof av === "number" && typeof bv === "number") return (av - bv) * factor;
-      return String(av).localeCompare(String(bv), undefined, { sensitivity: "base" }) * factor;
-    });
-  }, [items, sortKey, direction]);
-
-  const handleSort = (key: Extract<keyof T, string>) => {
-    if (key === sortKey) {
-      setDirection((prev) => (prev === "asc" ? "desc" : "asc"));
-    } else {
-      setSortKey(key);
-      setDirection("asc");
-    }
-  };
 
   return (
     <div className="full-bleed overflow-hidden table-gutter">

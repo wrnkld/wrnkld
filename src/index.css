@@ -104,46 +104,6 @@
     color: hsl(var(--foreground));
   }
 
-  /* The console uses a dark plum inversion of the same newsprint palette. */
-  .mc-terminal {
-    --term-bg:     316.153846 29.545455% 8%;
-    --term-nav:    316.153846 29.545455% 10%;
-    --term-body:   var(--term-bg);
-    --term-hover:  316.153846 29.545455% 14%;
-    --term-active: 316.153846 29.545455% 18%;
-    --term-block:  var(--background) / 0.04;
-    --term-border: 316.153846 29.545455% 28%;
-    --term-t1:     var(--background);
-    --term-t2:     338.823529 19.540230% 72%;
-    --term-t3:     338.823529 19.540230% 62%;
-    --term-get:    342.253521 45% 76%;
-    --term-accent: 342.253521 45% 70%;
-  }
-  .mc-terminal .tk-key,
-  .mc-terminal .tk-value,
-  .mc-terminal .tk-path { color: hsl(var(--term-t1)); }
-  .mc-terminal .tk-str { color: hsl(var(--term-get)); }
-  .mc-terminal .tk-num { color: hsl(var(--term-t2)); }
-  .mc-terminal .tk-bool { color: hsl(var(--term-get)); }
-  .mc-terminal .tk-null { color: hsl(var(--term-accent)); }
-  .mc-terminal .tk-punc,
-  .mc-terminal .tk-plain { color: hsl(var(--term-t3)); }
-  .mc-terminal .tk-prompt { color: hsl(var(--term-get)); user-select: none; }
-  .mc-terminal .tk-cmd { color: hsl(var(--term-t1)); }
-  .mc-terminal .tk-flag { color: hsl(var(--term-get)); }
-  .mc-terminal .tk-comment { color: hsl(var(--term-t3)); }
-  .mc-terminal .tk-header { color: hsl(var(--term-t2)); }
-  .mc-terminal .tk-method-get { color: hsl(var(--term-get)); font-weight: 500; }
-  .mc-terminal .tk-method-post { color: hsl(var(--term-t1)); font-weight: 500; }
-  .mc-terminal .tk-method-patch { color: hsl(var(--term-t2)); font-weight: 500; }
-  .mc-terminal .tk-method-delete { color: hsl(var(--term-accent)); font-weight: 500; }
-  .mc-terminal .term-cursor {
-    display: inline-block; width: 6px; height: 13px;
-    background: hsl(var(--term-t1)); vertical-align: text-bottom;
-    margin-left: 1px; animation: term-blink 1s step-end infinite;
-  }
-  @keyframes term-blink { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
-
   .text-additions { color: hsl(var(--foreground)); }
   .text-deletions { color: hsl(var(--link)); }
 
@@ -280,15 +240,6 @@
     .case-study .full-bleed.table-gutter :is(th, td):last-child { padding-right: 4rem; }
   }
 
-  /* Single treatment for kickers, eyebrows and any small metadata label. */
-  .meta-label {
-    font-family: var(--font-mono);
-    font-size: 9.375px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: hsl(var(--muted-foreground));
-  }
 
 }
 

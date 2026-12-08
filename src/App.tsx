@@ -1,4 +1,3 @@
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { Analytics } from "@vercel/analytics/react";
@@ -13,7 +12,7 @@ import Records from "./pages/about/Records";
 import Essay, { OldEssayRedirect } from "./pages/words/Essay";
 
 const App = () => (
-  <TooltipProvider>
+  <>
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
@@ -31,7 +30,7 @@ const App = () => (
       </Routes>
     </BrowserRouter>
     <Analytics />
-  </TooltipProvider>
+  </>
 );
 
 export default App;
