@@ -91,14 +91,14 @@ const FEATURED = [
     company: "Monte Carlo AI",
     to: "/work/montecarlo",
     image: monteCarloScreen,
-    angle: -5,
+    angle: -2.5,
     blurb: "Agent trust platform. Founding designer, now Head of Design.",
   },
   {
     company: "Tanium",
     to: "/work/tanium",
     image: taniumScreen,
-    angle: 4,
+    angle: 1.5,
     blurb:
       "Enterprise cybersecurity. Senior IC across five products.",
   },
@@ -143,14 +143,14 @@ export default function Index() {
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
             image={studyDropPreview}
-            angle={-4}
+            angle={-1.5}
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
             image={sleevesPreview}
-            angle={6}
+            angle={2.5}
           />
         </div>
       </Band>
