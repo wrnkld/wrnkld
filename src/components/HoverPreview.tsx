@@ -71,12 +71,12 @@ export function HoverPreview({
             src={image}
             alt=""
             aria-hidden
-            className="pointer-events-none fixed z-20 w-72 aspect-[8/5] object-cover object-left-top rounded-none border border-border/40 bg-background"
+            className="pointer-events-none fixed z-20 w-72 aspect-[8/5] object-cover object-left-top rounded-lg border border-border/40 bg-background shadow-hover-preview"
             style={position}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
+            initial={{ opacity: 0, scale: 0.94, rotate: -7, y: 12 }}
+            animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, rotate: -5, y: 8 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
           />
         )}
       </AnimatePresence>, document.body)}

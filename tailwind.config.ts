@@ -63,6 +63,9 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        "hover-preview": "var(--shadow-hover-preview)",
+      },
       keyframes: {
         "fade-in": {
           from: { opacity: "0", transform: "translateY(20px)" },

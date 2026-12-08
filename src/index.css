@@ -24,6 +24,7 @@
     --ring: var(--link);
 
     --radius: 0.5rem;
+    --shadow-hover-preview: 0 24px 60px -24px hsl(var(--foreground) / 0.35), 0 8px 20px -12px hsl(var(--foreground) / 0.22);
     /* One accent for links, recommendations, and keyboard focus. */
     --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
     --link-hover: 342.253521 73.958333% 29%;
