@@ -56,14 +56,12 @@ function ProjectRow({
   to,
   href,
   image,
-  angle,
 }: {
   title: string;
   blurb: string;
   to?: string;
   href?: string;
   image?: string;
-  angle: number;
 }) {
   const cls =
     "link-motion group block border-b border-border/70 px-5 sm:px-10 py-4 text-base transition-colors duration-200 surface-tint-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
@@ -77,7 +75,7 @@ function ProjectRow({
     </div>
   );
   return (
-    <HoverPreview image={image} angle={angle}>
+    <HoverPreview image={image}>
       {to ? <Link to={to} className={cls}>{inner}</Link> : <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>}
     </HoverPreview>
   );
@@ -91,14 +89,12 @@ const FEATURED = [
     company: "Monte Carlo AI",
     to: "/work/montecarlo",
     image: monteCarloScreen,
-    angle: -2.5,
     blurb: "Agent trust platform. Founding designer, now Head of Design.",
   },
   {
     company: "Tanium",
     to: "/work/tanium",
     image: taniumScreen,
-    angle: 1.5,
     blurb:
       "Enterprise cybersecurity. Senior IC across five products.",
   },
@@ -131,7 +127,7 @@ export default function Index() {
       <Band headline="Selected work">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           {FEATURED.map((f) => (
-            <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} angle={f.angle} />
+            <ProjectRow key={f.company} title={f.company} blurb={f.blurb} to={f.to} image={f.image} />
           ))}
         </div>
       </Band>
@@ -143,14 +139,12 @@ export default function Index() {
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
             image={studyDropPreview}
-            angle={-1.5}
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
             image={sleevesPreview}
-            angle={2.5}
           />
         </div>
       </Band>
