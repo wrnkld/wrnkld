@@ -40,8 +40,8 @@ export function BrightblackBody() {
 
       <p>
         There was something a little mysterious about the band. I loved the
-        artwork, the names (Nabob and Rabob), the lyrics about blankets and stars
-        and water. I used to live in New Mexico, so that connection appealed to
+        artwork, the names (Nabob and Rabob), the glacial pace.
+        I used to live in New Mexico, so that connection appealed to
         me too.
       </p>
 
