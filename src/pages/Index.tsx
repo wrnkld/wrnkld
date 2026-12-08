@@ -131,7 +131,7 @@ export default function Index() {
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           <ProjectRow
             title="StudyDrop"
-            blurb="UX research without the complexity."
+            blurb="A simpler way to do UX research."
             href="https://studydrop.app"
           />
           <ProjectRow
