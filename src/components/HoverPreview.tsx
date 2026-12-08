@@ -8,10 +8,12 @@ export function HoverPreview({
   image,
   children,
   className = "",
+  angle = 0,
 }: {
   image?: string;
   children: ReactNode;
   className?: string;
+  angle?: number;
 }) {
   const [show, setShow] = useState(false);
   const reduce = useReducedMotion();
@@ -73,9 +75,9 @@ export function HoverPreview({
             aria-hidden
             className="pointer-events-none fixed z-20 w-96 aspect-[8/5] object-cover object-left-top rounded-lg border border-border/40 bg-background shadow-hover-preview"
             style={position}
-            initial={{ opacity: 0, scale: 0.94, rotate: 9, y: 12 }}
-            animate={{ opacity: 1, scale: 1, rotate: 4, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, rotate: 6, y: 8 }}
+            initial={{ opacity: 0, scale: 0.94, rotate: angle * 1.75, y: 12 }}
+            animate={{ opacity: 1, scale: 1, rotate: angle, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, rotate: angle * 1.25, y: 8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
           />
         )}
