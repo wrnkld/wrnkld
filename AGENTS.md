@@ -14,5 +14,5 @@
 - Essays live as data in src/content/words/index.ts (slug, title, date, body); old /designai/* slugs redirect via OLD_SLUGS so LinkedIn links keep working.
 - Records use explicit optional vinyl ownership flags and a tested selection helper; CollectionTable accepts a highlight predicate so ownership never reuses book recommendation metadata.
 - Use the shared sorting hook and tested pure sorting helpers for all sortable tables, with caller-specific comparators to preserve collection and case-study ordering differences.
-- Keep the NYRB sample shelf in local JSON and its ordering in tested pure helpers; the self-contained SwatchDeck derives card positions from the resting layout (never from moved cards) so pointer picking stays stable, and can be reused without a page or backend.
+- Keep the NYRB sample shelf in local JSON and its ordering, year markers and spine lettering tone in tested pure helpers; the self-contained SwatchDeck derives card positions from the resting layout (never from moved cards) so pointer picking stays stable, and can be reused without a page or backend.
 - Use DetailLayout's optional fullBleed slot for viewport-wide graphics below the standard introduction; with it the page is a 100dvh flex column so the graphic can flex to fill the leftover height, and existing page gutters remain unchanged.

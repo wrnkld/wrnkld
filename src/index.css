@@ -271,22 +271,24 @@
   touch-action: pan-y;
 }
 .swatch-card {
+  background-color: var(--spine-color);
+  color: var(--spine-ink);
   box-shadow:
-    -1px 0 0 hsl(var(--foreground) / 0.1),
+    -1px 0 0 hsl(var(--foreground) / 0.18),
     -14px 10px 22px -8px hsl(var(--foreground) / 0.42);
   transition: box-shadow 200ms;
 }
 .swatch-card[data-active="true"] {
   box-shadow:
-    -1px 0 0 hsl(var(--foreground) / 0.1),
+    -1px 0 0 hsl(var(--foreground) / 0.18),
     -26px 30px 46px -18px hsl(var(--foreground) / 0.5);
 }
-.swatch-chip { background-color: var(--spine-color); }
-.swatch-cover { box-shadow: -6px 8px 16px -8px hsl(var(--foreground) / 0.55); }
+/* Lettering runs top to bottom along the exposed edge, like a shelved spine. */
+.book-spine {
+  writing-mode: vertical-rl;
+  box-shadow: inset -1px 0 0 hsl(var(--foreground) / 0.14);
+}
 .nyrb-cover {
-  width: 68px;
-  min-height: 110px;
-  padding: 7px;
-  padding-bottom: 28px;
   background-color: var(--spine-color);
+  color: var(--spine-ink);
 }

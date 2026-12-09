@@ -29,13 +29,36 @@ export function hexToHsv(hex: string) {
   return { h: ((hue / 6) + 1) % 1, s: max === 0 ? 0 : delta / max, v: max };
 }
 
-export type ShelfOrder = "year" | "color";
+export type ShelfOrder = "year" | "author" | "color";
 
-// Year runs oldest to newest; color runs around the hue wheel, lighter first
-// within a hue. Titles break ties so the order is stable.
+const surname = (author: string) => author.trim().split(/\s+/).pop()!;
+
+// Year runs oldest to newest; author runs A to Z by surname; color runs around
+// the hue wheel, lighter first within a hue. Titles break ties so the order is stable.
 export function orderBooks(books: SpineBook[], order: ShelfOrder) {
   const byTitle = (a: SpineBook, b: SpineBook) => a.title.localeCompare(b.title);
   if (order === "year") return [...books].sort((a, b) => a.originalYear - b.originalYear || byTitle(a, b));
+  if (order === "author") return [...books].sort((a, b) => surname(a.author).localeCompare(surname(b.author)) || a.author.localeCompare(b.author) || byTitle(a, b));
   const hsv = new Map(books.map((book) => [book.id, hexToHsv(book.spineColor)]));
   return [...books].sort((a, b) => hsv.get(a.id)!.h - hsv.get(b.id)!.h || hsv.get(b.id)!.v - hsv.get(a.id)!.v || byTitle(a, b));
+}
+
+// One marker per decade that has a book, at the position of its first book in
+// a year-ordered shelf.
+export function decadeMarkers(yearOrdered: SpineBook[]) {
+  const markers: { decade: number; index: number }[] = [];
+  yearOrdered.forEach((book, index) => {
+    const decade = Math.floor(book.originalYear / 10) * 10;
+    if (markers[markers.length - 1]?.decade !== decade) markers.push({ decade, index });
+  });
+  return markers;
+}
+
+// Spine lettering is light on dark cloth and dark on pale cloth.
+export function spineInk(hex: string): "light" | "dark" {
+  const [r, g, b] = hexToRgb(hex).map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "dark" : "light";
 }

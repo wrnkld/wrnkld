@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { orderBooks, type ShelfOrder, type SpineBook } from "@/data/nyrbColor";
+import { decadeMarkers, orderBooks, spineInk, type ShelfOrder, type SpineBook } from "@/data/nyrbColor";
 import { BookCover } from "./BookCover";
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
@@ -60,6 +60,18 @@ export function SwatchDeck({ books }: { books: SpineBook[] }) {
   const spread = cardWidth * 0.72;
   // Slow the falloff when cards are tightly packed so they never cross over.
   const falloff = Math.max(12, spread / Math.max(step * 0.6, 1));
+  // The lettering sits in the strip each card leaves exposed at rest.
+  const spineWidth = clamp(step, 11, 26);
+  const spineType = clamp(spineWidth * 0.6, 7, 12);
+  // Decade markers follow the resting slots; labels too close to the last one are skipped.
+  const markers = useMemo(() => {
+    const shown: { decade: number; x: number }[] = [];
+    for (const marker of decadeMarkers(orderBooks(books, "year"))) {
+      const x = pad + marker.index * step;
+      if (!shown.length || x - shown[shown.length - 1].x >= 44) shown.push({ decade: marker.decade, x });
+    }
+    return shown;
+  }, [books, pad, step]);
 
   // The pointer picks a card from the resting layout, so spreading the cards
   // never changes which one is under the cursor.
@@ -71,12 +83,13 @@ export function SwatchDeck({ books }: { books: SpineBook[] }) {
   };
 
   return (
-    <section aria-label="NYRB Classics swatch deck" className="flex w-full flex-1 flex-col">
+    <section aria-label="NYRB Classics shelf" className="flex w-full flex-1 flex-col">
       <div className="mx-auto w-full max-w-6xl px-6">
         <div className="px-5 md:px-10">
           <Tabs value={order} onValueChange={(value) => { setOrder(value as ShelfOrder); setActiveId(null); }}>
-            <TabsList aria-label="Order cards by" className="h-12 rounded-lg p-1">
+            <TabsList aria-label="Order books by" className="h-12 rounded-lg p-1">
               <TabsTrigger value="year" className="h-full rounded-sm px-3 py-0 text-base">Year</TabsTrigger>
+              <TabsTrigger value="author" className="h-full rounded-sm px-3 py-0 text-base">Author</TabsTrigger>
               <TabsTrigger value="color" className="h-full rounded-sm px-3 py-0 text-base">Color</TabsTrigger>
             </TabsList>
           </Tabs>
@@ -112,34 +125,47 @@ export function SwatchDeck({ books }: { books: SpineBook[] }) {
                 ? { x, y: -cardHeight * 0.08, rotate: 0, scale: 1.05 }
                 : { x, y, rotate: pose.rotate, scale: 1 }}
               transition={reduceMotion ? { duration: 0 } : activeIndex >= 0 ? REVEAL : SETTLE}
-              className="swatch-card absolute left-0 flex flex-col overflow-hidden rounded-sm bg-surface-hover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              style={{ "--spine-color": book.spineColor, top, width: cardWidth, height: cardHeight, zIndex: isActive ? count + 1 : index } as CSSProperties}
+              className="swatch-card absolute left-0 overflow-hidden rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              style={{ "--spine-color": book.spineColor, "--spine-ink": spineInk(book.spineColor) === "light" ? "hsl(var(--surface-hover))" : "hsl(var(--foreground))", top, width: cardWidth, height: cardHeight, zIndex: isActive ? count + 1 : index } as CSSProperties}
               onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setActiveId(book.id); }}
               onBlur={() => setActiveId((current) => (current === book.id ? null : current))}
             >
-              <div className="swatch-chip flex min-h-0 flex-1 items-center justify-center">
-                <motion.div
-                  initial={false}
-                  animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 0.94 }}
-                  transition={reduceMotion ? { duration: 0 } : REVEAL}
-                  className="swatch-cover"
-                >
-                  <BookCover book={book} />
-                </motion.div>
+              <div
+                className="book-spine absolute inset-y-0 left-0 flex items-center gap-[0.9em] overflow-hidden whitespace-nowrap py-3 leading-none"
+                style={{ width: spineWidth, fontSize: spineType }}
+              >
+                <span className="min-h-0 overflow-hidden text-ellipsis">{book.title}</span>
+                <span className="shrink-0 opacity-70">{book.author}</span>
               </div>
               <motion.div
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0 }}
                 transition={reduceMotion ? { duration: 0 } : REVEAL}
-                className="h-[36%] shrink-0 overflow-hidden px-3 py-2.5"
+                className="absolute inset-y-0 right-0"
+                style={{ left: spineWidth }}
               >
-                <p className="line-clamp-2 text-sm leading-snug text-foreground">{book.title}</p>
-                <p className="mt-1 truncate text-xs text-muted-foreground">{book.author}</p>
-                <p className="text-xs text-muted-foreground">{book.originalYear}</p>
+                <BookCover book={book} />
               </motion.div>
             </motion.div>
           );
         })}
+        {size.width > 0 && (
+          <motion.div
+            aria-hidden="true"
+            data-testid="year-markers"
+            initial={false}
+            animate={{ opacity: order === "year" ? 1 : 0 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.3 }}
+            className="pointer-events-none absolute inset-x-0 text-xs tabular-nums text-muted-foreground"
+            style={{ top: top + cardHeight + 30 }}
+          >
+            {markers.map((marker) => (
+              <span key={marker.decade} className="absolute top-0 border-l border-border pl-1.5 pt-2 leading-none" style={{ left: marker.x }}>
+                {marker.decade}
+              </span>
+            ))}
+          </motion.div>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import books from "./nyrbBooks.json";
-import { hexToHsv, orderBooks } from "./nyrbColor";
+import { decadeMarkers, hexToHsv, orderBooks, spineInk } from "./nyrbColor";
 
 test("the sample shelf contains 50 unique books with valid colors and NYRB links", () => {
   assert.equal(books.length, 50);
@@ -35,5 +35,36 @@ test("ordering never reorders the source shelf", () => {
   const before = books.map((book) => book.id);
   orderBooks(books, "year");
   orderBooks(books, "color");
+  orderBooks(books, "author");
   assert.deepEqual(books.map((book) => book.id), before);
+});
+
+test("author order runs A to Z by surname with every book kept", () => {
+  const ordered = orderBooks(books, "author");
+  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
+  assert.equal(ordered[0].author, "Mary Austin");
+  assert.equal(ordered[49].author, "Stefan Zweig");
+  const sample = (author: string, title: string) => ({ ...books[0], id: author + title, author, title });
+  assert.deepEqual(
+    orderBooks([sample("John Williams", "Stoner"), sample("J. L. Carr", "A Month in the Country"), sample("John Williams", "Augustus")], "author").map((book) => book.title),
+    ["A Month in the Country", "Augustus", "Stoner"],
+  );
+});
+
+test("year markers name each decade once, at its first book", () => {
+  const sample = (originalYear: number) => ({ ...books[0], id: String(originalYear), originalYear });
+  assert.deepEqual(decadeMarkers([1903, 1908, 1929, 1930, 1935, 2000].map(sample)), [
+    { decade: 1900, index: 0 },
+    { decade: 1920, index: 2 },
+    { decade: 1930, index: 3 },
+    { decade: 2000, index: 5 },
+  ]);
+  assert.equal(decadeMarkers(orderBooks(books, "year"))[0].decade, 1900);
+});
+
+test("spine lettering contrasts with the cloth", () => {
+  assert.equal(spineInk("#FFFFFF"), "dark");
+  assert.equal(spineInk("#E5C45E"), "dark");
+  assert.equal(spineInk("#000000"), "light");
+  assert.equal(spineInk("#B65447"), "light");
 });
