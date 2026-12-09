@@ -382,12 +382,76 @@ const vinylOwned: [string, string][] = [
   [
     "The Beatles",
     "Abbey Road"
+  ],
+  [
+    "Angel Olsen",
+    "Burn Your Fire for No Witness"
+  ],
+  [
+    "Arthur Russell",
+    "Iowa Dream"
+  ],
+  [
+    "Bill Withers",
+    "Still Bill"
+  ],
+  [
+    "Dwight Yoakam",
+    "Guitars, Cadillacs, Etc., Etc."
+  ],
+  [
+    "Fred Neil",
+    "Fred Neil"
+  ],
+  [
+    "Gram Parsons",
+    "GP"
+  ],
+  [
+    "Mickey Newbury",
+    "Heaven Help the Child"
+  ],
+  [
+    "Nico",
+    "Chelsea Girl"
+  ],
+  [
+    "Nina Simone",
+    "At Town Hall"
+  ],
+  [
+    "Os Mutantes",
+    "Os Mutantes"
+  ],
+  [
+    "Spacin'",
+    "Total Freedom"
+  ],
+  [
+    "Spider Bags",
+    "Frozen Letter"
+  ],
+  [
+    "Tom Waits",
+    "Alice"
+  ],
+  [
+    "White Fence",
+    "Family Perfume Vol. 1"
+  ],
+  [
+    "White Fence",
+    "Family Perfume Vol. 2"
+  ],
+  [
+    "White Fence",
+    "Cyclops Reap"
   ]
 ];
 
-test("exactly the 62 owner-listed records are marked as vinyl", () => {
+test("exactly the 78 owner-listed records are marked as vinyl", () => {
   const marked = records.filter((r) => r.vinyl).map((r) => `${r.artist} — ${r.album}`).sort();
-  assert.equal(marked.length, 62);
+  assert.equal(marked.length, 78);
   assert.deepEqual(marked, vinylOwned.map(([a, b]) => `${a} — ${b}`).sort());
 });
 
@@ -395,4 +459,33 @@ test("Beatles additions carry their release years", () => {
   const year = (album: string) => records.find((r) => r.artist === "The Beatles" && r.album === album)?.year;
   assert.equal(year("Rubber Soul"), 1965);
   assert.equal(year("Abbey Road"), 1969);
+});
+
+const latestVinylAdditions: [string, string, number][] = [
+  ["Angel Olsen", "Burn Your Fire for No Witness", 2014],
+  ["Arthur Russell", "Iowa Dream", 2019],
+  ["Bill Withers", "Still Bill", 1972],
+  ["Dwight Yoakam", "Guitars, Cadillacs, Etc., Etc.", 1986],
+  ["Fred Neil", "Fred Neil", 1966],
+  ["Gram Parsons", "GP", 1973],
+  ["Mickey Newbury", "Heaven Help the Child", 1973],
+  ["Nico", "Chelsea Girl", 1967],
+  ["Nina Simone", "At Town Hall", 1959],
+  ["Os Mutantes", "Os Mutantes", 1968],
+  ["Spacin'", "Total Freedom", 2016],
+  ["Spider Bags", "Frozen Letter", 2014],
+  ["Tom Waits", "Alice", 2002],
+  ["White Fence", "Family Perfume Vol. 1", 2012],
+  ["White Fence", "Family Perfume Vol. 2", 2012],
+  ["White Fence", "Cyclops Reap", 2013],
+];
+
+test("latest 16 vinyl additions carry their release years and new IDs", () => {
+  for (const [artist, album, year] of latestVinylAdditions) {
+    const matches = records.filter((r) => r.artist === artist && r.album === album);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0]?.year, year);
+    assert.equal(matches[0]?.vinyl, true);
+    assert.ok((matches[0]?.id ?? 0) > 887);
+  }
 });
