@@ -1,4 +1,5 @@
 # NYRB color shelf
+- [x] Move the page to /words/nyrb and replace the gradient with a 16 × 16 standard 256-color grid, books mapped to the nearest cell.
 - [x] Add an unlisted /nyrb page with the standard introduction and a viewport-wide color field.
 - [x] Populate 50 local sample books, color-derived positions, hover/click previews, and copyable spine colors.
 - [x] Verify color mapping, overlapping dots, interaction, and desktop/mobile layout.

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import books from "./nyrbBooks.json";
-import { fieldRgb, hexToHsv, layoutSpines, spinePosition } from "./nyrbColor";
+import { booksByCell, hexToHsv, nearestCell, paletteGrid, standardPalette } from "./nyrbColor";
 
 test("the sample shelf contains 50 unique books with valid colors and NYRB links", () => {
   assert.equal(books.length, 50);
@@ -13,27 +13,44 @@ test("the sample shelf contains 50 unique books with valid colors and NYRB links
   }
 });
 
-test("hue and tone map pale, saturated and dark spine colors programmatically", () => {
-  assert.deepEqual(spinePosition("#FFFFFF"), { x: 0, y: 0 });
-  assert.deepEqual(spinePosition("#FF0000"), { x: 0, y: 0.5 });
-  assert.deepEqual(spinePosition("#000000"), { x: 0, y: 1 });
-  assert.ok(Math.abs(spinePosition("#00FF00").x - 1 / 3) < 1e-10);
-  assert.ok(spinePosition("#E3C6D1").y < spinePosition("#655179").y);
-  assert.throws(() => hexToHsv("not a color"));
-  assert.deepEqual(fieldRgb(0, 0), [255, 255, 255]);
-  assert.deepEqual(fieldRgb(0, 0.5), [255, 0, 0]);
-  assert.deepEqual(fieldRgb(0, 1), [0, 0, 0]);
+test("the picker is the unmodified standard 256-color palette in a 16 × 16 grid", () => {
+  const palette = standardPalette();
+  assert.equal(palette.length, 256);
+  assert.equal(palette[9], "#FF0000");
+  assert.equal(palette[16], "#000000");
+  assert.equal(palette[67], "#5F87AF");
+  assert.equal(palette[231], "#FFFFFF");
+  assert.equal(palette[232], "#080808");
+  assert.equal(palette[255], "#EEEEEE");
+  const grid = paletteGrid();
+  assert.equal(grid.length, 256);
+  assert.deepEqual(grid.map((cell) => cell.hex).sort(), [...palette].sort());
 });
 
-test("overlapping dots separate into non-overlapping hit areas on mobile and desktop", () => {
-  for (const width of [390, 1000]) {
-    const identical = books.slice(0, 8).map((book) => ({ ...book, spineColor: "#A1483E" }));
-    const placed = layoutSpines(identical, width, 450);
-    for (let i = 0; i < placed.length; i++) {
-      assert.ok(placed[i].x >= 16 && placed[i].x <= width - 16);
-      assert.ok(placed[i].y >= 16 && placed[i].y <= 434);
-      for (let j = 0; j < i; j++) assert.ok(Math.hypot(placed[i].x - placed[j].x, placed[i].y - placed[j].y) >= 25);
-    }
-    assert.deepEqual(layoutSpines(identical, width, 450), placed);
-  }
+test("columns run grays then hue order, each from light to dark", () => {
+  const grid = paletteGrid();
+  for (let row = 0; row < 16; row++) for (const column of [0, 1]) assert.equal(hexToHsv(grid[row * 16 + column].hex).s, 0);
+  assert.equal(grid[0].hex, "#FFFFFF");
+  assert.equal(grid[0].tone, "light");
+  assert.equal(grid[15 * 16 + 1].tone, "dark");
+  assert.throws(() => hexToHsv("not a color"));
+});
+
+test("each spine maps to its perceptually nearest palette cell", () => {
+  const grid = paletteGrid();
+  for (const hex of ["#FF0000", "#5F87AF", "#080808", "#D7AF87"]) assert.equal(grid[nearestCell(hex, grid)].hex, hex);
+  assert.equal(grid[nearestCell("#FE0101", grid)].hex, "#FF0000");
+  assert.equal(grid[nearestCell("#5E88AE", grid)].hex, "#5F87AF");
+});
+
+test("all 50 books are represented, with shared cells keeping every book", () => {
+  const grid = paletteGrid();
+  const cells = booksByCell(books, grid);
+  const placed = [...cells.values()].flat();
+  assert.equal(placed.length, 50);
+  assert.equal(new Set(placed.map((book) => book.id)).size, 50);
+  for (const [cell, group] of cells) for (const book of group) assert.equal(nearestCell(book.spineColor, grid), cell);
+  const twins = booksByCell(books.slice(0, 3).map((book) => ({ ...book, spineColor: "#A1483E" })), grid);
+  assert.equal(twins.size, 1);
+  assert.equal([...twins.values()][0].length, 3);
 });
