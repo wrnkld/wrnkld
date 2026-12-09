@@ -264,6 +264,10 @@
 /* Spine colors are content, not interface theme colors. Books stand upright
    on thin shelf boards; a faint edge shade separates matte paper spines without changing their color. */
 .nyrb-shelf { margin-bottom: 4rem; }
+/* The shelf scrolls sideways past the page edge; the cut-off books are the cue. */
+.shelf-scroll { scrollbar-width: none; cursor: grab; }
+.shelf-scroll::-webkit-scrollbar { display: none; }
+.shelf-scroll:active { cursor: grabbing; }
 .shelf-board {
   height: 1px;
   background-color: hsl(var(--foreground) / 0.35);

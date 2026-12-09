@@ -105,6 +105,8 @@ test("books stand side by side and wrap onto a new shelf when full", () => {
     { row: 1, x: 0, width: 40 },
   ]);
   assert.deepEqual(shelveBooks([50], 10), [{ row: 0, x: 0, width: 50 }]);
+  // The scrolling shelf has no width limit, so every book stays on one row.
+  assert.deepEqual(shelveBooks([20, 30, 25], Infinity).map((slot) => [slot.row, slot.x]), [[0, 0], [0, 20], [0, 50]]);
 });
 
 test("recommendations come from the Books page data, matched by title and author", () => {

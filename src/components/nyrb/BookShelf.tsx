@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -17,6 +17,7 @@ const DETAIL_GAP = 14;
 const NO_RECS: ReadonlySet<string> = new Set();
 const REVEAL = { type: "spring", stiffness: 240, damping: 31, mass: 1 } as const;
 const COVER_RATIO = 0.625;
+// Room under the shelf board for its shadow and the decade markers.
 const ROW_GAP = 52;
 
 export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBook[]; recommendedIds?: ReadonlySet<string> }) {
@@ -25,7 +26,15 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
   const [order, setOrder] = useState<ShelfOrder>("color");
   const [scope, setScope] = useState("all");
   const recsOnly = scope === "recommended";
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
+  const [viewHeight, setViewHeight] = useState(0);
+  // The shelf is one long row that runs off the edge; previews and the detail
+  // panel sit outside the scroller, so they follow its scroll position.
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const drag = useRef<{ x: number; left: number; moved: boolean; lastX: number; lastT: number; velocity: number } | null>(null);
+  const dragged = useRef(false);
+  const coast = useRef(0);
   const [hoverId, setHoverId] = useState<string | null>(null);
   // The preview drops below the book when the window has no room above it.
   const [peekBelow, setPeekBelow] = useState(false);
@@ -43,12 +52,63 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
   useLayoutEffect(() => {
     const shelf = shelfRef.current;
     if (!shelf) return;
-    const measure = () => setWidth(shelf.clientWidth);
+    const measure = () => { setWidth(shelf.clientWidth); setViewHeight(window.innerHeight); };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(shelf);
-    return () => observer.disconnect();
+    window.addEventListener("resize", measure);
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
+
+  // Mouse drag scrolls the shelf and coasts briefly on release; touch and
+  // trackpads use native scrolling.
+  const startDrag = (event: ReactPointerEvent) => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || !scrollerRef.current) return;
+    cancelAnimationFrame(coast.current);
+    drag.current = { x: event.clientX, left: scrollerRef.current.scrollLeft, moved: false, lastX: event.clientX, lastT: performance.now(), velocity: 0 };
+  };
+  useEffect(() => {
+    const move = (event: PointerEvent) => {
+      const state = drag.current;
+      const scroller = scrollerRef.current;
+      if (!state || !scroller) return;
+      const distance = event.clientX - state.x;
+      if (!state.moved && Math.abs(distance) < 5) return;
+      state.moved = true;
+      setHoverId(null);
+      scroller.scrollLeft = state.left - distance;
+      const now = performance.now();
+      if (now > state.lastT) state.velocity = (state.lastX - event.clientX) / (now - state.lastT);
+      state.lastX = event.clientX;
+      state.lastT = now;
+    };
+    const end = () => {
+      const state = drag.current;
+      const scroller = scrollerRef.current;
+      drag.current = null;
+      if (!state?.moved || !scroller) return;
+      // The click that ends a drag must not open a book.
+      dragged.current = true;
+      window.setTimeout(() => { dragged.current = false; }, 0);
+      if (reduceMotion || performance.now() - state.lastT > 80) return;
+      let speed = state.velocity * 16;
+      const step = () => {
+        scroller.scrollLeft += speed;
+        speed *= 0.94;
+        if (Math.abs(speed) > 0.4) coast.current = requestAnimationFrame(step);
+      };
+      coast.current = requestAnimationFrame(step);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      cancelAnimationFrame(coast.current);
+    };
+  }, [reduceMotion]);
 
   useEffect(() => {
     const dismiss = (event: PointerEvent) => {
@@ -64,21 +124,26 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
     };
   }, []);
 
-  // Paperbacks share one height; thickness follows page count. Books wrap onto
-  // as many shelves as the width needs.
-  const bookHeight = clamp(width * 0.3, 200, 270);
+  // Paperbacks share one height, sized to the window; thickness follows page
+  // count. They stand on a single shelf that scrolls sideways past the edge.
+  const bookHeight = clamp(viewHeight * 0.42, 280, 440);
   const pad = Math.max(16, width * 0.04);
   // Hover devices keep room above the first shelf for the cover preview.
   const topPad = canHover ? 200 : 28;
   const rowStep = bookHeight + ROW_GAP;
-  const layout = useMemo(() => {
-    const slots = shelveBooks(sorted.map((book) => spineWidth(book.pages, bookHeight)), width - pad * 2);
-    // A single shelf sits centred; wrapped shelves start at the left gutter.
+  const shelf = useMemo(() => {
+    const slots = shelveBooks(sorted.map((book) => spineWidth(book.pages, bookHeight)), Infinity);
+    // A shelf that fits the window sits centred; a longer one starts at the left gutter.
     const last = slots[slots.length - 1];
-    const offset = last && last.row === 0 ? pad + (width - pad * 2 - (last.x + last.width)) / 2 : pad;
-    return new Map(sorted.map((book, index) => [book.id, { ...slots[index], x: slots[index].x + offset }]));
+    const run = last ? last.x + last.width : 0;
+    const offset = Math.max(pad, (width - run) / 2);
+    return { slots: new Map(sorted.map((book, index) => [book.id, { ...slots[index], x: slots[index].x + offset }])), contentWidth: Math.max(width, run + pad * 2) };
   }, [sorted, bookHeight, width, pad]);
-  const rows = width > 0 ? Math.max(...[...layout.values()].map((slot) => slot.row)) + 1 : 0;
+  const { contentWidth } = shelf;
+  const layout = shelf.slots;
+  // Where a book sits in the window, after scrolling.
+  const inView = (id: string) => { const slot = layout.get(id)!; return { ...slot, x: slot.x - scrollLeft }; };
+  const rows = width > 0 ? 1 : 0;
   const rowTop = (row: number) => topPad + row * rowStep;
 
   // Decade markers sit under the first book of each decade; labels too close to
@@ -107,11 +172,10 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
 
   const peekWidth = Math.min(PEEK_WIDTH, width - 16);
   const peekHeight = peekWidth / COVER_RATIO;
-  // The hover details sit beside the preview with no backing, so the books
-  // directly behind them on the neighbouring shelf step back while they show.
+  // The hover details sit beside the preview with no backing.
   const peek = (() => {
     if (!hovered) return undefined;
-    const slot = layout.get(hovered.id)!;
+    const slot = inView(hovered.id);
     const detailWidth = Math.min(DETAIL_WIDTH, width - 16 - peekWidth - DETAIL_GAP);
     let coverLeft = clamp(slot.x + slot.width / 2 - peekWidth / 2, 8, width - peekWidth - 8);
     let detailLeft = coverLeft + peekWidth + DETAIL_GAP;
@@ -120,16 +184,9 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
       else { coverLeft = width - 8 - detailWidth - DETAIL_GAP - peekWidth; detailLeft = coverLeft + peekWidth + DETAIL_GAP; }
     }
     const coverTop = peekBelow ? rowTop(slot.row) + bookHeight + 14 : rowTop(slot.row) - LIFT - peekHeight - 14;
-    const behindRow = peekBelow ? slot.row + 1 : slot.row - 1;
     const height = topPad + rows * rowStep;
-    const vertical = peekBelow
-      ? { top: Math.max(coverTop, rowTop(slot.row + 1) + 8) }
-      : { bottom: height - (slot.row === 0 ? coverTop + peekHeight : rowTop(slot.row) - ROW_GAP - 8) };
-    const behind = new Set(sorted.filter((book) => {
-      const other = layout.get(book.id)!;
-      return other.row === behindRow && other.x < detailLeft + detailWidth + 6 && other.x + other.width > detailLeft - 6;
-    }).map((book) => book.id));
-    return { coverLeft, coverTop, detailLeft, detailWidth, vertical, behind };
+    const vertical = peekBelow ? { top: coverTop } : { bottom: height - (coverTop + peekHeight) };
+    return { coverLeft, coverTop, detailLeft, detailWidth, vertical };
   })();
 
   const coverHeight = Math.min(bookHeight * 1.12, 300);
@@ -164,6 +221,14 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
         </div>
       </div>
       <div ref={shelfRef} className="nyrb-shelf relative w-full" style={{ height: width > 0 ? topPad + rows * rowStep : undefined }}>
+        <div
+          ref={scrollerRef}
+          data-testid="shelf-scroller"
+          className="shelf-scroll absolute inset-0 touch-auto select-none overflow-x-auto overflow-y-hidden"
+          onPointerDown={startDrag}
+          onScroll={(event) => { setScrollLeft(event.currentTarget.scrollLeft); setSelectedId(null); }}
+        >
+        <div className="relative h-full" style={{ width: contentWidth }}>
         {Array.from({ length: rows }, (_, row) => (
           <div key={row} aria-hidden="true" className="shelf-board absolute" style={{ top: rowTop(row) + bookHeight, left: pad - 10, right: pad - 10 }} />
         ))}
@@ -181,17 +246,17 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
               data-raised={isSelected || isHovered}
               data-recommended={recommendedIds.has(book.id)}
               initial={false}
-              animate={{ x: slot.x, y: rowTop(slot.row) + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1, opacity: peek?.behind.has(book.id) ? 0.06 : recsOnly && !recommendedIds.has(book.id) ? 0.2 : 1 }}
+              animate={{ x: slot.x, y: rowTop(slot.row) + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1, opacity: recsOnly && !recommendedIds.has(book.id) ? 0.2 : 1 }}
               transition={transition(settling ? SETTLE : HOVER)}
               className="shelf-book absolute left-0 top-0 origin-bottom overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               style={{ "--spine-color": book.spineColor, "--spine-ink": spineInk(book.spineColor) === "light" ? "hsl(var(--surface-hover))" : "hsl(var(--foreground))", width: slot.width, height: bookHeight, zIndex: isSelected ? 3 : isHovered ? 2 : 1 } as CSSProperties}
-              onPointerEnter={(event) => { if (event.pointerType === "mouse") raise(book.id, slot.row); }}
+              onPointerEnter={(event) => { if (event.pointerType === "mouse" && !drag.current?.moved) raise(book.id, slot.row); }}
               onPointerLeave={() => setHoverId((current) => (current === book.id ? null : current))}
               onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) raise(book.id, slot.row); }}
               onBlur={() => setHoverId((current) => (current === book.id ? null : current))}
-              onClick={() => setSelectedId((current) => (current === book.id ? null : book.id))}
+              onClick={() => { if (!dragged.current) setSelectedId((current) => (current === book.id ? null : book.id)); }}
             >
-              <span className="book-spine flex h-full w-full items-center gap-[0.9em] overflow-hidden whitespace-nowrap py-2.5 leading-none" style={{ fontSize: clamp(slot.width * 0.5, 7, 11) }}>
+              <span className="book-spine flex h-full w-full items-center gap-[0.9em] overflow-hidden whitespace-nowrap py-2.5 leading-none" style={{ fontSize: clamp(slot.width * 0.5, 7, 13) }}>
                 <span className="min-h-0 overflow-hidden text-ellipsis">{book.title}</span>
                 <span className="shrink-0 opacity-70">{book.author}</span>
               </span>
@@ -209,6 +274,8 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
             {marker.decade}
           </span>
         ))}
+        </div>
+        </div>
         <AnimatePresence>
           {hovered && peek && (
             <motion.div
@@ -245,7 +312,7 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
         </AnimatePresence>
         <AnimatePresence>
           {selected && (() => {
-            const place = panelPlace(layout.get(selected.id)!);
+            const place = panelPlace(inView(selected.id));
             return (
               <motion.div
                 key={selected.id}
