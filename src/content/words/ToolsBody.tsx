@@ -1,4 +1,5 @@
 import { EssayLayout, FootnoteRef } from "@/components/EssayLayout";
+import { PartLink } from "./PartLink";
 
 export function ToolsBody() {
   return (
@@ -71,7 +72,7 @@ export function ToolsBody() {
         </p>
 
         <p>
-           I'd like to spend less time making pictures of software. More on that in Pt 2.
+           I'd like to spend less time making pictures of software. More on that in <PartLink part={2} />.
         </p>
 
     </EssayLayout>

@@ -1,4 +1,5 @@
 import { EssayLayout, FootnoteRef } from "@/components/EssayLayout";
+import { PartLink } from "./PartLink";
 
 export function SleevesBody() {
   return (
@@ -12,7 +13,7 @@ export function SleevesBody() {
       }
     >
         <p>
-          Pt 1 was mostly personal history, and Pt 2 was about some of the tools I'd been experimenting with. For Pt 3, I wanted to see if I could build something from scratch.
+          <PartLink part={1} /> was mostly personal history, and <PartLink part={2} /> was about some of the tools I'd been experimenting with. For Pt 3, I wanted to see if I could build something from scratch.
         </p>
 
         <p>

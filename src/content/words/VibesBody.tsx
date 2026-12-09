@@ -1,11 +1,12 @@
 
 import { EssayLayout } from "@/components/EssayLayout";
+import { PartLink } from "./PartLink";
 
 export function VibesBody() {
   return (
     <EssayLayout>
         <p>
-          Pt 1 was probably too much information about my history with design 
+          <PartLink part={1} /> was probably too much information about my history with design 
           tools. Pt 2 is about the new ones.
         </p>
 
@@ -51,7 +52,7 @@ export function VibesBody() {
 
         <p>
           In the meantime, I wanted to see if I could build an actual app myself
-          (Pt 3 soon).
+          (<PartLink part={3} /> soon).
         </p>
     </EssayLayout>
   );
