@@ -8,9 +8,9 @@ import { recommendedShelfIds, decadeMarkers, hexToHsv, orderBooks, shelfBooks, s
 
 const books = shelfBooks(entries as ReadingEntry[]);
 
-test("the reading list keeps all 66 entries and shelves only verified NYRB Classics", () => {
-  assert.equal(entries.length, 66);
-  assert.equal(new Set(entries.map((entry) => entry.id)).size, 66);
+test("the reading list keeps 62 entries and shelves only verified NYRB Classics", () => {
+  assert.equal(entries.length, 62);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 62);
   assert.equal(books.length, 55);
   for (const book of books) {
     assert.match(book.spineColor, /^#[0-9A-F]{6}$/);
@@ -20,7 +20,7 @@ test("the reading list keeps all 66 entries and shelves only verified NYRB Class
 
 test("unverified entries are never given a cover or color", () => {
   const held = (entries as ReadingEntry[]).filter((entry) => entry.series !== "NYRB Classics");
-  assert.equal(held.length, 11);
+  assert.equal(held.length, 7);
   for (const entry of held) {
     assert.equal(entry.cover, null);
     assert.equal(entry.spineColor, null);
@@ -127,6 +127,12 @@ test("recommendations come from the Books page data, matched by title and author
 test("every entry carries a note field, left empty for the owner to write", () => {
   for (const entry of entries) assert.equal(entry.note, "");
 });
+
+for (const title of ["Suspicion", "Jernigan", "Tokyo Express", "Green for Danger"]) {
+  test(`${title} does not belong in the NYRB project data`, () => {
+    assert.equal(entries.some((entry) => entry.title === title), false);
+  });
+}
 
 test("unknown publisher page counts remain absent rather than invented", () => {
   assert.deepEqual(books.filter((book) => book.pages === undefined).map((book) => book.title), ["The Universal Baseball Association"]);

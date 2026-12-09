@@ -126,18 +126,6 @@
     "note": ""
   },
   {
-    "id": "suspicion",
-    "title": "Suspicion",
-    "author": "Seichō Matsumoto",
-    "originalYear": 1982,
-    "read": true,
-    "cover": null,
-    "spineColor": null,
-    "url": null,
-    "series": "unverified",
-    "note": ""
-  },
-  {
     "id": "fathers-and-children",
     "title": "Fathers and Children",
     "author": "Ivan Turgenev",
@@ -479,18 +467,6 @@
     "note": ""
   },
   {
-    "id": "jernigan",
-    "title": "Jernigan",
-    "author": "David Gates",
-    "originalYear": 1991,
-    "read": true,
-    "cover": null,
-    "spineColor": null,
-    "url": null,
-    "series": "unverified",
-    "note": ""
-  },
-  {
     "id": "fat-city",
     "title": "Fat City",
     "author": "Leonard Gardner",
@@ -682,30 +658,6 @@
     "series": "NYRB Classics",
     "colorSource": "sampled from cover title box",
     "pages": 208,
-    "note": ""
-  },
-  {
-    "id": "tokyo-express",
-    "title": "Tokyo Express",
-    "author": "Seichō Matsumoto",
-    "originalYear": 1958,
-    "read": true,
-    "cover": null,
-    "spineColor": null,
-    "url": null,
-    "series": "unverified",
-    "note": ""
-  },
-  {
-    "id": "green-for-danger",
-    "title": "Green for Danger",
-    "author": "Christianna Brand",
-    "originalYear": 1944,
-    "read": true,
-    "cover": null,
-    "spineColor": null,
-    "url": null,
-    "series": "unverified",
     "note": ""
   },
   {
