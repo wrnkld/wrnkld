@@ -1,3 +1,8 @@
+# NYRB color shelf
+- [x] Add an unlisted /nyrb page with the standard introduction and a viewport-wide color field.
+- [x] Populate 50 local sample books, color-derived positions, hover/click previews, and copyable spine colors.
+- [x] Verify color mapping, overlapping dots, interaction, and desktop/mobile layout.
+
 # Codebase cleanup
 - [x] Small sweep: remove unused console styles and tooltip support, share sorting with regression tests, and verify unchanged pages.
 - [x] Remove unused components, packages, styles, and homepage props.

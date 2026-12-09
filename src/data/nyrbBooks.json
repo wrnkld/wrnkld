@@ -1,0 +1,460 @@
+[
+  {
+    "id": "nyrb-01",
+    "title": "Stoner",
+    "author": "John Williams",
+    "originalYear": 1965,
+    "spineColor": "#B65447",
+    "read": false,
+    "url": "https://www.nyrb.com/products/stoner",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-02",
+    "title": "The Summer Book",
+    "author": "Tove Jansson",
+    "originalYear": 1972,
+    "spineColor": "#E5C45E",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-summer-book"
+  },
+  {
+    "id": "nyrb-03",
+    "title": "A Month in the Country",
+    "author": "J. L. Carr",
+    "originalYear": 1980,
+    "spineColor": "#8DAB7B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/a-month-in-the-country"
+  },
+  {
+    "id": "nyrb-04",
+    "title": "The Door",
+    "author": "Magda Szabó",
+    "originalYear": 1987,
+    "spineColor": "#7B92A4",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-door"
+  },
+  {
+    "id": "nyrb-05",
+    "title": "The Peregrine",
+    "author": "J. A. Baker",
+    "originalYear": 1967,
+    "spineColor": "#6A7058",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-peregrine"
+  },
+  {
+    "id": "nyrb-06",
+    "title": "The Invention of Morel",
+    "author": "Adolfo Bioy Casares",
+    "originalYear": 1940,
+    "spineColor": "#DBC370",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-invention-of-morel"
+  },
+  {
+    "id": "nyrb-07",
+    "title": "Chess Story",
+    "author": "Stefan Zweig",
+    "originalYear": 1942,
+    "spineColor": "#A1483E",
+    "read": false,
+    "url": "https://www.nyrb.com/products/chess-story"
+  },
+  {
+    "id": "nyrb-08",
+    "title": "The Post-Office Girl",
+    "author": "Stefan Zweig",
+    "originalYear": 1982,
+    "spineColor": "#D58D9A",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-post-office-girl",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-09",
+    "title": "The Vet’s Daughter",
+    "author": "Barbara Comyns",
+    "originalYear": 1959,
+    "spineColor": "#A6B7C8",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-vet-s-daughter"
+  },
+  {
+    "id": "nyrb-10",
+    "title": "Who Was Changed and Who Was Dead",
+    "author": "Barbara Comyns",
+    "originalYear": 1954,
+    "spineColor": "#B7C78C",
+    "read": false,
+    "url": "https://www.nyrb.com/products/who-was-changed-and-who-was-dead"
+  },
+  {
+    "id": "nyrb-11",
+    "title": "The Hearing Trumpet",
+    "author": "Leonora Carrington",
+    "originalYear": 1974,
+    "spineColor": "#BF7F3C",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-hearing-trumpet"
+  },
+  {
+    "id": "nyrb-12",
+    "title": "The Other Side",
+    "author": "Alfred Kubin",
+    "originalYear": 1909,
+    "spineColor": "#53536C",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-other-side"
+  },
+  {
+    "id": "nyrb-13",
+    "title": "The Tartar Steppe",
+    "author": "Dino Buzzati",
+    "originalYear": 1940,
+    "spineColor": "#D4AD79",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-tartar-steppe"
+  },
+  {
+    "id": "nyrb-14",
+    "title": "The Late Mattia Pascal",
+    "author": "Luigi Pirandello",
+    "originalYear": 1904,
+    "spineColor": "#628A99",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-late-mattia-pascal"
+  },
+  {
+    "id": "nyrb-15",
+    "title": "The Leopard",
+    "author": "Giuseppe Tomasi di Lampedusa",
+    "originalYear": 1958,
+    "spineColor": "#BD9443",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-leopard",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-16",
+    "title": "The Garden of the Finzi-Continis",
+    "author": "Giorgio Bassani",
+    "originalYear": 1962,
+    "spineColor": "#82A56B",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-garden-of-the-finzi-continis"
+  },
+  {
+    "id": "nyrb-17",
+    "title": "Family Lexicon",
+    "author": "Natalia Ginzburg",
+    "originalYear": 1963,
+    "spineColor": "#DD997E",
+    "read": true,
+    "url": "https://www.nyrb.com/products/family-lexicon"
+  },
+  {
+    "id": "nyrb-18",
+    "title": "The Dry Heart",
+    "author": "Natalia Ginzburg",
+    "originalYear": 1947,
+    "spineColor": "#CA494B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-dry-heart"
+  },
+  {
+    "id": "nyrb-19",
+    "title": "All Our Yesterdays",
+    "author": "Natalia Ginzburg",
+    "originalYear": 1952,
+    "spineColor": "#6F9B9C",
+    "read": false,
+    "url": "https://www.nyrb.com/products/all-our-yesterdays"
+  },
+  {
+    "id": "nyrb-20",
+    "title": "Happiness, as Such",
+    "author": "Natalia Ginzburg",
+    "originalYear": 1973,
+    "spineColor": "#DCBE9F",
+    "read": true,
+    "url": "https://www.nyrb.com/products/happiness-as-such"
+  },
+  {
+    "id": "nyrb-21",
+    "title": "A School for Fools",
+    "author": "Sasha Sokolov",
+    "originalYear": 1976,
+    "spineColor": "#9B8BBC",
+    "read": true,
+    "url": "https://www.nyrb.com/products/a-school-for-fools"
+  },
+  {
+    "id": "nyrb-22",
+    "title": "The Slynx",
+    "author": "Tatyana Tolstaya",
+    "originalYear": 2000,
+    "spineColor": "#A8B83E",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-slynx",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-23",
+    "title": "Soul",
+    "author": "Andrey Platonov",
+    "originalYear": 1935,
+    "spineColor": "#468E7C",
+    "read": true,
+    "url": "https://www.nyrb.com/products/soul"
+  },
+  {
+    "id": "nyrb-24",
+    "title": "The Foundation Pit",
+    "author": "Andrey Platonov",
+    "originalYear": 1930,
+    "spineColor": "#845747",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-foundation-pit"
+  },
+  {
+    "id": "nyrb-25",
+    "title": "Life and Fate",
+    "author": "Vasily Grossman",
+    "originalYear": 1980,
+    "spineColor": "#9D353F",
+    "read": false,
+    "url": "https://www.nyrb.com/products/life-and-fate"
+  },
+  {
+    "id": "nyrb-26",
+    "title": "Everything Flows",
+    "author": "Vasily Grossman",
+    "originalYear": 1970,
+    "spineColor": "#78959B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/everything-flows"
+  },
+  {
+    "id": "nyrb-27",
+    "title": "The Pilgrim Hawk",
+    "author": "Glenway Wescott",
+    "originalYear": 1940,
+    "spineColor": "#B39772",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-pilgrim-hawk"
+  },
+  {
+    "id": "nyrb-28",
+    "title": "The Mountain Lion",
+    "author": "Jean Stafford",
+    "originalYear": 1947,
+    "spineColor": "#63784A",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-mountain-lion"
+  },
+  {
+    "id": "nyrb-29",
+    "title": "The Dud Avocado",
+    "author": "Elaine Dundy",
+    "originalYear": 1958,
+    "spineColor": "#D9779B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-dud-avocado",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-30",
+    "title": "The Go-Between",
+    "author": "L. P. Hartley",
+    "originalYear": 1953,
+    "spineColor": "#AFBF98",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-go-between"
+  },
+  {
+    "id": "nyrb-31",
+    "title": "The Old Wives’ Tale",
+    "author": "Arnold Bennett",
+    "originalYear": 1908,
+    "spineColor": "#AF7968",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-old-wives-tale"
+  },
+  {
+    "id": "nyrb-32",
+    "title": "The Great Fire",
+    "author": "Shirley Hazzard",
+    "originalYear": 2003,
+    "spineColor": "#D79B4B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-great-fire"
+  },
+  {
+    "id": "nyrb-33",
+    "title": "The Transit of Venus",
+    "author": "Shirley Hazzard",
+    "originalYear": 1980,
+    "spineColor": "#457A9B",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-transit-of-venus"
+  },
+  {
+    "id": "nyrb-34",
+    "title": "A High Wind in Jamaica",
+    "author": "Richard Hughes",
+    "originalYear": 1929,
+    "spineColor": "#7DB8BA",
+    "read": false,
+    "url": "https://www.nyrb.com/products/a-high-wind-in-jamaica"
+  },
+  {
+    "id": "nyrb-35",
+    "title": "The Fox in the Attic",
+    "author": "Richard Hughes",
+    "originalYear": 1961,
+    "spineColor": "#7F623E",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-fox-in-the-attic"
+  },
+  {
+    "id": "nyrb-36",
+    "title": "The Old Man and Me",
+    "author": "Elaine Dundy",
+    "originalYear": 1964,
+    "spineColor": "#BA6D87",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-old-man-and-me",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-37",
+    "title": "Good Morning, Midnight",
+    "author": "Jean Rhys",
+    "originalYear": 1939,
+    "spineColor": "#655179",
+    "read": false,
+    "url": "https://www.nyrb.com/products/good-morning-midnight"
+  },
+  {
+    "id": "nyrb-38",
+    "title": "In a Lonely Place",
+    "author": "Dorothy B. Hughes",
+    "originalYear": 1947,
+    "spineColor": "#363F64",
+    "read": true,
+    "url": "https://www.nyrb.com/products/in-a-lonely-place"
+  },
+  {
+    "id": "nyrb-39",
+    "title": "The Expendable Man",
+    "author": "Dorothy B. Hughes",
+    "originalYear": 1963,
+    "spineColor": "#546E5D",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-expendable-man"
+  },
+  {
+    "id": "nyrb-40",
+    "title": "The Blank Wall",
+    "author": "Elisabeth Sanxay Holding",
+    "originalYear": 1947,
+    "spineColor": "#B76A40",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-blank-wall"
+  },
+  {
+    "id": "nyrb-41",
+    "title": "The True Deceiver",
+    "author": "Tove Jansson",
+    "originalYear": 1982,
+    "spineColor": "#ABCBD0",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-true-deceiver"
+  },
+  {
+    "id": "nyrb-42",
+    "title": "Fair Play",
+    "author": "Tove Jansson",
+    "originalYear": 1989,
+    "spineColor": "#E3C6D1",
+    "read": true,
+    "url": "https://www.nyrb.com/products/fair-play"
+  },
+  {
+    "id": "nyrb-43",
+    "title": "The Book of Disquiet",
+    "author": "Fernando Pessoa",
+    "originalYear": 1982,
+    "spineColor": "#76868C",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-book-of-disquiet",
+    "note": "Sample note: a book to come back to."
+  },
+  {
+    "id": "nyrb-44",
+    "title": "The Passion According to G.H.",
+    "author": "Clarice Lispector",
+    "originalYear": 1964,
+    "spineColor": "#E4BB68",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-passion-according-to-g-h"
+  },
+  {
+    "id": "nyrb-45",
+    "title": "The Chrysalids",
+    "author": "John Wyndham",
+    "originalYear": 1955,
+    "spineColor": "#789648",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-chrysalids"
+  },
+  {
+    "id": "nyrb-46",
+    "title": "The Midwich Cuckoos",
+    "author": "John Wyndham",
+    "originalYear": 1957,
+    "spineColor": "#C9C766",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-midwich-cuckoos"
+  },
+  {
+    "id": "nyrb-47",
+    "title": "Walkabout",
+    "author": "James Vance Marshall",
+    "originalYear": 1959,
+    "spineColor": "#C68C5F",
+    "read": true,
+    "url": "https://www.nyrb.com/products/walkabout"
+  },
+  {
+    "id": "nyrb-48",
+    "title": "The Living Mountain",
+    "author": "Nan Shepherd",
+    "originalYear": 1977,
+    "spineColor": "#9EB8AC",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-living-mountain"
+  },
+  {
+    "id": "nyrb-49",
+    "title": "The Land of Little Rain",
+    "author": "Mary Austin",
+    "originalYear": 1903,
+    "spineColor": "#D5AC88",
+    "read": false,
+    "url": "https://www.nyrb.com/products/the-land-of-little-rain"
+  },
+  {
+    "id": "nyrb-50",
+    "title": "The Ten Thousand Things",
+    "author": "Maria Dermoût",
+    "originalYear": 1955,
+    "spineColor": "#57A79D",
+    "read": true,
+    "url": "https://www.nyrb.com/products/the-ten-thousand-things",
+    "note": "Sample note: a book to come back to."
+  }
+]

@@ -25,6 +25,7 @@
 
     --radius: 0.5rem;
     --shadow-hover-preview: 0 24px 60px -24px hsl(var(--foreground) / 0.35), 0 8px 20px -12px hsl(var(--foreground) / 0.22);
+    --nyrb-field-height: 450px;
     /* One accent for links, recommendations, and keyboard focus. */
     --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
     --link-hover: 342.253521 73.958333% 29%;
@@ -260,3 +261,23 @@
 @media (min-width: 1024px) {
   .essay-notes { position: relative; }
 }
+
+/* Spine colors are content from the local shelf, not interface theme colors. */
+.nyrb-field { height: var(--nyrb-field-height); }
+.nyrb-dot-core {
+  background-color: var(--spine-color);
+  border: 1px solid hsl(var(--foreground));
+  outline: 1px solid hsl(var(--background));
+}
+.nyrb-dot:is(:hover, :focus-visible, [aria-expanded="true"]) .nyrb-dot-core {
+  width: 9px;
+  height: 9px;
+}
+.nyrb-cover {
+  width: 68px;
+  min-height: 110px;
+  padding: 7px;
+  padding-bottom: 28px;
+  background-color: var(--spine-color);
+}
+.nyrb-swatch { background-color: var(--spine-color); }
