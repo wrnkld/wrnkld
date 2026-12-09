@@ -446,12 +446,180 @@ const vinylOwned: [string, string][] = [
   [
     "White Fence",
     "Cyclops Reap"
+  ],
+  [
+    "Arthur Russell",
+    "World of Echo"
+  ],
+  [
+    "Bill Orcutt",
+    "Four Louies Live"
+  ],
+  [
+    "Chad VanGaalen",
+    "Shrink Dust"
+  ],
+  [
+    "Iggy & The Stooges",
+    "Raw Power"
+  ],
+  [
+    "Kurt Vile",
+    "Smoke Ring for My Halo"
+  ],
+  [
+    "Lou Reed",
+    "Transformer"
+  ],
+  [
+    "Lou Reed",
+    "The Blue Mask"
+  ],
+  [
+    "Oblivians",
+    "Desperation"
+  ],
+  [
+    "Pavement",
+    "Slanted & Enchanted"
+  ],
+  [
+    "Phosphorescent",
+    "Muchacho"
+  ],
+  [
+    "Psychic Ills",
+    "One Track Mind"
+  ],
+  [
+    "Psychic Ills",
+    "Inner Journey Out"
+  ],
+  [
+    "Purple Mountains",
+    "Purple Mountains"
+  ],
+  [
+    "Reigning Sound",
+    "Shattered"
+  ],
+  [
+    "Reigning Sound",
+    "Love and Curses"
+  ],
+  [
+    "Sharon Van Etten",
+    "Epic"
+  ],
+  [
+    "Silver Jews",
+    "American Water"
+  ],
+  [
+    "Six Organs of Admittance",
+    "School of the Flower"
+  ],
+  [
+    "Sleaford Mods",
+    "English Tapas"
+  ],
+  [
+    "Sonic Youth",
+    "Murray Street"
+  ],
+  [
+    "Spider Bags",
+    "Shake My Head"
+  ],
+  [
+    "Spiritualized",
+    "Ladies And Gentlemen We Are Floating In Space"
+  ],
+  [
+    "Stars of the Lid",
+    "And Their Refinement of the Decline"
+  ],
+  [
+    "Suicide",
+    "First Album"
+  ],
+  [
+    "Superchunk",
+    "Majesty Shredding"
+  ],
+  [
+    "The Jon Spencer Blues Explosion",
+    "Extra Width"
+  ],
+  [
+    "The New Pornographers",
+    "Electric Version"
+  ],
+  [
+    "The Parting Gifts",
+    "Strychnine Dandelions"
+  ],
+  [
+    "The Ramones",
+    "End Of The Century"
+  ],
+  [
+    "The Roches",
+    "The Roches"
+  ],
+  [
+    "The Velvet Underground",
+    "Loaded"
+  ],
+  [
+    "The Velvet Underground",
+    "White Light/White Heat"
+  ],
+  [
+    "The War on Drugs",
+    "Slave Ambient"
+  ],
+  [
+    "The Wooden Birds",
+    "Two Matchsticks"
+  ],
+  [
+    "Townes Van Zandt",
+    "Live At The Old Quarter Houston Texas"
+  ],
+  [
+    "Ty Segall",
+    "Goodbye Bread"
+  ],
+  [
+    "Ty Segall & White Fence",
+    "Hair"
+  ],
+  [
+    "Uncle Tupelo",
+    "No Depression"
+  ],
+  [
+    "Whiskeytown",
+    "Pneumonia"
+  ],
+  [
+    "White Fence",
+    "Orange"
+  ],
+  [
+    "Woods",
+    "Bend Beyond"
+  ],
+  [
+    "Yo La Tengo",
+    "Electr-O-Pura"
   ]
 ];
 
-test("exactly the 78 owner-listed records are marked as vinyl", () => {
+test("exactly the 120 owner-listed records are marked as vinyl", () => {
   const marked = records.filter((r) => r.vinyl).map((r) => `${r.artist} — ${r.album}`).sort();
-  assert.equal(marked.length, 78);
+  assert.equal(marked.length, 120);
   assert.deepEqual(marked, vinylOwned.map(([a, b]) => `${a} — ${b}`).sort());
 });
 

@@ -204,6 +204,7 @@ export const records: Record[] = [
     year: 1968,
     artist: "The Velvet Underground",
     album: "White Light/White Heat",
+    vinyl: true,
   },
   {
     id: 34,
@@ -361,6 +362,7 @@ export const records: Record[] = [
     year: 1970,
     artist: "The Velvet Underground",
     album: "Loaded",
+    vinyl: true,
   },
   {
     id: 60,
@@ -465,6 +467,7 @@ export const records: Record[] = [
     year: 1972,
     artist: "Lou Reed",
     album: "Transformer",
+    vinyl: true,
   },
   {
     id: 77,
@@ -556,6 +559,7 @@ export const records: Record[] = [
     year: 1973,
     artist: "Iggy & The Stooges",
     album: "Raw Power",
+    vinyl: true,
   },
   {
     id: 92,
@@ -733,6 +737,7 @@ export const records: Record[] = [
     year: 1977,
     artist: "Townes Van Zandt",
     album: "Live At The Old Quarter Houston Texas",
+    vinyl: true,
   },
   {
     id: 121,
@@ -805,6 +810,7 @@ export const records: Record[] = [
     year: 1977,
     artist: "Suicide",
     album: "First Album",
+    vinyl: true,
   },
   {
     id: 133,
@@ -925,6 +931,7 @@ export const records: Record[] = [
     year: 1979,
     artist: "The Roches",
     album: "The Roches",
+    vinyl: true,
   },
   {
     id: 153,
@@ -974,6 +981,7 @@ export const records: Record[] = [
     year: 1980,
     artist: "The Ramones",
     album: "End Of The Century",
+    vinyl: true,
   },
   {
     id: 161,
@@ -998,6 +1006,7 @@ export const records: Record[] = [
     year: 1982,
     artist: "Lou Reed",
     album: "The Blue Mask",
+    vinyl: true,
   },
   {
     id: 165,
@@ -1088,6 +1097,7 @@ export const records: Record[] = [
     year: 1986,
     artist: "Arthur Russell",
     album: "World of Echo",
+    vinyl: true,
   },
   {
     id: 180,
@@ -1281,6 +1291,7 @@ export const records: Record[] = [
     year: 1990,
     artist: "Uncle Tupelo",
     album: "No Depression",
+    vinyl: true,
   },
   {
     id: 212,
@@ -1365,6 +1376,7 @@ export const records: Record[] = [
     year: 1992,
     artist: "Pavement",
     album: "Slanted & Enchanted",
+    vinyl: true,
   },
   {
     id: 226,
@@ -1437,6 +1449,7 @@ export const records: Record[] = [
     year: 1993,
     artist: "The Jon Spencer Blues Explosion",
     album: "Extra Width",
+    vinyl: true,
   },
   {
     id: 238,
@@ -1714,6 +1727,7 @@ export const records: Record[] = [
     year: 1995,
     artist: "Yo La Tengo",
     album: "Electr-O-Pura",
+    vinyl: true,
   },
   {
     id: 284,
@@ -1882,6 +1896,7 @@ export const records: Record[] = [
     year: 1997,
     artist: "Spiritualized",
     album: "Ladies And Gentlemen We Are Floating In Space",
+    vinyl: true,
   },
   {
     id: 312,
@@ -1992,6 +2007,7 @@ export const records: Record[] = [
     year: 1998,
     artist: "Silver Jews",
     album: "American Water",
+    vinyl: true,
   },
   {
     id: 330,
@@ -2353,6 +2369,7 @@ export const records: Record[] = [
     year: 2001,
     artist: "Whiskeytown",
     album: "Pneumonia",
+    vinyl: true,
   },
   {
     id: 390,
@@ -2443,6 +2460,7 @@ export const records: Record[] = [
     year: 2002,
     artist: "Sonic Youth",
     album: "Murray Street",
+    vinyl: true,
   },
   {
     id: 405,
@@ -2545,6 +2563,7 @@ export const records: Record[] = [
     year: 2003,
     artist: "The New Pornographers",
     album: "Electric Version",
+    vinyl: true,
   },
   {
     id: 422,
@@ -2738,6 +2757,7 @@ export const records: Record[] = [
     year: 2005,
     artist: "Six Organs of Admittance",
     album: "School of the Flower",
+    vinyl: true,
   },
   {
     id: 455,
@@ -2876,6 +2896,7 @@ export const records: Record[] = [
     year: 2007,
     artist: "Stars of the Lid",
     album: "And Their Refinement of the Decline",
+    vinyl: true,
   },
   {
     id: 478,
@@ -2990,6 +3011,7 @@ export const records: Record[] = [
     year: 2009,
     artist: "Reigning Sound",
     album: "Love and Curses",
+    vinyl: true,
   },
   {
     id: 497,
@@ -3056,12 +3078,14 @@ export const records: Record[] = [
     year: 2010,
     artist: "The Parting Gifts",
     album: "Strychnine Dandelions",
+    vinyl: true,
   },
   {
     id: 508,
     year: 2010,
     artist: "Sharon Van Etten",
     album: "Epic",
+    vinyl: true,
   },
   {
     id: 509,
@@ -3074,6 +3098,7 @@ export const records: Record[] = [
     year: 2010,
     artist: "Superchunk",
     album: "Majesty Shredding",
+    vinyl: true,
   },
   {
     id: 511,
@@ -3146,6 +3171,7 @@ export const records: Record[] = [
     year: 2011,
     artist: "Kurt Vile",
     album: "Smoke Ring for My Halo",
+    vinyl: true,
   },
   {
     id: 523,
@@ -3170,12 +3196,14 @@ export const records: Record[] = [
     year: 2011,
     artist: "Ty Segall",
     album: "Goodbye Bread",
+    vinyl: true,
   },
   {
     id: 527,
     year: 2011,
     artist: "The War on Drugs",
     album: "Slave Ambient",
+    vinyl: true,
   },
   {
     id: 528,
@@ -3188,6 +3216,7 @@ export const records: Record[] = [
     year: 2011,
     artist: "The Wooden Birds",
     album: "Two Matchsticks",
+    vinyl: true,
   },
   {
     id: 530,
@@ -3274,6 +3303,7 @@ export const records: Record[] = [
     year: 2012,
     artist: "Spider Bags",
     album: "Shake My Head",
+    vinyl: true,
   },
   {
     id: 544,
@@ -3292,6 +3322,7 @@ export const records: Record[] = [
     year: 2012,
     artist: "Ty Segall & White Fence",
     album: "Hair",
+    vinyl: true,
   },
   {
     id: 547,
@@ -3304,6 +3335,7 @@ export const records: Record[] = [
     year: 2012,
     artist: "Woods",
     album: "Bend Beyond",
+    vinyl: true,
   },
   {
     id: 549,
@@ -3423,18 +3455,21 @@ export const records: Record[] = [
     year: 2013,
     artist: "Oblivians",
     album: "Desperation",
+    vinyl: true,
   },
   {
     id: 568,
     year: 2013,
     artist: "Phosphorescent",
     album: "Muchacho",
+    vinyl: true,
   },
   {
     id: 569,
     year: 2013,
     artist: "Psychic Ills",
     album: "One Track Mind",
+    vinyl: true,
   },
   {
     id: 570,
@@ -3490,6 +3525,7 @@ export const records: Record[] = [
     year: 2014,
     artist: "Chad VanGaalen",
     album: "Shrink Dust",
+    vinyl: true,
   },
   {
     id: 579,
@@ -3527,6 +3563,7 @@ export const records: Record[] = [
     year: 2014,
     artist: "Reigning Sound",
     album: "Shattered",
+    vinyl: true,
   },
   {
     id: 585,
@@ -3793,6 +3830,7 @@ export const records: Record[] = [
     year: 2016,
     artist: "Psychic Ills",
     album: "Inner Journey Out",
+    vinyl: true,
   },
   {
     id: 629,
@@ -3946,6 +3984,7 @@ export const records: Record[] = [
     year: 2017,
     artist: "Sleaford Mods",
     album: "English Tapas",
+    vinyl: true,
   },
   {
     id: 654,
@@ -4188,6 +4227,7 @@ export const records: Record[] = [
     year: 2019,
     artist: "Purple Mountains",
     album: "Purple Mountains",
+    vinyl: true,
   },
   {
     id: 694,
@@ -5119,6 +5159,7 @@ export const records: Record[] = [
     year: 2026,
     artist: "Bill Orcutt",
     album: "Four Louies Live",
+    vinyl: true,
   },
   {
     id: 850,
@@ -5173,6 +5214,7 @@ export const records: Record[] = [
     year: 2026,
     artist: "White Fence",
     album: "Orange",
+    vinyl: true,
   },
   {
     id: 859,
