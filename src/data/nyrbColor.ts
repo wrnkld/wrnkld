@@ -49,28 +49,25 @@ export function hexToOklab(hex: string) {
 
 const toHex = (rgb: number[]) => `#${rgb.map((channel) => channel.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
 
-// The standard 256-color terminal palette, untouched: 16 system colors,
-// the 6 × 6 × 6 RGB cube, and the 24-step gray ramp.
-export function standardPalette() {
-  const system = ["#000000", "#800000", "#008000", "#808000", "#000080", "#800080", "#008080", "#C0C0C0",
-    "#808080", "#FF0000", "#00FF00", "#FFFF00", "#0000FF", "#FF00FF", "#00FFFF", "#FFFFFF"];
-  const levels = [0, 95, 135, 175, 215, 255];
-  const cube = levels.flatMap((r) => levels.flatMap((g) => levels.map((b) => toHex([r, g, b]))));
-  const grays = Array.from({ length: 24 }, (_, step) => toHex([8 + step * 10, 8 + step * 10, 8 + step * 10]));
-  return [...system, ...cube, ...grays];
+export const GRID_COLUMNS = 18;
+export const GRID_ROWS = 12;
+const LEVELS = [0, 51, 102, 153, 204, 255];
+
+// The 216 web-safe colors, untouched: every combination of the six channel levels.
+export function webSafePalette() {
+  return LEVELS.flatMap((r) => LEVELS.flatMap((g) => LEVELS.map((b) => toHex([r, g, b]))));
 }
 
-// 16 × 16 arrangement, row-major: columns run grays first, then around the hue
-// wheel; each column runs light to dark, with the more saturated color first on ties.
+// 18 × 12 arrangement, row-major: six 6 × 6 blocks, three across and two down,
+// one per red level from 255 down to 0. Inside a block, green falls from 255 to 0
+// down the rows and blue rises from 0 to 255 across the columns.
 export function paletteGrid(): PaletteCell[] {
-  const colors = standardPalette().map((hex, index) => ({ hex, index, hsv: hexToHsv(hex), lightness: hexToOklab(hex)[0] }));
-  const ordered = colors.sort((a, b) =>
-    Number(a.hsv.s > 0) - Number(b.hsv.s > 0) || a.hsv.h - b.hsv.h || b.lightness - a.lightness || a.index - b.index);
-  const columns = Array.from({ length: 16 }, (_, column) =>
-    ordered.slice(column * 16, column * 16 + 16).sort((a, b) => b.lightness - a.lightness || b.hsv.s - a.hsv.s || a.index - b.index));
-  return Array.from({ length: 256 }, (_, cell) => {
-    const color = columns[cell % 16][Math.floor(cell / 16)];
-    return { hex: color.hex, tone: color.lightness > 0.6 ? "light" : "dark" };
+  return Array.from({ length: GRID_COLUMNS * GRID_ROWS }, (_, cell) => {
+    const column = cell % GRID_COLUMNS;
+    const row = Math.floor(cell / GRID_COLUMNS);
+    const block = Math.floor(column / 6) + 3 * Math.floor(row / 6);
+    const hex = toHex([LEVELS[5 - block], LEVELS[5 - (row % 6)], LEVELS[column % 6]]);
+    return { hex, tone: hexToOklab(hex)[0] > 0.6 ? "light" : "dark" };
   });
 }
 
