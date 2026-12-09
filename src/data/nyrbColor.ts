@@ -9,7 +9,6 @@ export interface SpineBook {
   read: boolean;
   cover: string;
   url?: string | null;
-  pages?: number;
   note?: string;
 }
 
@@ -83,10 +82,9 @@ export function spineInk(hex: string): "light" | "dark" {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "dark" : "light";
 }
 
-// Spine thickness as a share of the book's height, from its page count; a book
-// with no known page count gets a typical paperback thickness.
-export function spineWidth(pages: number | undefined, bookHeight: number) {
-  return Math.round((0.05 + (pages ?? 220) * 0.00016) * bookHeight);
+// A consistent paperback proportion, independent of book metadata.
+export function spineWidth(bookHeight: number) {
+  return Math.round(0.0852 * bookHeight);
 }
 
 // Stands books side by side, left to right, starting a new shelf when the next

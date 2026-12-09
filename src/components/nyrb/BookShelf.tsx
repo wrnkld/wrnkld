@@ -122,15 +122,15 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
     };
   }, []);
 
-  // Paperbacks share one height, sized to the window; thickness follows page
-  // count. They stand on a single shelf that scrolls sideways past the edge.
+  // Paperbacks share one height and thickness, sized to the window.
+  // They stand on a single shelf that scrolls sideways past the edge.
   const bookHeight = clamp(viewHeight * 0.42, 280, 440);
   const pad = Math.max(16, width * 0.04);
   // Hover devices keep room above the first shelf for the cover preview.
   const topPad = canHover ? 200 : 28;
   const shelfHeight = topPad + bookHeight + SHELF_BOTTOM_SPACE;
   const shelf = useMemo(() => {
-    const slots = shelveBooks(sorted.map((book) => spineWidth(book.pages, bookHeight)), Infinity);
+    const slots = shelveBooks(sorted.map(() => spineWidth(bookHeight)), Infinity);
     // A shelf that fits the window sits centred; a longer one starts at the left gutter.
     const last = slots[slots.length - 1];
     const run = last ? last.x + last.width : 0;
@@ -302,7 +302,6 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
               <p className={`text-base leading-snug ${recommendedIds.has(hovered.id) ? "" : "text-foreground"}`}>{hovered.title}</p>
               <p className="mt-1">{hovered.author}</p>
               <p className="tabular-nums">{hovered.originalYear}</p>
-              {hovered.pages && <p className="tabular-nums">{hovered.pages} pages</p>}
               {hovered.note?.trim() && <p className="mt-3">{hovered.note}</p>}
             </motion.div>
           )}

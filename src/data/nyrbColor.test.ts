@@ -91,10 +91,9 @@ test("spine lettering contrasts with the cloth", () => {
   assert.equal(spineInk("#B65447"), "light");
 });
 
-test("thicker books get wider spines, and unknown page counts a typical one", () => {
-  assert.ok(spineWidth(400, 260) > spineWidth(104, 260));
-  assert.equal(spineWidth(undefined, 260), spineWidth(220, 260));
-  assert.equal(spineWidth(300, 250), 25);
+test("spine thickness scales with display height without book metadata", () => {
+  assert.equal(spineWidth(260), 22);
+  assert.equal(spineWidth(440), 37);
 });
 
 test("books stand side by side and wrap onto a new shelf when full", () => {
@@ -134,9 +133,6 @@ for (const title of ["Suspicion", "Jernigan", "Tokyo Express", "Green for Danger
   });
 }
 
-test("unknown publisher page counts remain absent rather than invented", () => {
-  assert.deepEqual(books.filter((book) => book.pages === undefined).map((book) => book.title), ["The Universal Baseball Association"]);
-  for (const book of books.filter((book) => book.pages !== undefined)) {
-    assert.ok(Number.isInteger(book.pages) && Number(book.pages) > 0, book.title);
-  }
+test("page counts are not stored in the NYRB data", () => {
+  for (const entry of entries) assert.equal("pages" in entry, false, entry.title);
 });
