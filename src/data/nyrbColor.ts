@@ -50,7 +50,7 @@ export function hexToHsv(hex: string) {
 
 export type ShelfOrder = "year" | "author" | "color";
 
-const surname = (author: string) => author.trim().split(/\s+/).pop()!;
+const surname = (author: string) => author.trim().split(/\s+/).pop() ?? "";
 
 // Year runs oldest to newest; author runs A to Z by surname; color runs around
 // the hue wheel, lighter first within a hue. Titles break ties so the order is stable.
@@ -58,8 +58,9 @@ export function orderBooks(books: SpineBook[], order: ShelfOrder) {
   const byTitle = (a: SpineBook, b: SpineBook) => a.title.localeCompare(b.title);
   if (order === "year") return [...books].sort((a, b) => a.originalYear - b.originalYear || byTitle(a, b));
   if (order === "author") return [...books].sort((a, b) => surname(a.author).localeCompare(surname(b.author)) || a.author.localeCompare(b.author) || byTitle(a, b));
-  const hsv = new Map(books.map((book) => [book.id, hexToHsv(book.spineColor)]));
-  return [...books].sort((a, b) => hsv.get(a.id)!.h - hsv.get(b.id)!.h || hsv.get(b.id)!.v - hsv.get(a.id)!.v || byTitle(a, b));
+  return books.map((book) => ({ book, hsv: hexToHsv(book.spineColor) }))
+    .sort((a, b) => a.hsv.h - b.hsv.h || b.hsv.v - a.hsv.v || byTitle(a.book, b.book))
+    .map(({ book }) => book);
 }
 
 // One marker per decade that has a book, at the position of its first book in

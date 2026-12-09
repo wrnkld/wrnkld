@@ -18,14 +18,12 @@ const NO_RECS: ReadonlySet<string> = new Set();
 const REVEAL = { type: "spring", stiffness: 240, damping: 31, mass: 1 } as const;
 const COVER_RATIO = 0.625;
 // Room under the shelf board for its shadow and the decade markers.
-const ROW_GAP = 52;
+const SHELF_BOTTOM_SPACE = 52;
 
 export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBook[]; recommendedIds?: ReadonlySet<string> }) {
   const shelfRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [order, setOrder] = useState<ShelfOrder>("color");
-  const [scope, setScope] = useState("all");
-  const recsOnly = scope === "recommended";
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [viewHeight, setViewHeight] = useState(0);
@@ -130,39 +128,45 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
   const pad = Math.max(16, width * 0.04);
   // Hover devices keep room above the first shelf for the cover preview.
   const topPad = canHover ? 200 : 28;
-  const rowStep = bookHeight + ROW_GAP;
+  const shelfHeight = topPad + bookHeight + SHELF_BOTTOM_SPACE;
   const shelf = useMemo(() => {
     const slots = shelveBooks(sorted.map((book) => spineWidth(book.pages, bookHeight)), Infinity);
     // A shelf that fits the window sits centred; a longer one starts at the left gutter.
     const last = slots[slots.length - 1];
     const run = last ? last.x + last.width : 0;
     const offset = Math.max(pad, (width - run) / 2);
-    return { slots: new Map(sorted.map((book, index) => [book.id, { ...slots[index], x: slots[index].x + offset }])), contentWidth: Math.max(width, run + pad * 2) };
+    return { slots: new Map(sorted.flatMap((book, index) => {
+      const slot = slots[index];
+      return slot ? [[book.id, { x: slot.x + offset, width: slot.width }] as const] : [];
+    })), contentWidth: Math.max(width, run + pad * 2) };
   }, [sorted, bookHeight, width, pad]);
   const { contentWidth } = shelf;
   const layout = shelf.slots;
   // Where a book sits in the window, after scrolling.
-  const inView = (id: string) => { const slot = layout.get(id)!; return { ...slot, x: slot.x - scrollLeft }; };
-  const rows = width > 0 ? 1 : 0;
-  const rowTop = (row: number) => topPad + row * rowStep;
+  const inView = (id: string) => {
+    const slot = layout.get(id);
+    return slot ? { ...slot, x: slot.x - scrollLeft } : undefined;
+  };
 
   // Decade markers sit under the first book of each decade; labels too close to
-  // the previous one on the same shelf are skipped.
+  // the previous one are skipped.
   const markers = useMemo(() => {
     if (order !== "year") return [];
-    const shown: { decade: number; row: number; x: number }[] = [];
+    const shown: { decade: number; x: number }[] = [];
     for (const marker of decadeMarkers(sorted)) {
-      const slot = layout.get(sorted[marker.index].id)!;
+      const book = sorted[marker.index];
+      const slot = book ? layout.get(book.id) : undefined;
+      if (!slot) continue;
       const last = shown[shown.length - 1];
-      if (!last || last.row !== slot.row || slot.x - last.x >= 44) shown.push({ decade: marker.decade, row: slot.row, x: slot.x });
+      if (!last || slot.x - last.x >= 44) shown.push({ decade: marker.decade, x: slot.x });
     }
     return shown;
   }, [order, sorted, layout]);
 
-  const raise = (id: string, row: number) => {
+  const raise = (id: string) => {
     const shelfTop = shelfRef.current?.getBoundingClientRect().top ?? 0;
-    const above = shelfTop + rowTop(row) - LIFT - 14 - Math.min(PEEK_WIDTH, width - 16) / COVER_RATIO;
-    const below = window.innerHeight - (shelfTop + rowTop(row) + bookHeight + 14 + Math.min(PEEK_WIDTH, width - 16) / COVER_RATIO);
+    const above = shelfTop + topPad - LIFT - 14 - Math.min(PEEK_WIDTH, width - 16) / COVER_RATIO;
+    const below = window.innerHeight - (shelfTop + topPad + bookHeight + 14 + Math.min(PEEK_WIDTH, width - 16) / COVER_RATIO);
     setPeekBelow(above < 0 && below > above);
     setHoverId(id);
   };
@@ -176,6 +180,7 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
   const peek = (() => {
     if (!hovered) return undefined;
     const slot = inView(hovered.id);
+    if (!slot) return undefined;
     const detailWidth = Math.min(DETAIL_WIDTH, width - 16 - peekWidth - DETAIL_GAP);
     let coverLeft = clamp(slot.x + slot.width / 2 - peekWidth / 2, 8, width - peekWidth - 8);
     let detailLeft = coverLeft + peekWidth + DETAIL_GAP;
@@ -183,9 +188,8 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
       if (coverLeft - DETAIL_GAP - detailWidth >= 8) detailLeft = coverLeft - DETAIL_GAP - detailWidth;
       else { coverLeft = width - 8 - detailWidth - DETAIL_GAP - peekWidth; detailLeft = coverLeft + peekWidth + DETAIL_GAP; }
     }
-    const coverTop = peekBelow ? rowTop(slot.row) + bookHeight + 14 : rowTop(slot.row) - LIFT - peekHeight - 14;
-    const height = topPad + rows * rowStep;
-    const vertical = peekBelow ? { top: coverTop } : { bottom: height - (coverTop + peekHeight) };
+    const coverTop = peekBelow ? topPad + bookHeight + 14 : topPad - LIFT - peekHeight - 14;
+    const vertical = peekBelow ? { top: coverTop } : { bottom: shelfHeight - (coverTop + peekHeight) };
     return { coverLeft, coverTop, detailLeft, detailWidth, vertical };
   })();
 
@@ -194,11 +198,11 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
   const detailWidth = Math.min(208, width - 24 - coverWidth - 48);
   const panelWidth = coverWidth + detailWidth + 48;
   const panelHeight = coverHeight + 32;
-  const panelPlace = (slot: { row: number; x: number; width: number }) => {
+  const panelPlace = (slot: { x: number; width: number }) => {
     const right = slot.x + slot.width + 10;
     const fitsRight = right + panelWidth <= width - 12;
     const left = fitsRight ? right : slot.x - 10 - panelWidth >= 12 ? slot.x - 10 - panelWidth : clamp(slot.x + slot.width / 2 - panelWidth / 2, 12, width - panelWidth - 12);
-    return { left, top: rowTop(slot.row) + bookHeight / 2 - panelHeight / 2, origin: fitsRight ? "left center" : "right center" };
+    return { left, top: topPad + bookHeight / 2 - panelHeight / 2, origin: fitsRight ? "left center" : "right center" };
   };
 
   return (
@@ -212,15 +216,9 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
               <TabsTrigger value="color" className="h-full rounded-sm px-3 py-0 text-base">Color</TabsTrigger>
             </TabsList>
           </Tabs>
-          <Tabs value={scope} onValueChange={setScope}>
-            <TabsList aria-label="Show" className="h-12 rounded-lg p-1">
-              <TabsTrigger value="all" className="h-full rounded-sm px-3 py-0 text-base">All</TabsTrigger>
-              <TabsTrigger value="recommended" className="h-full rounded-sm px-3 py-0 text-base">Recs</TabsTrigger>
-            </TabsList>
-          </Tabs>
         </div>
       </div>
-      <div ref={shelfRef} className="nyrb-shelf relative w-full" style={{ height: width > 0 ? topPad + rows * rowStep : undefined }}>
+      <div ref={shelfRef} className="nyrb-shelf relative w-full" style={{ height: width > 0 ? shelfHeight : undefined }}>
         <div
           ref={scrollerRef}
           data-testid="shelf-scroller"
@@ -229,11 +227,10 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
           onScroll={(event) => { setScrollLeft(event.currentTarget.scrollLeft); setSelectedId(null); }}
         >
         <div className="relative h-full" style={{ width: contentWidth }}>
-        {Array.from({ length: rows }, (_, row) => (
-          <div key={row} aria-hidden="true" className="shelf-board absolute" style={{ top: rowTop(row) + bookHeight, left: pad - 10, right: pad - 10 }} />
-        ))}
+        <div aria-hidden="true" className="shelf-board absolute" style={{ top: topPad + bookHeight, left: pad - 10, right: pad - 10 }} />
         {width > 0 && sorted.map((book) => {
-          const slot = layout.get(book.id)!;
+          const slot = layout.get(book.id);
+          if (!slot) return null;
           const isSelected = book.id === selectedId;
           const isHovered = book.id === hoverId;
           return (
@@ -246,13 +243,13 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
               data-raised={isSelected || isHovered}
               data-recommended={recommendedIds.has(book.id)}
               initial={false}
-              animate={{ x: slot.x, y: rowTop(slot.row) + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1, opacity: recsOnly && !recommendedIds.has(book.id) ? 0.2 : 1 }}
+              animate={{ x: slot.x, y: topPad + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1 }}
               transition={transition(settling ? SETTLE : HOVER)}
               className="shelf-book absolute left-0 top-0 origin-bottom overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               style={{ "--spine-color": book.spineColor, "--spine-ink": spineInk(book.spineColor) === "light" ? "hsl(var(--surface-hover))" : "hsl(var(--foreground))", width: slot.width, height: bookHeight, zIndex: isSelected ? 3 : isHovered ? 2 : 1 } as CSSProperties}
-              onPointerEnter={(event) => { if (event.pointerType === "mouse" && !drag.current?.moved) raise(book.id, slot.row); }}
+              onPointerEnter={(event) => { if (event.pointerType === "mouse" && !drag.current?.moved) raise(book.id); }}
               onPointerLeave={() => setHoverId((current) => (current === book.id ? null : current))}
-              onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) raise(book.id, slot.row); }}
+              onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) raise(book.id); }}
               onBlur={() => setHoverId((current) => (current === book.id ? null : current))}
               onClick={() => { if (!dragged.current) setSelectedId((current) => (current === book.id ? null : book.id)); }}
             >
@@ -269,7 +266,7 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
             aria-hidden="true"
             data-testid="year-marker"
             className="pointer-events-none absolute border-l border-border pl-1.5 pt-2 text-xs leading-none tabular-nums text-muted-foreground"
-            style={{ left: marker.x, top: rowTop(marker.row) + bookHeight + 10 }}
+            style={{ left: marker.x, top: topPad + bookHeight + 10 }}
           >
             {marker.decade}
           </span>
@@ -312,7 +309,9 @@ export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBoo
         </AnimatePresence>
         <AnimatePresence>
           {selected && (() => {
-            const place = panelPlace(inView(selected.id));
+            const slot = inView(selected.id);
+            if (!slot) return null;
+            const place = panelPlace(slot);
             return (
               <motion.div
                 key={selected.id}

@@ -1,4 +1,6 @@
 # NYRB color shelf
+- [x] Remove All/Recs and simplify obsolete multi-row shelf code without changing the interaction.
+- [x] Audit the actual NYRB JSON and verify sorting, previews, and scrolling on desktop/mobile.
 - [x] Replace the color grid with an overlapping swatch-card deck, ordered by year or color.
 - [x] Swap the grid to the 216 web-safe colors, 18 × 12.
 - [x] Move the page to /words/nyrb and replace the gradient with a 16 × 16 standard 256-color grid, books mapped to the nearest cell.

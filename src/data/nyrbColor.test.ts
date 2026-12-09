@@ -127,3 +127,10 @@ test("recommendations come from the Books page data, matched by title and author
 test("every entry carries a note field, left empty for the owner to write", () => {
   for (const entry of entries) assert.equal(entry.note, "");
 });
+
+test("unknown publisher page counts remain absent rather than invented", () => {
+  assert.deepEqual(books.filter((book) => book.pages === undefined).map((book) => book.title), ["The Universal Baseball Association"]);
+  for (const book of books.filter((book) => book.pages !== undefined)) {
+    assert.ok(Number.isInteger(book.pages) && Number(book.pages) > 0, book.title);
+  }
+});
