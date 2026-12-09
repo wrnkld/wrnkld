@@ -100,3 +100,14 @@ export function shelveBooks(widths: number[], shelfWidth: number) {
     return slot;
   });
 }
+
+const matchKey = (text: string) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Recommendations live only in the Books page data: a shelved book is
+// recommended when the same title by the same author (by surname) is marked
+// there. A book with no match is never treated as recommended.
+export function recommendedShelfIds(shelf: SpineBook[], reading: { title: string; author: string; recommended?: boolean }[]) {
+  const key = (book: { title: string; author: string }) => `${matchKey(book.title)}|${matchKey(surname(book.author))}`;
+  const recommended = new Set(reading.filter((book) => book.recommended).map(key));
+  return new Set(shelf.filter((book) => recommended.has(key(book))).map((book) => book.id));
+}

@@ -12,14 +12,19 @@ const SETTLE = { type: "spring", stiffness: 130, damping: 24, mass: 1 } as const
 const HOVER = { duration: 0.25, ease: "easeOut" } as const;
 const LIFT = 14;
 const PEEK_WIDTH = 150;
+const DETAIL_WIDTH = 176;
+const DETAIL_GAP = 14;
+const NO_RECS: ReadonlySet<string> = new Set();
 const REVEAL = { type: "spring", stiffness: 240, damping: 31, mass: 1 } as const;
 const COVER_RATIO = 0.625;
 const ROW_GAP = 52;
 
-export function BookShelf({ books }: { books: SpineBook[] }) {
+export function BookShelf({ books, recommendedIds = NO_RECS }: { books: SpineBook[]; recommendedIds?: ReadonlySet<string> }) {
   const shelfRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [order, setOrder] = useState<ShelfOrder>("color");
+  const [scope, setScope] = useState("all");
+  const recsOnly = scope === "recommended";
   const [width, setWidth] = useState(0);
   const [hoverId, setHoverId] = useState<string | null>(null);
   // The preview drops below the book when the window has no room above it.
@@ -102,6 +107,31 @@ export function BookShelf({ books }: { books: SpineBook[] }) {
 
   const peekWidth = Math.min(PEEK_WIDTH, width - 16);
   const peekHeight = peekWidth / COVER_RATIO;
+  // The hover details sit beside the preview with no backing, so the books
+  // directly behind them on the neighbouring shelf step back while they show.
+  const peek = (() => {
+    if (!hovered) return undefined;
+    const slot = layout.get(hovered.id)!;
+    const detailWidth = Math.min(DETAIL_WIDTH, width - 16 - peekWidth - DETAIL_GAP);
+    let coverLeft = clamp(slot.x + slot.width / 2 - peekWidth / 2, 8, width - peekWidth - 8);
+    let detailLeft = coverLeft + peekWidth + DETAIL_GAP;
+    if (detailLeft + detailWidth > width - 8) {
+      if (coverLeft - DETAIL_GAP - detailWidth >= 8) detailLeft = coverLeft - DETAIL_GAP - detailWidth;
+      else { coverLeft = width - 8 - detailWidth - DETAIL_GAP - peekWidth; detailLeft = coverLeft + peekWidth + DETAIL_GAP; }
+    }
+    const coverTop = peekBelow ? rowTop(slot.row) + bookHeight + 14 : rowTop(slot.row) - LIFT - peekHeight - 14;
+    const behindRow = peekBelow ? slot.row + 1 : slot.row - 1;
+    const height = topPad + rows * rowStep;
+    const vertical = peekBelow
+      ? { top: Math.max(coverTop, rowTop(slot.row + 1) + 8) }
+      : { bottom: height - (slot.row === 0 ? coverTop + peekHeight : rowTop(slot.row) - ROW_GAP - 8) };
+    const behind = new Set(sorted.filter((book) => {
+      const other = layout.get(book.id)!;
+      return other.row === behindRow && other.x < detailLeft + detailWidth + 6 && other.x + other.width > detailLeft - 6;
+    }).map((book) => book.id));
+    return { coverLeft, coverTop, detailLeft, detailWidth, vertical, behind };
+  })();
+
   const coverHeight = Math.min(bookHeight * 1.12, 300);
   const coverWidth = coverHeight * COVER_RATIO;
   const detailWidth = Math.min(208, width - 24 - coverWidth - 48);
@@ -117,12 +147,18 @@ export function BookShelf({ books }: { books: SpineBook[] }) {
   return (
     <section aria-label="NYRB Classics shelf" className="flex w-full flex-1 flex-col">
       <div className="mx-auto w-full max-w-6xl px-6">
-        <div className="px-5 md:px-10">
+        <div className="flex flex-wrap items-center gap-3 px-5 md:px-10">
           <Tabs value={order} onValueChange={(value) => { setOrder(value as ShelfOrder); setSettling(true); setSelectedId(null); setHoverId(null); }}>
             <TabsList aria-label="Order books by" className="h-12 rounded-lg p-1">
               <TabsTrigger value="year" className="h-full rounded-sm px-3 py-0 text-base">Year</TabsTrigger>
               <TabsTrigger value="author" className="h-full rounded-sm px-3 py-0 text-base">Author</TabsTrigger>
               <TabsTrigger value="color" className="h-full rounded-sm px-3 py-0 text-base">Color</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <Tabs value={scope} onValueChange={setScope}>
+            <TabsList aria-label="Show" className="h-12 rounded-lg p-1">
+              <TabsTrigger value="all" className="h-full rounded-sm px-3 py-0 text-base">All</TabsTrigger>
+              <TabsTrigger value="recommended" className="h-full rounded-sm px-3 py-0 text-base">Recs</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -143,8 +179,9 @@ export function BookShelf({ books }: { books: SpineBook[] }) {
               aria-label={`${book.title} by ${book.author}, ${book.originalYear}`}
               aria-expanded={isSelected}
               data-raised={isSelected || isHovered}
+              data-recommended={recommendedIds.has(book.id)}
               initial={false}
-              animate={{ x: slot.x, y: rowTop(slot.row) + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1 }}
+              animate={{ x: slot.x, y: rowTop(slot.row) + (isSelected || isHovered ? -LIFT : 0), scale: isSelected ? 1.04 : 1, opacity: peek?.behind.has(book.id) ? 0.06 : recsOnly && !recommendedIds.has(book.id) ? 0.2 : 1 }}
               transition={transition(settling ? SETTLE : HOVER)}
               className="shelf-book absolute left-0 top-0 origin-bottom overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               style={{ "--spine-color": book.spineColor, "--spine-ink": spineInk(book.spineColor) === "light" ? "hsl(var(--surface-hover))" : "hsl(var(--foreground))", width: slot.width, height: bookHeight, zIndex: isSelected ? 3 : isHovered ? 2 : 1 } as CSSProperties}
@@ -173,23 +210,38 @@ export function BookShelf({ books }: { books: SpineBook[] }) {
           </span>
         ))}
         <AnimatePresence>
-          {hovered && (() => {
-            const slot = layout.get(hovered.id)!;
-            return (
-              <motion.div
-                key={hovered.id}
-                data-testid="cover-peek"
-                initial={{ opacity: 0, y: peekBelow ? -LIFT : LIFT }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 6, transition: { duration: reduceMotion ? 0 : 0.12 } }}
-                transition={transition(HOVER)}
-                className="shelf-peek pointer-events-none absolute z-10"
-                style={{ width: peekWidth, height: peekHeight, left: clamp(slot.x + slot.width / 2 - peekWidth / 2, 8, width - peekWidth - 8), top: peekBelow ? rowTop(slot.row) + bookHeight + 14 : rowTop(slot.row) - LIFT - peekHeight - 14 }}
-              >
-                <BookCover book={hovered} />
-              </motion.div>
-            );
-          })()}
+          {hovered && peek && (
+            <motion.div
+              key={hovered.id}
+              data-testid="cover-peek"
+              initial={{ opacity: 0, y: peekBelow ? -LIFT : LIFT }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6, transition: { duration: reduceMotion ? 0 : 0.12 } }}
+              transition={transition(HOVER)}
+              className="shelf-peek pointer-events-none absolute z-10"
+              style={{ width: peekWidth, height: peekHeight, left: peek.coverLeft, top: peek.coverTop }}
+            >
+              <BookCover book={hovered} />
+            </motion.div>
+          )}
+          {hovered && peek && (
+            <motion.div
+              key={`${hovered.id}-details`}
+              data-testid="peek-details"
+              initial={{ opacity: 0, y: peekBelow ? -LIFT : LIFT }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6, transition: { duration: reduceMotion ? 0 : 0.12 } }}
+              transition={transition(HOVER)}
+              className={`pointer-events-none absolute z-10 text-sm leading-snug ${recommendedIds.has(hovered.id) ? "text-recommended" : "text-muted-foreground"}`}
+              style={{ left: peek.detailLeft, width: peek.detailWidth, ...peek.vertical }}
+            >
+              <p className={`text-base leading-snug ${recommendedIds.has(hovered.id) ? "" : "text-foreground"}`}>{hovered.title}</p>
+              <p className="mt-1">{hovered.author}</p>
+              <p className="tabular-nums">{hovered.originalYear}</p>
+              {hovered.pages && <p className="tabular-nums">{hovered.pages} pages</p>}
+              {hovered.note?.trim() && <p className="mt-3">{hovered.note}</p>}
+            </motion.div>
+          )}
         </AnimatePresence>
         <AnimatePresence>
           {selected && (() => {
@@ -214,7 +266,7 @@ export function BookShelf({ books }: { books: SpineBook[] }) {
                   <p className="text-base leading-snug text-foreground">{selected.title}</p>
                   <p className="mt-1 text-muted-foreground">{selected.author}</p>
                   <p className="text-muted-foreground">{selected.originalYear}</p>
-                  {selected.note && <p className="mt-3 text-foreground">{selected.note}</p>}
+                  {selected.note?.trim() && <p className="mt-3 text-foreground">{selected.note}</p>}
                   {selected.url && (
                     <a href={selected.url} target="_blank" rel="noreferrer" className="link-motion mt-auto inline-flex items-center gap-1 pt-3 text-link focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
                       NYRB <ArrowUpRight className="link-arrow link-arrow-external h-4 w-4" />

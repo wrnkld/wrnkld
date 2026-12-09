@@ -3,7 +3,8 @@ import { strict as assert } from "node:assert";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import entries from "./nyrbBooks.json";
-import { decadeMarkers, hexToHsv, orderBooks, shelfBooks, shelveBooks, spineInk, spineWidth, type ReadingEntry } from "./nyrbColor";
+import { books as readingList } from "./books";
+import { recommendedShelfIds, decadeMarkers, hexToHsv, orderBooks, shelfBooks, shelveBooks, spineInk, spineWidth, type ReadingEntry } from "./nyrbColor";
 
 const books = shelfBooks(entries as ReadingEntry[]);
 
@@ -104,4 +105,23 @@ test("books stand side by side and wrap onto a new shelf when full", () => {
     { row: 1, x: 0, width: 40 },
   ]);
   assert.deepEqual(shelveBooks([50], 10), [{ row: 0, x: 0, width: 50 }]);
+});
+
+test("recommendations come from the Books page data, matched by title and author", () => {
+  const key = (text: string) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  for (const book of books) {
+    const matches = readingList.filter((entry) => key(entry.title) === key(book.title) && key(entry.author.split(" ").pop()!) === key(book.author.split(" ").pop()!));
+    assert.equal(matches.length, 1, book.title);
+  }
+  const ids = recommendedShelfIds(books, readingList);
+  assert.equal(ids.has("the-peregrine"), true);
+  assert.equal(ids.has("eves-hollywood"), false);
+  assert.equal(ids.size, books.filter((book) => readingList.some((entry) => entry.recommended && key(entry.title) === key(book.title) && key(entry.author.split(" ").pop()!) === key(book.author.split(" ").pop()!))).length);
+  const shelf = [{ ...books[0], id: "a", title: "Smoke", author: "Ivan Turgenev" }, { ...books[0], id: "b", title: "Unlisted", author: "No One" }];
+  assert.deepEqual([...recommendedShelfIds(shelf, [{ title: "Smoke", author: "John Berger", recommended: true }, { title: "Smoke", author: "Ivan Turgenev", recommended: false }])], []);
+  assert.deepEqual([...recommendedShelfIds(shelf, [{ title: "smoke", author: "I. Turgenev", recommended: true }])], ["a"]);
+});
+
+test("every entry carries a note field, left empty for the owner to write", () => {
+  for (const entry of entries) assert.equal(entry.note, "");
 });
