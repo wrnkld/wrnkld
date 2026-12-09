@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import books from "./nyrbBooks.json";
-import { booksByCell, hexToHsv, hslToRgb, nearestCell, paletteGrid } from "./nyrbColor";
+import { hexToHsv, orderBooks } from "./nyrbColor";
 
 test("the sample shelf contains 50 unique books with valid colors and NYRB links", () => {
   assert.equal(books.length, 50);
@@ -13,51 +13,27 @@ test("the sample shelf contains 50 unique books with valid colors and NYRB links
   }
 });
 
-test("the picker is the owner's 256 hsl colors in row-major 16 × 16 order", () => {
-  const expected = Array.from({ length: 256 }, (_, i) => {
-    const col = i % 16;
-    const row = Math.floor(i / 16);
-    const hue = col * 22.5;
-    const saturation = 100;
-    const lightness = 96 - row * 6.1;
-
-    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-  });
-  const grid = paletteGrid();
-  assert.deepEqual(grid.map((cell) => cell.color), expected);
-  assert.equal(grid[0].color, "hsl(0, 100%, 96%)");
-  assert.equal(grid[16 + 3].color, "hsl(67.5, 100%, 89.9%)");
-  assert.equal(grid[0].tone, "light");
-  assert.equal(grid[255].tone, "dark");
+test("year order runs oldest to newest with every book kept", () => {
+  const ordered = orderBooks(books, "year");
+  assert.equal(ordered.length, 50);
+  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
+  assert.equal(ordered[0].title, "The Land of Little Rain");
+  assert.equal(ordered[49].title, "The Great Fire");
+  for (let i = 1; i < ordered.length; i++) assert.ok(ordered[i - 1].originalYear <= ordered[i].originalYear);
 });
 
-test("hsl converts to the rgb a browser paints", () => {
-  const round = (rgb: number[]) => rgb.map(Math.round);
-  assert.deepEqual(round(hslToRgb(0, 100, 50)), [255, 0, 0]);
-  assert.deepEqual(round(hslToRgb(120, 100, 50)), [0, 255, 0]);
-  assert.deepEqual(round(hslToRgb(240, 100, 25)), [0, 0, 128]);
-  assert.deepEqual(round(hslToRgb(45, 100, 100)), [255, 255, 255]);
+test("color order runs around the hue wheel with every book kept", () => {
+  const ordered = orderBooks(books, "color");
+  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
+  for (let i = 1; i < ordered.length; i++) assert.ok(hexToHsv(ordered[i - 1].spineColor).h <= hexToHsv(ordered[i].spineColor).h);
+  const sample = (spineColor: string, id: string) => ({ ...books[0], id, spineColor });
+  assert.deepEqual(orderBooks([sample("#0000FF", "b"), sample("#00FF00", "g"), sample("#FF0000", "r")], "color").map((book) => book.id), ["r", "g", "b"]);
   assert.throws(() => hexToHsv("not a color"));
 });
 
-test("each spine maps to its perceptually nearest palette cell", () => {
-  const grid = paletteGrid();
-  const cellOf = (hex: string) => { const cell = nearestCell(hex, grid); return { column: cell % 16, row: Math.floor(cell / 16) }; };
-  assert.equal(cellOf("#FF0000").column, 0);
-  assert.equal(cellOf("#00FFFF").column, 8);
-  assert.equal(cellOf("#0000FF").column, 11);
-  assert.ok(cellOf("#FFD0D0").row < cellOf("#FF0000").row);
-  assert.ok(cellOf("#FF0000").row < cellOf("#400000").row);
-});
-
-test("all 50 books are represented, with shared cells keeping every book", () => {
-  const grid = paletteGrid();
-  const cells = booksByCell(books, grid);
-  const placed = [...cells.values()].flat();
-  assert.equal(placed.length, 50);
-  assert.equal(new Set(placed.map((book) => book.id)).size, 50);
-  for (const [cell, group] of cells) for (const book of group) assert.equal(nearestCell(book.spineColor, grid), cell);
-  const twins = booksByCell(books.slice(0, 3).map((book) => ({ ...book, spineColor: "#A1483E" })), grid);
-  assert.equal(twins.size, 1);
-  assert.equal([...twins.values()][0].length, 3);
+test("ordering never reorders the source shelf", () => {
+  const before = books.map((book) => book.id);
+  orderBooks(books, "year");
+  orderBooks(books, "color");
+  assert.deepEqual(books.map((book) => book.id), before);
 });

@@ -25,7 +25,7 @@
 
     --radius: 0.5rem;
     --shadow-hover-preview: 0 24px 60px -24px hsl(var(--foreground) / 0.35), 0 8px 20px -12px hsl(var(--foreground) / 0.22);
-    --nyrb-field-min-height: 20rem;
+    --nyrb-deck-min-height: 26rem;
     /* One accent for links, recommendations, and keyboard focus. */
     --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
     --link-hover: 342.253521 73.958333% 29%;
@@ -265,20 +265,24 @@
 /* Palette and spine colors are content, not interface theme colors. The grid
    stretches to fill whatever height the page leaves below the introduction, on
    equal fractional tracks; the minimum keeps cells tappable when the page scrolls. */
-.nyrb-field {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  grid-template-rows: repeat(16, minmax(0, 1fr));
+.nyrb-deck {
   flex: 1 1 auto;
-  min-height: var(--nyrb-field-min-height);
+  min-height: var(--nyrb-deck-min-height);
+  touch-action: pan-y;
 }
-.nyrb-cell { background-color: var(--cell-color); }
-.nyrb-dot-core { background-color: hsl(var(--background)); }
-.nyrb-dot[data-tone="light"] .nyrb-dot-core { background-color: hsl(var(--foreground)); }
-.nyrb-dot:is(:hover, :focus-visible, [aria-expanded="true"]) .nyrb-dot-core {
-  width: 10px;
-  height: 10px;
+.swatch-card {
+  box-shadow:
+    -1px 0 0 hsl(var(--foreground) / 0.1),
+    -14px 10px 22px -8px hsl(var(--foreground) / 0.42);
+  transition: box-shadow 200ms;
 }
+.swatch-card[data-active="true"] {
+  box-shadow:
+    -1px 0 0 hsl(var(--foreground) / 0.1),
+    -26px 30px 46px -18px hsl(var(--foreground) / 0.5);
+}
+.swatch-chip { background-color: var(--spine-color); }
+.swatch-cover { box-shadow: -6px 8px 16px -8px hsl(var(--foreground) / 0.55); }
 .nyrb-cover {
   width: 68px;
   min-height: 110px;
@@ -286,4 +290,3 @@
   padding-bottom: 28px;
   background-color: var(--spine-color);
 }
-.nyrb-swatch { background-color: var(--spine-color); }
