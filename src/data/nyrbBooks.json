@@ -9,7 +9,8 @@
     "spineColor": "#FEC93F",
     "url": "https://www.nyrb.com/products/dont-look-at-me-like-that",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 192
   },
   {
     "id": "speedboat",
@@ -21,7 +22,8 @@
     "spineColor": "#670011",
     "url": "https://www.nyrb.com/products/speedboat",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 192
   },
   {
     "id": "pitch-dark",
@@ -33,7 +35,8 @@
     "spineColor": "#001D3B",
     "url": "https://www.nyrb.com/products/pitch-dark",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 168
   },
   {
     "id": "g",
@@ -43,9 +46,10 @@
     "read": true,
     "cover": "g",
     "spineColor": "#747474",
-    "url": null,
+    "url": "https://www.nyrb.com/products/g",
     "series": "NYRB Classics",
-    "colorSource": "owner estimate of cover title box"
+    "colorSource": "owner estimate of cover title box",
+    "pages": 384
   },
   {
     "id": "godlike",
@@ -55,9 +59,10 @@
     "read": true,
     "cover": "godlike",
     "spineColor": "#611D49",
-    "url": null,
+    "url": "https://www.nyrb.com/products/godlike",
     "series": "NYRB Classics",
-    "colorSource": "owner estimate of cover title box"
+    "colorSource": "owner estimate of cover title box",
+    "pages": 168
   },
   {
     "id": "the-village-of-ben-suc",
@@ -69,7 +74,8 @@
     "spineColor": "#9F6223",
     "url": "https://www.nyrb.com/products/the-village-of-ben-suc",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 160
   },
   {
     "id": "waiting-for-the-fear",
@@ -81,7 +87,8 @@
     "spineColor": "#231F20",
     "url": "https://www.nyrb.com/products/waiting-for-the-fear",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 240
   },
   {
     "id": "whats-for-dinner",
@@ -93,7 +100,8 @@
     "spineColor": "#FECE0B",
     "url": "https://www.nyrb.com/products/whats-for-dinner",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 216
   },
   {
     "id": "blood-money",
@@ -103,9 +111,10 @@
     "read": true,
     "cover": "blood-money",
     "spineColor": "#B23B25",
-    "url": null,
+    "url": "https://www.nyrb.com/products/blood-money",
     "series": "NYRB Classics",
-    "colorSource": "owner estimate of cover title box"
+    "colorSource": "owner estimate of cover title box",
+    "pages": 168
   },
   {
     "id": "suspicion",
@@ -128,7 +137,8 @@
     "spineColor": "#FBA919",
     "url": "https://www.nyrb.com/products/fathers-and-children",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 224
   },
   {
     "id": "in-a-lonely-place",
@@ -140,7 +150,8 @@
     "spineColor": "#010101",
     "url": "https://www.nyrb.com/products/in-a-lonely-place",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 224
   },
   {
     "id": "butchers-crossing",
@@ -152,7 +163,8 @@
     "spineColor": "#003F0A",
     "url": "https://www.nyrb.com/products/butchers-crossing",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 296
   },
   {
     "id": "smoke",
@@ -164,7 +176,8 @@
     "spineColor": "#65787F",
     "url": "https://www.nyrb.com/products/smoke-1",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 208
   },
   {
     "id": "girl-20",
@@ -176,7 +189,8 @@
     "spineColor": "#701618",
     "url": "https://www.nyrb.com/products/girl-20",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 253
   },
   {
     "id": "i-liked-rex",
@@ -186,9 +200,10 @@
     "read": true,
     "cover": "i-liked-rex",
     "spineColor": "#45247A",
-    "url": null,
+    "url": "https://www.nyrb.com/products/i-liked-rex",
     "series": "NYRB Classics",
-    "colorSource": "owner estimate of cover title box"
+    "colorSource": "owner estimate of cover title box",
+    "pages": 144
   },
   {
     "id": "the-universal-baseball-association",
@@ -210,9 +225,10 @@
     "read": true,
     "cover": "light-while-there-is-light",
     "spineColor": "#FFC600",
-    "url": null,
+    "url": "https://www.nyrb.com/products/light-while-there-is-light",
     "series": "NYRB Classics",
-    "colorSource": "owner estimate of cover title box"
+    "colorSource": "owner estimate of cover title box",
+    "pages": 216
   },
   {
     "id": "stoner",
@@ -224,7 +240,8 @@
     "spineColor": "#002957",
     "url": "https://www.nyrb.com/products/stoner",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 304
   },
   {
     "id": "the-pilgrim-hawk",
@@ -236,7 +253,8 @@
     "spineColor": "#002A4C",
     "url": "https://www.nyrb.com/products/the-pilgrim-hawk-a-love-story-1",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 136
   },
   {
     "id": "dirty-snow",
@@ -281,7 +299,8 @@
     "spineColor": "#FCCE23",
     "url": "https://www.nyrb.com/products/wheat-that-springeth-green",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 352
   },
   {
     "id": "morte-durban",
@@ -293,7 +312,8 @@
     "spineColor": "#FFD301",
     "url": "https://www.nyrb.com/products/morte-durban",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 360
   },
   {
     "id": "a-way-of-life-like-any-other",
@@ -305,7 +325,8 @@
     "spineColor": "#FEE564",
     "url": "https://www.nyrb.com/products/a-way-of-life-like-any-other",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 176
   },
   {
     "id": "boredom",
@@ -317,7 +338,8 @@
     "spineColor": "#E8C529",
     "url": "https://www.nyrb.com/products/boredom",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 352
   },
   {
     "id": "the-mad-and-the-bad",
@@ -329,7 +351,8 @@
     "spineColor": "#FE8008",
     "url": "https://www.nyrb.com/products/the-mad-and-the-bad",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 184
   },
   {
     "id": "in-the-freud-archives",
@@ -341,7 +364,8 @@
     "spineColor": "#99E1D7",
     "url": "https://www.nyrb.com/products/in-the-freud-archives",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 176
   },
   {
     "id": "miami-and-the-siege-of-chicago",
@@ -364,7 +388,8 @@
     "spineColor": "#D5576D",
     "url": "https://www.nyrb.com/products/good-behaviour",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 320
   },
   {
     "id": "rogue-male",
@@ -376,7 +401,8 @@
     "spineColor": "#001346",
     "url": "https://www.nyrb.com/products/rogue-male",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 208
   },
   {
     "id": "the-end-of-me",
@@ -388,7 +414,8 @@
     "spineColor": "#630D28",
     "url": "https://www.nyrb.com/products/the-end-of-me",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 192
   },
   {
     "id": "sleepless-nights",
@@ -400,7 +427,8 @@
     "spineColor": "#E30969",
     "url": "https://www.nyrb.com/products/sleepless-nights",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 176
   },
   {
     "id": "nightmare-alley",
@@ -412,7 +440,8 @@
     "spineColor": "#000000",
     "url": "https://www.nyrb.com/products/nightmare-alley",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 304
   },
   {
     "id": "jernigan",
@@ -435,7 +464,8 @@
     "spineColor": "#403B42",
     "url": "https://www.nyrb.com/products/fat-city",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 200
   },
   {
     "id": "paris-stories",
@@ -447,7 +477,8 @@
     "spineColor": "#E32A38",
     "url": "https://www.nyrb.com/products/paris-stories",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 400
   },
   {
     "id": "the-big-clock",
@@ -459,7 +490,8 @@
     "spineColor": "#000000",
     "url": "https://www.nyrb.com/products/the-big-clock-noir",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 208
   },
   {
     "id": "a-handbook-on-hanging",
@@ -471,7 +503,8 @@
     "spineColor": "#C8DF8D",
     "url": "https://www.nyrb.com/products/a-handbook-on-hanging",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 240
   },
   {
     "id": "the-unknown-masterpiece",
@@ -483,7 +516,8 @@
     "spineColor": "#FF1135",
     "url": "https://www.nyrb.com/products/the-unknown-masterpiece",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 160
   },
   {
     "id": "the-diary-of-a-rapist",
@@ -506,7 +540,8 @@
     "spineColor": "#93DFD5",
     "url": "https://www.nyrb.com/products/the-vets-daughter",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 152
   },
   {
     "id": "black-wings-has-my-angel",
@@ -518,7 +553,8 @@
     "spineColor": "#6E0901",
     "url": "https://www.nyrb.com/products/black-wings-has-my-angel",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 224
   },
   {
     "id": "a-month-in-the-country",
@@ -530,7 +566,8 @@
     "spineColor": "#94B7D7",
     "url": "https://www.nyrb.com/products/a-month-in-the-country",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 160
   },
   {
     "id": "on-the-yard",
@@ -542,7 +579,8 @@
     "spineColor": "#4F2D11",
     "url": "https://www.nyrb.com/products/on-the-yard",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 368
   },
   {
     "id": "cassandra-at-the-wedding",
@@ -554,7 +592,8 @@
     "spineColor": "#FF6201",
     "url": "https://www.nyrb.com/products/cassandra-at-the-wedding-1",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 256
   },
   {
     "id": "my-father-and-myself",
@@ -566,7 +605,8 @@
     "spineColor": "#FF5B64",
     "url": "https://www.nyrb.com/products/my-father-and-myself",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 280
   },
   {
     "id": "we-think-the-world-of-you",
@@ -578,7 +618,8 @@
     "spineColor": "#004F56",
     "url": "https://www.nyrb.com/products/we-think-the-world-of-you-3",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 232
   },
   {
     "id": "my-dog-tulip",
@@ -590,7 +631,8 @@
     "spineColor": "#A8A596",
     "url": "https://www.nyrb.com/products/my-dog-tulip-1",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 208
   },
   {
     "id": "tokyo-express",
@@ -624,7 +666,8 @@
     "spineColor": "#6F3424",
     "url": "https://www.nyrb.com/products/my-death",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 144
   },
   {
     "id": "skeletons-in-the-closet",
@@ -636,7 +679,8 @@
     "spineColor": "#394788",
     "url": "https://www.nyrb.com/products/skeletons-in-the-closet",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 160
   },
   {
     "id": "the-netanyahus",
@@ -670,7 +714,8 @@
     "spineColor": "#00223B",
     "url": "https://www.nyrb.com/products/after-claude",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 232
   },
   {
     "id": "lucky-jim",
@@ -682,7 +727,8 @@
     "spineColor": "#6E1819",
     "url": "https://www.nyrb.com/products/lucky-jim",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 296
   },
   {
     "id": "hard-rain-falling",
@@ -694,7 +740,8 @@
     "spineColor": "#A18581",
     "url": "https://www.nyrb.com/products/hard-rain-falling",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 336
   },
   {
     "id": "the-hearing-trumpet",
@@ -706,7 +753,8 @@
     "spineColor": "#CEE9E0",
     "url": "https://www.nyrb.com/products/the-hearing-trumpet",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 224
   },
   {
     "id": "generations",
@@ -718,7 +766,8 @@
     "spineColor": "#204782",
     "url": "https://www.nyrb.com/products/generations",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 104
   },
   {
     "id": "guston-in-time",
@@ -730,7 +779,8 @@
     "spineColor": "#FBCAC5",
     "url": "https://www.nyrb.com/products/guston-in-time",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 192
   },
   {
     "id": "the-door",
@@ -742,7 +792,8 @@
     "spineColor": "#D9DDDC",
     "url": "https://www.nyrb.com/products/the-door",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 288
   },
   {
     "id": "the-go-between",
@@ -754,7 +805,8 @@
     "spineColor": "#186030",
     "url": "https://www.nyrb.com/products/the-go-between",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 344
   },
   {
     "id": "the-peregrine",
@@ -766,7 +818,8 @@
     "spineColor": "#373F41",
     "url": "https://www.nyrb.com/products/the-peregrine",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 208
   },
   {
     "id": "eves-hollywood",
@@ -778,6 +831,7 @@
     "spineColor": "#EE057A",
     "url": "https://www.nyrb.com/products/eve-s-hollywood",
     "series": "NYRB Classics",
-    "colorSource": "sampled from cover title box"
+    "colorSource": "sampled from cover title box",
+    "pages": 352
   }
 ]

@@ -9,6 +9,8 @@ export interface SpineBook {
   read: boolean;
   cover: string;
   url?: string | null;
+  pages?: number;
+  note?: string;
 }
 
 // A reading-list entry; cover and spine color stay empty until verified.
@@ -78,4 +80,23 @@ export function spineInk(hex: string): "light" | "dark" {
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "dark" : "light";
+}
+
+// Spine thickness as a share of the book's height, from its page count; a book
+// with no known page count gets a typical paperback thickness.
+export function spineWidth(pages: number | undefined, bookHeight: number) {
+  return Math.round((0.05 + (pages ?? 220) * 0.00016) * bookHeight);
+}
+
+// Stands books side by side, left to right, starting a new shelf when the next
+// one would not fit.
+export function shelveBooks(widths: number[], shelfWidth: number) {
+  let row = 0;
+  let x = 0;
+  return widths.map((width) => {
+    if (x > 0 && x + width > shelfWidth) { row += 1; x = 0; }
+    const slot = { row, x, width };
+    x += width;
+    return slot;
+  });
 }

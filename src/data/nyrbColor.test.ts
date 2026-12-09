@@ -3,7 +3,7 @@ import { strict as assert } from "node:assert";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import entries from "./nyrbBooks.json";
-import { decadeMarkers, hexToHsv, orderBooks, shelfBooks, spineInk, type ReadingEntry } from "./nyrbColor";
+import { decadeMarkers, hexToHsv, orderBooks, shelfBooks, shelveBooks, spineInk, spineWidth, type ReadingEntry } from "./nyrbColor";
 
 const books = shelfBooks(entries as ReadingEntry[]);
 
@@ -88,4 +88,20 @@ test("spine lettering contrasts with the cloth", () => {
   assert.equal(spineInk("#E5C45E"), "dark");
   assert.equal(spineInk("#000000"), "light");
   assert.equal(spineInk("#B65447"), "light");
+});
+
+test("thicker books get wider spines, and unknown page counts a typical one", () => {
+  assert.ok(spineWidth(400, 260) > spineWidth(104, 260));
+  assert.equal(spineWidth(undefined, 260), spineWidth(220, 260));
+  assert.equal(spineWidth(300, 250), 25);
+});
+
+test("books stand side by side and wrap onto a new shelf when full", () => {
+  assert.deepEqual(shelveBooks([20, 30, 25, 40], 80), [
+    { row: 0, x: 0, width: 20 },
+    { row: 0, x: 20, width: 30 },
+    { row: 0, x: 50, width: 25 },
+    { row: 1, x: 0, width: 40 },
+  ]);
+  assert.deepEqual(shelveBooks([50], 10), [{ row: 0, x: 0, width: 50 }]);
 });

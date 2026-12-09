@@ -25,7 +25,6 @@
 
     --radius: 0.5rem;
     --shadow-hover-preview: 0 24px 60px -24px hsl(var(--foreground) / 0.35), 0 8px 20px -12px hsl(var(--foreground) / 0.22);
-    --nyrb-deck-min-height: 26rem;
     /* One accent for links, recommendations, and keyboard focus. */
     --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
     --link-hover: 342.253521 73.958333% 29%;
@@ -262,29 +261,24 @@
   .essay-notes { position: relative; }
 }
 
-/* Palette and spine colors are content, not interface theme colors. The grid
-   stretches to fill whatever height the page leaves below the introduction, on
-   equal fractional tracks; the minimum keeps cells tappable when the page scrolls. */
-.nyrb-deck {
-  flex: 1 1 auto;
-  min-height: var(--nyrb-deck-min-height);
-  touch-action: pan-y;
+/* Spine colors are content, not interface theme colors. Books stand upright
+   on thin shelf boards; edge shading rounds each spine. */
+.nyrb-shelf { margin-bottom: 4rem; }
+.shelf-board {
+  height: 1px;
+  background-color: hsl(var(--foreground) / 0.35);
+  box-shadow: 0 6px 10px -2px hsl(var(--foreground) / 0.22);
 }
-.swatch-card {
+.shelf-book {
   background-color: var(--spine-color);
+  background-image: linear-gradient(90deg, hsl(var(--foreground) / 0.28), transparent 22%, transparent 70%, hsl(var(--foreground) / 0.32));
   color: var(--spine-ink);
-  box-shadow:
-    -1px 0 0 hsl(var(--foreground) / 0.18),
-    -14px 10px 22px -8px hsl(var(--foreground) / 0.42);
+  box-shadow: -3px 0 6px -3px hsl(var(--foreground) / 0.4);
   transition: box-shadow 200ms;
 }
-.swatch-card[data-active="true"] {
-  box-shadow:
-    -1px 0 0 hsl(var(--foreground) / 0.18),
-    -26px 30px 46px -18px hsl(var(--foreground) / 0.5);
+.shelf-book[data-raised="true"] {
+  box-shadow: -8px 10px 18px -8px hsl(var(--foreground) / 0.55), 6px 10px 16px -10px hsl(var(--foreground) / 0.4);
 }
-/* Lettering runs top to bottom along the exposed edge, like a shelved spine. */
-.book-spine {
-  writing-mode: vertical-rl;
-  box-shadow: inset -1px 0 0 hsl(var(--foreground) / 0.14);
-}
+.shelf-cover { box-shadow: -8px 12px 22px -10px hsl(var(--foreground) / 0.5); }
+/* Lettering runs top to bottom, like a shelved spine. */
+.book-spine { writing-mode: vertical-rl; }
