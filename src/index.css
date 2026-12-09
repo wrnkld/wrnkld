@@ -25,6 +25,7 @@
 
     --radius: 0.5rem;
     --shadow-hover-preview: 0 24px 60px -24px hsl(var(--foreground) / 0.35), 0 8px 20px -12px hsl(var(--foreground) / 0.22);
+    --nyrb-field-min-height: 20rem;
     /* One accent for links, recommendations, and keyboard focus. */
     --link: 342.253521 73.958333% 37.647059%; /* #A71943 */
     --link-hover: 342.253521 73.958333% 29%;
@@ -262,15 +263,15 @@
 }
 
 /* Palette and spine colors are content, not interface theme colors. The grid
-   keeps one aspect ratio per breakpoint so all 216 cells resize uniformly. */
+   stretches to fill whatever height the page leaves below the introduction, on
+   equal fractional tracks; the minimum keeps cells tappable when the page scrolls. */
 .nyrb-field {
   display: grid;
   grid-template-columns: repeat(18, minmax(0, 1fr));
   grid-template-rows: repeat(12, minmax(0, 1fr));
-  aspect-ratio: 3 / 2;
+  flex: 1 1 auto;
+  min-height: var(--nyrb-field-min-height);
 }
-@media (min-width: 640px) { .nyrb-field { aspect-ratio: 2 / 1; } }
-@media (min-width: 1024px) { .nyrb-field { aspect-ratio: 5 / 2; } }
 .nyrb-cell { background-color: var(--cell-color); }
 .nyrb-dot-core { background-color: hsl(var(--background)); }
 .nyrb-dot[data-tone="light"] .nyrb-dot-core { background-color: hsl(var(--foreground)); }
