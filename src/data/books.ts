@@ -3228,4 +3228,11 @@ export const books: Book[] = [
     year: 2026,
     recommended: false,
   },
+  {
+    id: 462,
+    title: "Taormina",
+    author: "Yves Ravey",
+    year: 2026,
+    recommended: false,
+  },
 ];
