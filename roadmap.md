@@ -6,7 +6,7 @@
 
 # Records toggle
 - [x] Match Books with All / Vinyl and raspberry ownership highlighting.
-- [ ] Populate vinyl ownership flags; waiting for the owner's album list.
+- [x] Populate vinyl ownership flags from the owner's list of 60 records.
 - [x] Verify filtering, search, and desktop/mobile controls.
 
 # Monte Carlo updates

@@ -127,10 +127,258 @@ for (const [artist, album, year] of additions) {
     assert.equal(matches.length, 1);
     assert.equal(matches[0]?.year, year);
     assert.ok((matches[0]?.id ?? 0) > 862);
-    assert.equal(matches[0]?.vinyl, undefined);
   });
 }
 
 test("record IDs remain unique", () => {
   assert.equal(new Set(records.map((record) => record.id)).size, records.length);
+});
+
+const vinylOwned: [string, string][] = [
+  [
+    "A Winged Victory for the Sullen",
+    "Atomos"
+  ],
+  [
+    "Alice Coltrane",
+    "Journey in Satchi­­­­­­dananda"
+  ],
+  [
+    "Amen Dunes",
+    "Love"
+  ],
+  [
+    "American Analog Set",
+    "Know By Heart"
+  ],
+  [
+    "Art Blakey & the Jazz Messengers",
+    "Moanin'"
+  ],
+  [
+    "Beach House",
+    "Teen Dream"
+  ],
+  [
+    "Bedhead",
+    "Transaction de Novo"
+  ],
+  [
+    "Belle & Sebastian",
+    "The Boy with the Arab Strap"
+  ],
+  [
+    "Big Star",
+    "#1 Record"
+  ],
+  [
+    "Bill Fay",
+    "Life Is People"
+  ],
+  [
+    "Bill Fox",
+    "Shelter from the Smoke"
+  ],
+  [
+    "Bitchin Bajas",
+    "Transporteur"
+  ],
+  [
+    "Bob Dylan",
+    "Bringing It All Back Home"
+  ],
+  [
+    "Bonnie \"Prince\" Billy",
+    "I See a Darkness"
+  ],
+  [
+    "Brightblack Morning Light",
+    "Motion to Rejoin"
+  ],
+  [
+    "Califone",
+    "Roots & Crowns"
+  ],
+  [
+    "Can",
+    "Future Days"
+  ],
+  [
+    "Cannonball Adderley",
+    "Somethin' Else"
+  ],
+  [
+    "Captain Beefheart & His Magic Band",
+    "Safe As Milk"
+  ],
+  [
+    "Captain Beefheart & His Magic Band",
+    "Trout Mask Replica"
+  ],
+  [
+    "Cluster",
+    "Zuckerzeit"
+  ],
+  [
+    "Colleen Green",
+    "Sock It to Me"
+  ],
+  [
+    "Deep Time",
+    "Deep Time"
+  ],
+  [
+    "Dick Diver",
+    "Calendar Days"
+  ],
+  [
+    "Dirty Three",
+    "Toward the Low Sun"
+  ],
+  [
+    "Emahoy Tsege Mariam Gebru",
+    "Souvenirs"
+  ],
+  [
+    "Endless Boogie",
+    "Vibe Killer"
+  ],
+  [
+    "Endless Boogie",
+    "Long Island"
+  ],
+  [
+    "Ex Hex",
+    "Rips"
+  ],
+  [
+    "Ex Hex",
+    "It's Real"
+  ],
+  [
+    "Foxygen",
+    "We Are the 21st Century Ambassadors of Peace and Magic"
+  ],
+  [
+    "Freakwater",
+    "Feels Like the Third Time"
+  ],
+  [
+    "Fuzz",
+    "Fuzz"
+  ],
+  [
+    "Gene Clark",
+    "White Light"
+  ],
+  [
+    "Greg Ashley",
+    "Pictures of Saint Paul Street"
+  ],
+  [
+    "Greg Ashley",
+    "Another Generation of Slaves"
+  ],
+  [
+    "John Coltrane & Johnny Hartman",
+    "John Coltrane and Johnny Hartman"
+  ],
+  [
+    "Karen Dalton",
+    "In My Own Time"
+  ],
+  [
+    "Kim Gordon",
+    "No Home Record"
+  ],
+  [
+    "LCD Soundsystem",
+    "american dream"
+  ],
+  [
+    "Leonard Cohen",
+    "New Skin for the Old Ceremony"
+  ],
+  [
+    "Lô Borges",
+    "Lô Borges"
+  ],
+  [
+    "Mac McCaughan",
+    "The Sound of Yourself"
+  ],
+  [
+    "Mazzy Star",
+    "So Tonight That I Might See"
+  ],
+  [
+    "MF DOOM",
+    "MM..FOOD"
+  ],
+  [
+    "Mikal Cronin",
+    "MCII"
+  ],
+  [
+    "Miles Davis",
+    "Kind Of Blue"
+  ],
+  [
+    "Miles Davis",
+    "Bitches Brew"
+  ],
+  [
+    "Moon Duo",
+    "Circles"
+  ],
+  [
+    "Nap Eyes",
+    "Whine of the Mystic"
+  ],
+  [
+    "Nick Cave",
+    "Ghosteen"
+  ],
+  [
+    "Stephen Malkmus",
+    "Traditional Techniques"
+  ],
+  [
+    "Terry Allen",
+    "Juarez"
+  ],
+  [
+    "Terry Allen",
+    "Lubbock (on everything)"
+  ],
+  [
+    "The Byrds",
+    "Sweetheart of the Rodeo"
+  ],
+  [
+    "The Comet Is Coming",
+    "Channel the Spirits"
+  ],
+  [
+    "The Feelies",
+    "The Good Earth"
+  ],
+  [
+    "The Feelies",
+    "Only Life"
+  ],
+  [
+    "The Flying Burrito Brothers",
+    "The Gilded Palace of Sin"
+  ],
+  [
+    "The Modern Lovers",
+    "The Modern Lovers"
+  ]
+];
+
+test("exactly the 60 owner-listed records are marked as vinyl", () => {
+  const marked = records.filter((r) => r.vinyl).map((r) => `${r.artist} — ${r.album}`).sort();
+  assert.equal(marked.length, 60);
+  assert.deepEqual(marked, vinylOwned.map(([a, b]) => `${a} — ${b}`).sort());
 });

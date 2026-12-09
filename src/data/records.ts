@@ -18,18 +18,21 @@ export const records: Record[] = [
     year: 1958,
     artist: "Art Blakey & the Jazz Messengers",
     album: "Moanin'",
+    vinyl: true,
   },
   {
     id: 4,
     year: 1958,
     artist: "Cannonball Adderley",
     album: "Somethin' Else",
+    vinyl: true,
   },
   {
     id: 5,
     year: 1959,
     artist: "Miles Davis",
     album: "Kind Of Blue",
+    vinyl: true,
   },
   {
     id: 6,
@@ -78,6 +81,7 @@ export const records: Record[] = [
     year: 1965,
     artist: "Bob Dylan",
     album: "Bringing It All Back Home",
+    vinyl: true,
   },
   {
     id: 14,
@@ -108,6 +112,7 @@ export const records: Record[] = [
     year: 1967,
     artist: "Captain Beefheart & His Magic Band",
     album: "Safe As Milk",
+    vinyl: true,
   },
   {
     id: 19,
@@ -150,6 +155,7 @@ export const records: Record[] = [
     year: 1968,
     artist: "The Byrds",
     album: "Sweetheart of the Rodeo",
+    vinyl: true,
   },
   {
     id: 26,
@@ -330,6 +336,7 @@ export const records: Record[] = [
     year: 1970,
     artist: "Miles Davis",
     album: "Bitches Brew",
+    vinyl: true,
   },
   {
     id: 56,
@@ -360,6 +367,7 @@ export const records: Record[] = [
     year: 1971,
     artist: "Alice Coltrane",
     album: "Journey in Satchi­­­­­­dananda",
+    vinyl: true,
   },
   {
     id: 61,
@@ -450,6 +458,7 @@ export const records: Record[] = [
     year: 1972,
     artist: "Lô Borges",
     album: "Lô Borges",
+    vinyl: true,
   },
   {
     id: 76,
@@ -516,6 +525,7 @@ export const records: Record[] = [
     year: 1973,
     artist: "Can",
     album: "Future Days",
+    vinyl: true,
   },
   {
     id: 87,
@@ -594,6 +604,7 @@ export const records: Record[] = [
     year: 1974,
     artist: "Leonard Cohen",
     album: "New Skin for the Old Ceremony",
+    vinyl: true,
   },
   {
     id: 100,
@@ -678,6 +689,7 @@ export const records: Record[] = [
     year: 1975,
     artist: "Terry Allen",
     album: "Juarez",
+    vinyl: true,
   },
   {
     id: 114,
@@ -702,6 +714,7 @@ export const records: Record[] = [
     year: 1976,
     artist: "The Modern Lovers",
     album: "The Modern Lovers",
+    vinyl: true,
   },
   {
     id: 118,
@@ -936,6 +949,7 @@ export const records: Record[] = [
     year: 1979,
     artist: "Terry Allen",
     album: "Lubbock (on everything)",
+    vinyl: true,
   },
   {
     id: 157,
@@ -1080,6 +1094,7 @@ export const records: Record[] = [
     year: 1986,
     artist: "The Feelies",
     album: "The Good Earth",
+    vinyl: true,
   },
   {
     id: 181,
@@ -1434,6 +1449,7 @@ export const records: Record[] = [
     year: 1993,
     artist: "Mazzy Star",
     album: "So Tonight That I Might See",
+    vinyl: true,
   },
   {
     id: 240,
@@ -1890,12 +1906,14 @@ export const records: Record[] = [
     year: 1998,
     artist: "Bedhead",
     album: "Transaction de Novo",
+    vinyl: true,
   },
   {
     id: 316,
     year: 1998,
     artist: "Bill Fox",
     album: "Shelter from the Smoke",
+    vinyl: true,
   },
   {
     id: 317,
@@ -2226,6 +2244,7 @@ export const records: Record[] = [
     year: 2001,
     artist: "American Analog Set",
     album: "Know By Heart",
+    vinyl: true,
   },
   {
     id: 372,
@@ -2610,6 +2629,7 @@ export const records: Record[] = [
     year: 2004,
     artist: "MF DOOM",
     album: "MM..FOOD",
+    vinyl: true,
   },
   {
     id: 437,
@@ -3180,6 +3200,7 @@ export const records: Record[] = [
     year: 2012,
     artist: "Deep Time",
     album: "Deep Time",
+    vinyl: true,
   },
   {
     id: 532,
@@ -3228,6 +3249,7 @@ export const records: Record[] = [
     year: 2012,
     artist: "Moon Duo",
     album: "Circles",
+    vinyl: true,
   },
   {
     id: 540,
@@ -3300,6 +3322,7 @@ export const records: Record[] = [
     year: 2013,
     artist: "Colleen Green",
     album: "Sock It to Me",
+    vinyl: true,
   },
   {
     id: 552,
@@ -3318,18 +3341,21 @@ export const records: Record[] = [
     year: 2013,
     artist: "Dick Diver",
     album: "Calendar Days",
+    vinyl: true,
   },
   {
     id: 555,
     year: 2013,
     artist: "Foxygen",
     album: "We Are the 21st Century Ambassadors of Peace and Magic",
+    vinyl: true,
   },
   {
     id: 556,
     year: 2013,
     artist: "Fuzz",
     album: "Fuzz",
+    vinyl: true,
   },
   {
     id: 557,
@@ -3378,6 +3404,7 @@ export const records: Record[] = [
     year: 2013,
     artist: "Mikal Cronin",
     album: "MCII",
+    vinyl: true,
   },
   {
     id: 565,
@@ -3450,6 +3477,7 @@ export const records: Record[] = [
     year: 2014,
     artist: "Amen Dunes",
     album: "Love",
+    vinyl: true,
   },
   {
     id: 577,
@@ -3474,6 +3502,7 @@ export const records: Record[] = [
     year: 2014,
     artist: "Ex Hex",
     album: "Rips",
+    vinyl: true,
   },
   {
     id: 581,
@@ -3594,6 +3623,7 @@ export const records: Record[] = [
     year: 2015,
     artist: "Nap Eyes",
     album: "Whine of the Mystic",
+    vinyl: true,
   },
   {
     id: 601,
@@ -3690,6 +3720,7 @@ export const records: Record[] = [
     year: 2016,
     artist: "The Comet Is Coming",
     album: "Channel the Spirits",
+    vinyl: true,
   },
   {
     id: 617,
@@ -3840,6 +3871,7 @@ export const records: Record[] = [
     year: 2017,
     artist: "Endless Boogie",
     album: "Vibe Killer",
+    vinyl: true,
   },
   {
     id: 642,
@@ -3852,6 +3884,7 @@ export const records: Record[] = [
     year: 2017,
     artist: "Greg Ashley",
     album: "Pictures of Saint Paul Street",
+    vinyl: true,
   },
   {
     id: 644,
@@ -3882,6 +3915,7 @@ export const records: Record[] = [
     year: 2017,
     artist: "LCD Soundsystem",
     album: "american dream",
+    vinyl: true,
   },
   {
     id: 649,
@@ -4110,6 +4144,7 @@ export const records: Record[] = [
     year: 2019,
     artist: "Kim Gordon",
     album: "No Home Record",
+    vinyl: true,
   },
   {
     id: 687,
@@ -4146,6 +4181,7 @@ export const records: Record[] = [
     year: 2019,
     artist: "Nick Cave",
     album: "Ghosteen",
+    vinyl: true,
   },
   {
     id: 693,
@@ -4260,6 +4296,7 @@ export const records: Record[] = [
     year: 2020,
     artist: "Stephen Malkmus",
     album: "Traditional Techniques",
+    vinyl: true,
   },
   {
     id: 712,
@@ -5166,137 +5203,160 @@ export const records: Record[] = [
     year: 2014,
     artist: "A Winged Victory for the Sullen",
     album: "Atomos",
+    vinyl: true,
   },
   {
     id: 864,
     year: 2010,
     artist: "Beach House",
     album: "Teen Dream",
+    vinyl: true,
   },
   {
     id: 865,
     year: 1998,
     artist: "Belle & Sebastian",
     album: "The Boy with the Arab Strap",
+    vinyl: true,
   },
   {
     id: 866,
     year: 1972,
     artist: "Big Star",
     album: "#1 Record",
+    vinyl: true,
   },
   {
     id: 867,
     year: 2012,
     artist: "Bill Fay",
     album: "Life Is People",
+    vinyl: true,
   },
   {
     id: 868,
     year: 2015,
     artist: "Bitchin Bajas",
     album: "Transporteur",
+    vinyl: true,
   },
   {
     id: 869,
     year: 1999,
     artist: "Bonnie \"Prince\" Billy",
     album: "I See a Darkness",
+    vinyl: true,
   },
   {
     id: 870,
     year: 2008,
     artist: "Brightblack Morning Light",
     album: "Motion to Rejoin",
+    vinyl: true,
   },
   {
     id: 871,
     year: 2006,
     artist: "Califone",
     album: "Roots & Crowns",
+    vinyl: true,
   },
   {
     id: 872,
     year: 1969,
     artist: "Captain Beefheart & His Magic Band",
     album: "Trout Mask Replica",
+    vinyl: true,
   },
   {
     id: 873,
     year: 1974,
     artist: "Cluster",
     album: "Zuckerzeit",
+    vinyl: true,
   },
   {
     id: 874,
     year: 2012,
     artist: "Dirty Three",
     album: "Toward the Low Sun",
+    vinyl: true,
   },
   {
     id: 875,
     year: 2024,
     artist: "Emahoy Tsege Mariam Gebru",
     album: "Souvenirs",
+    vinyl: true,
   },
   {
     id: 876,
     year: 2013,
     artist: "Endless Boogie",
     album: "Long Island",
+    vinyl: true,
   },
   {
     id: 877,
     year: 2019,
     artist: "Ex Hex",
     album: "It's Real",
+    vinyl: true,
   },
   {
     id: 878,
     year: 1993,
     artist: "Freakwater",
     album: "Feels Like the Third Time",
+    vinyl: true,
   },
   {
     id: 879,
     year: 1971,
     artist: "Gene Clark",
     album: "White Light",
+    vinyl: true,
   },
   {
     id: 880,
     year: 2014,
     artist: "Greg Ashley",
     album: "Another Generation of Slaves",
+    vinyl: true,
   },
   {
     id: 881,
     year: 1963,
     artist: "John Coltrane & Johnny Hartman",
     album: "John Coltrane and Johnny Hartman",
+    vinyl: true,
   },
   {
     id: 882,
     year: 1971,
     artist: "Karen Dalton",
     album: "In My Own Time",
+    vinyl: true,
   },
   {
     id: 883,
     year: 2021,
     artist: "Mac McCaughan",
     album: "The Sound of Yourself",
+    vinyl: true,
   },
   {
     id: 884,
     year: 1988,
     artist: "The Feelies",
     album: "Only Life",
+    vinyl: true,
   },
   {
     id: 885,
     year: 1969,
     artist: "The Flying Burrito Brothers",
     album: "The Gilded Palace of Sin",
+    vinyl: true,
   },
 ];
