@@ -67,7 +67,7 @@ export function SpineField({ books }: { books: SpineBook[] }) {
     <section aria-label="NYRB spine color collection" className="flex w-full flex-1 flex-col">
       <div className="nyrb-field w-full touch-auto" onPointerLeave={() => setHovered(null)}>
         {grid.map((color, cell) => {
-          const style = { "--cell-color": color.hex } as CSSProperties;
+          const style = { "--cell-color": color.color } as CSSProperties;
           const group = cells.get(cell);
           if (!group) return <div key={cell} aria-hidden="true" className="nyrb-cell" style={style} />;
           const isSelected = selected?.cell === cell;

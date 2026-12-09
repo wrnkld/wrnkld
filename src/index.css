@@ -267,8 +267,8 @@
    equal fractional tracks; the minimum keeps cells tappable when the page scrolls. */
 .nyrb-field {
   display: grid;
-  grid-template-columns: repeat(18, minmax(0, 1fr));
-  grid-template-rows: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-rows: repeat(16, minmax(0, 1fr));
   flex: 1 1 auto;
   min-height: var(--nyrb-field-min-height);
 }

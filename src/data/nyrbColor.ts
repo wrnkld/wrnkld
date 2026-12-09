@@ -9,7 +9,7 @@ export interface SpineBook {
   url: string;
 }
 
-export interface PaletteCell { hex: string; tone: "light" | "dark" }
+export interface PaletteCell { color: string; rgb: number[]; tone: "light" | "dark" }
 
 export function hexToRgb(hex: string) {
   if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Invalid spine color: ${hex}`);
@@ -32,8 +32,8 @@ export function hexToHsv(hex: string) {
 }
 
 // OKLab: Euclidean distance here tracks perceived color difference.
-export function hexToOklab(hex: string) {
-  const [r, g, b] = hexToRgb(hex).map((channel) => {
+export function rgbToOklab(rgb: number[]) {
+  const [r, g, b] = rgb.map((channel) => {
     const c = channel / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
@@ -47,37 +47,38 @@ export function hexToOklab(hex: string) {
   ];
 }
 
-const toHex = (rgb: number[]) => `#${rgb.map((channel) => channel.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
-
-export const GRID_COLUMNS = 18;
-export const GRID_ROWS = 12;
-const LEVELS = [0, 51, 102, 153, 204, 255];
-
-// The 216 web-safe colors, untouched: every combination of the six channel levels.
-export function webSafePalette() {
-  return LEVELS.flatMap((r) => LEVELS.flatMap((g) => LEVELS.map((b) => toHex([r, g, b]))));
+// The sRGB a browser paints for hsl(hue, saturation%, lightness%).
+export function hslToRgb(hue: number, saturation: number, lightness: number) {
+  const s = saturation / 100;
+  const l = lightness / 100;
+  const amplitude = s * Math.min(l, 1 - l);
+  return [0, 8, 4].map((offset) => {
+    const k = (offset + hue / 30) % 12;
+    return (l - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255;
+  });
 }
 
-// 18 × 12 arrangement, row-major: six 6 × 6 blocks, three across and two down,
-// one per red level from 255 down to 0. Inside a block, green falls from 255 to 0
-// down the rows and blue rises from 0 to 255 across the columns.
+// The picker's 256 colors, row-major on a 16 × 16 grid: one hue per column,
+// one lightness per row. The formula is the owner's and is used verbatim.
 export function paletteGrid(): PaletteCell[] {
-  return Array.from({ length: GRID_COLUMNS * GRID_ROWS }, (_, cell) => {
-    const column = cell % GRID_COLUMNS;
-    const row = Math.floor(cell / GRID_COLUMNS);
-    const block = Math.floor(column / 6) + 3 * Math.floor(row / 6);
-    const hex = toHex([LEVELS[5 - block], LEVELS[5 - (row % 6)], LEVELS[column % 6]]);
-    return { hex, tone: hexToOklab(hex)[0] > 0.6 ? "light" : "dark" };
+  return Array.from({ length: 256 }, (_, i) => {
+    const col = i % 16;
+    const row = Math.floor(i / 16);
+    const hue = col * 22.5;
+    const saturation = 100;
+    const lightness = 96 - row * 6.1;
+    const rgb = hslToRgb(hue, saturation, lightness);
+    return { color: `hsl(${hue}, ${saturation}%, ${lightness}%)`, rgb, tone: rgbToOklab(rgb)[0] > 0.6 ? "light" : "dark" };
   });
 }
 
 // Nearest palette cell by perceptual distance; the first cell wins exact ties.
 export function nearestCell(hex: string, grid: PaletteCell[]) {
-  const target = hexToOklab(hex);
+  const target = rgbToOklab(hexToRgb(hex));
   let best = 0;
   let bestDistance = Infinity;
   grid.forEach((cell, index) => {
-    const lab = hexToOklab(cell.hex);
+    const lab = rgbToOklab(cell.rgb);
     const distance = Math.hypot(lab[0] - target[0], lab[1] - target[1], lab[2] - target[2]);
     if (distance < bestDistance) { best = index; bestDistance = distance; }
   });

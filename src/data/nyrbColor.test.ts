@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import books from "./nyrbBooks.json";
-import { GRID_COLUMNS, GRID_ROWS, booksByCell, hexToHsv, nearestCell, paletteGrid, webSafePalette } from "./nyrbColor";
+import { booksByCell, hexToHsv, hslToRgb, nearestCell, paletteGrid } from "./nyrbColor";
 
 test("the sample shelf contains 50 unique books with valid colors and NYRB links", () => {
   assert.equal(books.length, 50);
@@ -13,38 +13,41 @@ test("the sample shelf contains 50 unique books with valid colors and NYRB links
   }
 });
 
-test("the picker is exactly the 216 web-safe colors in an 18 × 12 grid", () => {
-  const palette = webSafePalette();
-  assert.equal(palette.length, 216);
-  assert.equal(new Set(palette).size, 216);
-  for (const hex of palette) assert.match(hex, /^#(00|33|66|99|CC|FF){3}$/);
+test("the picker is the owner's 256 hsl colors in row-major 16 × 16 order", () => {
+  const expected = Array.from({ length: 256 }, (_, i) => {
+    const col = i % 16;
+    const row = Math.floor(i / 16);
+    const hue = col * 22.5;
+    const saturation = 100;
+    const lightness = 96 - row * 6.1;
+
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  });
   const grid = paletteGrid();
-  assert.equal(GRID_COLUMNS * GRID_ROWS, 216);
-  assert.equal(grid.length, 216);
-  assert.deepEqual(grid.map((cell) => cell.hex).sort(), [...palette].sort());
+  assert.deepEqual(grid.map((cell) => cell.color), expected);
+  assert.equal(grid[0].color, "hsl(0, 100%, 96%)");
+  assert.equal(grid[16 + 3].color, "hsl(67.5, 100%, 89.9%)");
+  assert.equal(grid[0].tone, "light");
+  assert.equal(grid[255].tone, "dark");
 });
 
-test("blocks step red down; green falls down rows and blue rises across columns", () => {
-  const grid = paletteGrid();
-  const at = (row: number, column: number) => grid[row * GRID_COLUMNS + column].hex;
-  assert.equal(at(0, 0), "#FFFF00");
-  assert.equal(at(0, 5), "#FFFFFF");
-  assert.equal(at(5, 0), "#FF0000");
-  assert.equal(at(0, 6), "#CCFF00");
-  assert.equal(at(0, 12), "#99FF00");
-  assert.equal(at(6, 0), "#66FF00");
-  assert.equal(at(11, 12), "#000000");
-  assert.equal(at(11, 17), "#0000FF");
-  assert.equal(grid[5].tone, "light");
-  assert.equal(grid[11 * GRID_COLUMNS + 12].tone, "dark");
+test("hsl converts to the rgb a browser paints", () => {
+  const round = (rgb: number[]) => rgb.map(Math.round);
+  assert.deepEqual(round(hslToRgb(0, 100, 50)), [255, 0, 0]);
+  assert.deepEqual(round(hslToRgb(120, 100, 50)), [0, 255, 0]);
+  assert.deepEqual(round(hslToRgb(240, 100, 25)), [0, 0, 128]);
+  assert.deepEqual(round(hslToRgb(45, 100, 100)), [255, 255, 255]);
   assert.throws(() => hexToHsv("not a color"));
 });
 
 test("each spine maps to its perceptually nearest palette cell", () => {
   const grid = paletteGrid();
-  for (const hex of ["#FF0000", "#336699", "#000000", "#CC9966"]) assert.equal(grid[nearestCell(hex, grid)].hex, hex);
-  assert.equal(grid[nearestCell("#FE0101", grid)].hex, "#FF0000");
-  assert.equal(grid[nearestCell("#32679A", grid)].hex, "#336699");
+  const cellOf = (hex: string) => { const cell = nearestCell(hex, grid); return { column: cell % 16, row: Math.floor(cell / 16) }; };
+  assert.equal(cellOf("#FF0000").column, 0);
+  assert.equal(cellOf("#00FFFF").column, 8);
+  assert.equal(cellOf("#0000FF").column, 11);
+  assert.ok(cellOf("#FFD0D0").row < cellOf("#FF0000").row);
+  assert.ok(cellOf("#FF0000").row < cellOf("#400000").row);
 });
 
 test("all 50 books are represented, with shared cells keeping every book", () => {
