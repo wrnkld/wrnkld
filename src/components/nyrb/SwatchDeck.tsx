@@ -125,7 +125,7 @@ export function SwatchDeck({ books }: { books: SpineBook[] }) {
                 ? { x, y: -cardHeight * 0.08, rotate: 0, scale: 1.05 }
                 : { x, y, rotate: pose.rotate, scale: 1 }}
               transition={reduceMotion ? { duration: 0 } : activeIndex >= 0 ? REVEAL : SETTLE}
-              className="swatch-card absolute left-0 overflow-hidden rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="swatch-card absolute left-0 rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               style={{ "--spine-color": book.spineColor, "--spine-ink": spineInk(book.spineColor) === "light" ? "hsl(var(--surface-hover))" : "hsl(var(--foreground))", top, width: cardWidth, height: cardHeight, zIndex: isActive ? count + 1 : index } as CSSProperties}
               onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setActiveId(book.id); }}
               onBlur={() => setActiveId((current) => (current === book.id ? null : current))}
@@ -145,6 +145,15 @@ export function SwatchDeck({ books }: { books: SpineBook[] }) {
                 style={{ left: spineWidth }}
               >
                 <BookCover book={book} />
+              </motion.div>
+              <motion.div
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0 }}
+                transition={reduceMotion ? { duration: 0 } : REVEAL}
+                className="pointer-events-none absolute inset-x-0 bottom-full pb-2 text-xs leading-snug"
+              >
+                <p className="truncate text-foreground">{book.title}</p>
+                <p className="truncate text-muted-foreground">{book.author}, {book.originalYear}</p>
               </motion.div>
             </motion.div>
           );

@@ -1,15 +1,10 @@
 import type { SpineBook } from "@/data/nyrbColor";
 
-// Fills the face of its card; colors come from the card's spine variables.
+// Publisher covers, resized and stored with the site so they ship on any deployment.
+const covers = import.meta.glob<string>("@/assets/nyrb/*.jpg", { eager: true, query: "?url", import: "default" });
+const coverUrl = (name: string) => Object.entries(covers).find(([path]) => path.endsWith(`/${name}.jpg`))?.[1];
+
+// Fills the face of its card.
 export function BookCover({ book }: { book: SpineBook }) {
-  return (
-    <div role="img" aria-label={`Illustrative cover for ${book.title}`} className="nyrb-cover flex h-full w-full flex-col justify-between p-[9%]">
-      <div className="text-[8px] uppercase leading-tight tracking-wide opacity-80">NYRB<br />Classics</div>
-      <div className="bg-background p-2.5 text-foreground">
-        <p className="line-clamp-3 text-sm leading-snug">{book.title}</p>
-        <p className="mt-1.5 truncate text-xs text-muted-foreground">{book.author}</p>
-        <p className="text-xs text-muted-foreground">{book.originalYear}</p>
-      </div>
-    </div>
-  );
+  return <img src={coverUrl(book.cover)} alt={`Cover of ${book.title}`} draggable={false} className="h-full w-full object-cover" />;
 }

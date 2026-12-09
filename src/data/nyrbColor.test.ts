@@ -1,30 +1,53 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import books from "./nyrbBooks.json";
-import { decadeMarkers, hexToHsv, orderBooks, spineInk } from "./nyrbColor";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import entries from "./nyrbBooks.json";
+import { decadeMarkers, hexToHsv, orderBooks, shelfBooks, spineInk, type ReadingEntry } from "./nyrbColor";
 
-test("the sample shelf contains 50 unique books with valid colors and NYRB links", () => {
-  assert.equal(books.length, 50);
-  assert.equal(new Set(books.map((book) => book.id)).size, 50);
+const books = shelfBooks(entries as ReadingEntry[]);
+
+test("the reading list keeps all 66 entries and shelves only verified NYRB Classics", () => {
+  assert.equal(entries.length, 66);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 66);
+  assert.equal(books.length, 55);
   for (const book of books) {
     assert.match(book.spineColor, /^#[0-9A-F]{6}$/);
-    assert.equal(new URL(book.url).hostname, "www.nyrb.com");
-    assert.equal(typeof book.read, "boolean");
+    assert.ok(existsSync(fileURLToPath(new URL(`../assets/nyrb/${book.cover}.jpg`, import.meta.url))), book.title);
   }
+});
+
+test("unverified entries are never given a cover or color", () => {
+  const held = (entries as ReadingEntry[]).filter((entry) => entry.series !== "NYRB Classics");
+  assert.equal(held.length, 11);
+  for (const entry of held) {
+    assert.equal(entry.cover, null);
+    assert.equal(entry.spineColor, null);
+  }
+  const sample = { ...(entries[0] as ReadingEntry), id: "x" };
+  assert.deepEqual(shelfBooks([{ ...sample, series: "New York Review Books" }, { ...sample, cover: null }, { ...sample, spineColor: null }]), []);
+});
+
+test("the owner's six verified spine colors are kept as given", () => {
+  const color = (title: string) => books.find((book) => book.title === title)?.spineColor;
+  assert.equal(color("G."), "#747474");
+  assert.equal(color("Godlike"), "#611D49");
+  assert.equal(color("Blood Money"), "#B23B25");
+  assert.equal(color("I Liked Rex"), "#45247A");
+  assert.equal(color("The Universal Baseball Association"), "#C21726");
+  assert.equal(color("Light While There Is Light"), "#FFC600");
 });
 
 test("year order runs oldest to newest with every book kept", () => {
   const ordered = orderBooks(books, "year");
-  assert.equal(ordered.length, 50);
-  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
-  assert.equal(ordered[0].title, "The Land of Little Rain");
-  assert.equal(ordered[49].title, "The Great Fire");
+  assert.equal(new Set(ordered.map((book) => book.id)).size, books.length);
+  assert.equal(ordered[0].title, "The Unknown Masterpiece");
   for (let i = 1; i < ordered.length; i++) assert.ok(ordered[i - 1].originalYear <= ordered[i].originalYear);
 });
 
 test("color order runs around the hue wheel with every book kept", () => {
   const ordered = orderBooks(books, "color");
-  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
+  assert.equal(new Set(ordered.map((book) => book.id)).size, books.length);
   for (let i = 1; i < ordered.length; i++) assert.ok(hexToHsv(ordered[i - 1].spineColor).h <= hexToHsv(ordered[i].spineColor).h);
   const sample = (spineColor: string, id: string) => ({ ...books[0], id, spineColor });
   assert.deepEqual(orderBooks([sample("#0000FF", "b"), sample("#00FF00", "g"), sample("#FF0000", "r")], "color").map((book) => book.id), ["r", "g", "b"]);
@@ -41,9 +64,8 @@ test("ordering never reorders the source shelf", () => {
 
 test("author order runs A to Z by surname with every book kept", () => {
   const ordered = orderBooks(books, "author");
-  assert.equal(new Set(ordered.map((book) => book.id)).size, 50);
-  assert.equal(ordered[0].author, "Mary Austin");
-  assert.equal(ordered[49].author, "Stefan Zweig");
+  assert.equal(new Set(ordered.map((book) => book.id)).size, books.length);
+  assert.equal(ordered[0].author, "J. R. Ackerley");
   const sample = (author: string, title: string) => ({ ...books[0], id: author + title, author, title });
   assert.deepEqual(
     orderBooks([sample("John Williams", "Stoner"), sample("J. L. Carr", "A Month in the Country"), sample("John Williams", "Augustus")], "author").map((book) => book.title),
@@ -59,7 +81,6 @@ test("year markers name each decade once, at its first book", () => {
     { decade: 1930, index: 3 },
     { decade: 2000, index: 5 },
   ]);
-  assert.equal(decadeMarkers(orderBooks(books, "year"))[0].decade, 1900);
 });
 
 test("spine lettering contrasts with the cloth", () => {

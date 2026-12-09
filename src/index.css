@@ -288,7 +288,3 @@
   writing-mode: vertical-rl;
   box-shadow: inset -1px 0 0 hsl(var(--foreground) / 0.14);
 }
-.nyrb-cover {
-  background-color: var(--spine-color);
-  color: var(--spine-ink);
-}

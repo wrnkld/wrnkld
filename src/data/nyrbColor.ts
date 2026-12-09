@@ -1,3 +1,5 @@
+// A book on the shelf: verified as NYRB Classics, with its real cover and a
+// spine color taken from that cover's title box.
 export interface SpineBook {
   id: string;
   title: string;
@@ -5,8 +7,23 @@ export interface SpineBook {
   originalYear: number;
   spineColor: string;
   read: boolean;
-  note?: string;
-  url: string;
+  cover: string;
+  url?: string | null;
+}
+
+// A reading-list entry; cover and spine color stay empty until verified.
+export type ReadingEntry = Omit<SpineBook, "spineColor" | "cover"> & {
+  spineColor: string | null;
+  cover: string | null;
+  series: string;
+  colorSource?: string;
+};
+
+// Only verified NYRB Classics with a real cover and spine color are shelved;
+// nothing is filled in for the rest.
+export function shelfBooks(entries: ReadingEntry[]): SpineBook[] {
+  return entries.filter((entry): entry is ReadingEntry & SpineBook =>
+    entry.series === "NYRB Classics" && Boolean(entry.cover) && Boolean(entry.spineColor));
 }
 
 export function hexToRgb(hex: string) {
