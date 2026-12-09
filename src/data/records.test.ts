@@ -374,11 +374,25 @@ const vinylOwned: [string, string][] = [
   [
     "The Modern Lovers",
     "The Modern Lovers"
+  ],
+  [
+    "The Beatles",
+    "Rubber Soul"
+  ],
+  [
+    "The Beatles",
+    "Abbey Road"
   ]
 ];
 
-test("exactly the 60 owner-listed records are marked as vinyl", () => {
+test("exactly the 62 owner-listed records are marked as vinyl", () => {
   const marked = records.filter((r) => r.vinyl).map((r) => `${r.artist} — ${r.album}`).sort();
-  assert.equal(marked.length, 60);
+  assert.equal(marked.length, 62);
   assert.deepEqual(marked, vinylOwned.map(([a, b]) => `${a} — ${b}`).sort());
+});
+
+test("Beatles additions carry their release years", () => {
+  const year = (album: string) => records.find((r) => r.artist === "The Beatles" && r.album === album)?.year;
+  assert.equal(year("Rubber Soul"), 1965);
+  assert.equal(year("Abbey Road"), 1969);
 });

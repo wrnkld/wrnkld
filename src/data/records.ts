@@ -5359,4 +5359,18 @@ export const records: Record[] = [
     album: "The Gilded Palace of Sin",
     vinyl: true,
   },
+  {
+    id: 886,
+    year: 1965,
+    artist: "The Beatles",
+    album: "Rubber Soul",
+    vinyl: true,
+  },
+  {
+    id: 887,
+    year: 1969,
+    artist: "The Beatles",
+    album: "Abbey Road",
+    vinyl: true,
+  },
 ];
