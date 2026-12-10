@@ -62,9 +62,6 @@ export function SlackerGifGallery() {
         ))}
       </div>
       <span role="status" className="sr-only">{feedback?.message}</span>
-      <p className="text-meta">
-        <a href="https://giphy.com/channel/wrnkld" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">View on GIPHY ↗</a>
-      </p>
     </section>
   );
 }
