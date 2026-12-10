@@ -30,7 +30,7 @@ export function SlackerBody() {
       </p>
 
       <p>
-        We actually stumbled across the filming of Boyhood outside BookPeople in Austin in 2005, when Mason and his sister were lining up for the midnight release of Harry Potter and the Half-Blood Prince. Of course, we had no idea what they were filming at the time.
+        We actually stumbled across the filming of Boyhood outside BookPeople in Austin in 2005, when Mason and his sister were lining up for the midnight release of a Harry Potter book. Of course, we had no idea what they were filming at the time.
       </p>
 
       <p>Anyway, I made myself a little library of Slacker GIFs. Feel free to use them in a professional setting.</p>
