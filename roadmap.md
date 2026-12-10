@@ -14,6 +14,7 @@
 - [x] Update adoption description and verify the page.
 
 # Homepage updates
+- [x] Date Part 4 March 2026 and add Slacker between Brightblack and Part 4, dated October 2026; verify both pages.
 - [x] Switch site typography to Bricolage Grotesque with automatic optical sizing while preserving existing sizes, spacing, layout, and colors.
 - [x] Explore editorial typography and a paper/near-black/raspberry palette using shared tokens only; verify existing layout, links, and mobile rendering.
 - [x] Refine shared typography and section spacing, separate Books and Records, and verify whitespace-only hover previews across viewport sizes.
