@@ -7,14 +7,11 @@ interface DetailLayoutProps {
   children: ReactNode;
   /** Case studies widen media beyond the standard container at xl. */
   caseStudy?: boolean;
-  /** Optional edge-to-edge content below the introduction; the page becomes a
-   *  full-height column so this content can flex to fill the space left over. */
-  fullBleed?: ReactNode;
 }
 
-export function DetailLayout({ title, children, caseStudy = false, fullBleed }: DetailLayoutProps) {
+export function DetailLayout({ title, children, caseStudy = false }: DetailLayoutProps) {
   return (
-    <div className={`detail-page ${caseStudy ? "case-study" : ""} ${fullBleed ? "flex min-h-[100dvh] flex-col" : "min-h-screen"} relative z-10 text-foreground`}>
+    <div className={`detail-page ${caseStudy ? "case-study" : ""} min-h-screen relative z-10 text-foreground`}>
       <header className="pt-16 md:pt-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="px-5 md:px-10">
@@ -36,7 +33,6 @@ export function DetailLayout({ title, children, caseStudy = false, fullBleed }: 
       <main className="w-full max-w-6xl mx-auto px-6 pt-3 pb-10 md:pt-4 animate-fade-in">
         <div className={`px-5 md:px-10 space-y-6 md:space-y-8`}>{children}</div>
       </main>
-      {fullBleed}
     </div>
   );
 }

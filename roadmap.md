@@ -1,13 +1,3 @@
-# NYRB color shelf
-- [x] Remove All/Recs and simplify obsolete multi-row shelf code without changing the interaction.
-- [x] Audit the actual NYRB JSON and verify sorting, previews, and scrolling on desktop/mobile.
-- [x] Replace the color grid with an overlapping swatch-card deck, ordered by year or color.
-- [x] Swap the grid to the 216 web-safe colors, 18 × 12.
-- [x] Move the page to /words/nyrb and replace the gradient with a 16 × 16 standard 256-color grid, books mapped to the nearest cell.
-- [x] Add an unlisted /nyrb page with the standard introduction and a viewport-wide color field.
-- [x] Populate 50 local sample books, color-derived positions, hover/click previews, and copyable spine colors.
-- [x] Verify color mapping, overlapping dots, interaction, and desktop/mobile layout.
-
 # Codebase cleanup
 - [x] Small sweep: remove unused console styles and tooltip support, share sorting with regression tests, and verify unchanged pages.
 - [x] Remove unused components, packages, styles, and homepage props.
