@@ -7,8 +7,8 @@ test("Part 4 is dated March 2026", () => {
   assert.equal(WORDS.find((essay) => essay.slug === "claude")?.date, "Mar 2026");
 });
 
-test("Slacker is dated October 2026", () => {
-  assert.equal(WORDS.find((essay) => essay.slug === "slacker")?.date, "Oct 2026");
+test("Slacker is dated December 2026", () => {
+  assert.equal(WORDS.find((essay) => essay.slug === "slacker")?.date, "Dec 2026");
 });
 
 test("Slacker sits between Brightblack and Part 4", () => {
