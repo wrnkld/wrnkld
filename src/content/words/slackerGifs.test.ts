@@ -25,7 +25,14 @@ test("copy links use the full-quality GIF rather than webpage or display media",
   for (const gif of gifs) {
     assert.equal(new URL(gif.gifUrl).pathname, `/media/${gif.id}/giphy.gif`);
     assert.match(new URL(gif.gifUrl).hostname, /^media\d\.giphy\.com$/);
-    assert.notEqual(gif.gifUrl, gif.displayUrl);
     assert.ok(gif.width > 0 && gif.height > 0);
+  }
+});
+
+test("display assets use verified original resolution, not downsized previews", () => {
+  for (const gif of gifs) {
+    assert.equal(new URL(gif.displayUrl).pathname, `/media/${gif.id}/giphy.gif`);
+    assert.equal(gif.width, 480);
+    assert.equal(gif.height, 308);
   }
 });

@@ -49,7 +49,8 @@ export function SlackerGifGallery() {
               height={gif.height}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full rounded-none"
+              className="mx-auto block h-auto w-full rounded-none"
+              style={{ maxWidth: gif.width }}
             />
             <span className="pointer-events-none absolute right-2 top-2 bg-background/80 p-1.5 text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
               <Copy className="h-4 w-4" />
