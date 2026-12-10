@@ -1,6 +1,6 @@
 # Architecture rules
 
-- Keep the transparent browser favicon separate from the opaque 180px Apple touch icon, with inset artwork so iOS corner masking cannot crop it.
+- Keep the transparent browser favicon separate from the transparent 180px Apple touch icon, with inset artwork so iOS corner masking cannot crop it.
 
 - Load the site's variable typeface through a Google Fonts head stylesheet and shared CSS font roles with inherited automatic optical sizing; keep sizes and layout independent so font experiments remain typography-only.
 - Keep case-study Sankey datasets separate from the reusable d3-sankey SVG renderer so customer counts can be tested without rendering a page.
