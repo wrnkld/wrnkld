@@ -247,6 +247,14 @@
 .surface-tint-hover { transition: background-color 120ms ease-out; }
 .surface-tint-hover:hover { background-color: hsl(var(--surface-hover)); }
 
+/* Slacker alone reaches the viewport edge, excluding the browser scrollbar. */
+.slacker-gif-grid {
+  position: relative;
+  left: 50%;
+  width: var(--slacker-viewport-width);
+  transform: translateX(-50%);
+}
+
 /* Sankey tone classes. Deliberately OUTSIDE @layer utilities: the class name is
    built at runtime (`sankey-${tone}`), so Tailwind's scanner never sees a literal
    "sankey-active" and would tree-shake the rule out of the bundle. */

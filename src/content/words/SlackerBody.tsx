@@ -1,7 +1,9 @@
 import { EssayLayout, FootnoteRef } from "@/components/EssayLayout";
+import { SlackerGifGallery } from "@/components/SlackerGifGallery";
 
 export function SlackerBody() {
   return (
+    <>
     <EssayLayout
       footnotes={
         <p data-note-for="1"><sup>1</sup> I think four people have asked me about it.</p>
@@ -35,5 +37,7 @@ export function SlackerBody() {
 
       <p>Anyway, I made myself a little library of Slacker GIFs. Feel free to use them in a professional setting.</p>
     </EssayLayout>
+    <SlackerGifGallery />
+    </>
   );
 }

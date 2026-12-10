@@ -25,3 +25,8 @@
 - [x] Show only the three most recent jobs, without education; retain Full experience.
 - [x] Remove the featured descriptions' narrow width cap and verify desktop/mobile layout.
 - [x] Refine homepage intro/title hierarchy and strengthen shared hovers; preserve body size and background.
+
+# Slacker GIF gallery
+- [x] Retrieve all 60 GIFs with authentic dimensions and reverse channel order.
+- [x] Add an edge-to-edge lazy-loaded gallery with direct-media copy and brief confirmation.
+- [x] Verify desktop/mobile layout, clipboard contents, and preserved article and sidenotes.
