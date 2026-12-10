@@ -27,6 +27,7 @@
 - [x] Refine homepage intro/title hierarchy and strengthen shared hovers; preserve body size and background.
 
 # Slacker GIF gallery
+- [x] Follow all three channel-feed pages and add the ten missed GIFs; verify all 70 and copying.
 - [x] Retrieve all 60 GIFs with authentic dimensions and reverse channel order.
 - [x] Add an edge-to-edge lazy-loaded gallery with direct-media copy and brief confirmation.
 - [x] Verify desktop/mobile layout, clipboard contents, and preserved article and sidenotes.
