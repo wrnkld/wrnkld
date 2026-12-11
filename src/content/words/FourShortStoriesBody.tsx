@@ -7,7 +7,7 @@ export function FourShortStoriesBody() {
       footnotes={
         <>
           <p data-note-for="1"><sup>1</sup> It's literally my only hobby.</p>
-          <p data-note-for="2"><sup>2</sup> Her three short story collections (<em>Mouthful of Birds</em>, <em>Seven Empty Houses</em> and <em>Good and Evil</em>) are all excellent.</p>
+          <p data-note-for="2"><sup>2</sup> Her three short story collections (Mouthful of Birds, Seven Empty Houses and Good and Evil) are all excellent.</p>
           <p data-note-for="3"><sup>3</sup> I came across an old New York Times review that actually went to the trouble of counting how many times Braverman used the word blue.</p>
         </>
       }
