@@ -4,9 +4,11 @@ import { SleevesBody } from "./SleevesBody";
 import { ClaudeBody } from "./ClaudeBody";
 import { BrightblackBody } from "./BrightblackBody";
 import { SlackerBody } from "./SlackerBody";
+import { FourShortStoriesBody } from "./FourShortStoriesBody";
 
 /* Newest first: the homepage lists these most recent part on top. */
 export const WORDS = [
+  { slug: "four-short-stories", title: "Four Short Stories", date: "Dec 2026", Body: FourShortStoriesBody },
   { slug: "brightblack", title: "Brightblack Morning Light", date: "Dec 2026", Body: BrightblackBody },
   { slug: "slacker", title: "Slacker", date: "Oct 2026", Body: SlackerBody },
   { slug: "claude", title: "Design & AI Pt 4 → Claude", date: "Mar 2026", Body: ClaudeBody },
