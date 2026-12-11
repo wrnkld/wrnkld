@@ -3235,4 +3235,11 @@ export const books: Book[] = [
     year: 2026,
     recommended: false,
   },
+  {
+    id: 463,
+    title: "Hellhound on His Trail",
+    author: "Hampton Sides",
+    year: 2010,
+    recommended: true,
+  },
 ];
