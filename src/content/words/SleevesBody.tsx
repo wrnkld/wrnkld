@@ -6,9 +6,9 @@ export function SleevesBody() {
     <EssayLayout
       footnotes={
         <>
-          <p data-note-for="1"><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=gPNdFHSLAeI</a></p>
+          <p data-note-for="1"><sup>1</sup> <a href="https://www.youtube.com/watch?v=gPNdFHSLAeI" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=gPNdFHSLAeI</a></p>
           <p data-note-for="2"><sup>2</sup> Less cursing, less ALL CAPS</p>
-          <p data-note-for="3"><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">youtube.com/watch?v=RFZZEpNKjg0</a></p>
+          <p data-note-for="3"><sup>3</sup> <a href="https://www.youtube.com/watch?v=RFZZEpNKjg0" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=RFZZEpNKjg0</a></p>
         </>
       }
     >
@@ -17,7 +17,7 @@ export function SleevesBody() {
         </p>
 
         <p>
-          My app, <a href="https://sleeves.app" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">Sleeves</a>, is super simple: you search for albums and mark your favorites or current listens. You can make lists, follow friends, and write reviews. Pretty basic. But I wanted it to work for real, real.<FootnoteRef number={1} />
+          My app, <a href="https://sleeves.app" target="_blank" rel="noopener noreferrer">Sleeves</a>, is super simple: you search for albums and mark your favorites or current listens. You can make lists, follow friends, and write reviews. Pretty basic. But I wanted it to work for real, real.<FootnoteRef number={1} />
         </p>
 
         <p>

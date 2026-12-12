@@ -52,7 +52,7 @@ export function EssayLayout({ children, footnotes }: EssayLayoutProps) {
   }, []);
 
   if (!footnotes) {
-    return <article className="text-body space-y-6">{children}</article>;
+    return <article className="essay-prose text-body space-y-6">{children}</article>;
   }
 
   return (

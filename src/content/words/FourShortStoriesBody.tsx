@@ -13,7 +13,7 @@ export function FourShortStoriesBody() {
       }
     >
       <p>
-        I read a lot of <Link to="/about/books" className="text-foreground hover:text-foreground/60 transition-colors">books</Link>,<FootnoteRef number={1} /> almost exclusively fiction, and probably more short story collections than the average bird. Ever since I was an impressionable teenager reading Raymond Carver, I've been reading a steady diet of George Saunders, David Gates, Thom Jones and Flannery O'Connor. More recently, I've become a huge fan of Samanta Schweblin.<FootnoteRef number={2} />
+        I read a lot of <Link to="/about/books">books</Link>,<FootnoteRef number={1} /> almost exclusively fiction, and probably more short story collections than the average bird. Ever since I was an impressionable teenager reading Raymond Carver, I've been reading a steady diet of George Saunders, David Gates, Thom Jones and Flannery O'Connor. More recently, I've become a huge fan of Samanta Schweblin.<FootnoteRef number={2} />
       </p>
 
       <p>This year, in fairly close succession, I read four collections, each with a particular story that knocked me out.</p>

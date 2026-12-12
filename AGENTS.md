@@ -19,3 +19,4 @@
 - Records use explicit optional vinyl ownership flags and a tested selection helper; CollectionTable accepts a highlight predicate so ownership never reuses book recommendation metadata.
 - Use the shared sorting hook and tested pure sorting helpers for all sortable tables, with caller-specific comparators to preserve collection and case-study ordering differences.
 - Colour themes are `:root[data-theme]` token overrides in index.css with ids listed in src/lib/theme.ts; components use semantic tokens only and copy never names a theme colour, so every page follows the selected theme. An inline head script applies the saved theme before paint to avoid a flash.
+- Inline links in essay prose and sidenotes get their colour from the shared `.essay-prose a` / `.essay-notes a` rule in index.css; links there carry no colour classes, so one rule keeps every theme consistent.

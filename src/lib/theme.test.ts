@@ -89,3 +89,17 @@ for (const { id } of THEMES) {
     }
   });
 }
+
+test("every theme separates links from body text at least as well as raspberry", () => {
+  const benchmark = contrast(base.link, base.foreground);
+  for (const { id } of THEMES) {
+    const p = palette(id);
+    assert.ok(contrast(p.link, p.foreground) >= benchmark, `${id} links blend into body text`);
+  }
+});
+
+test("recommendations use accent colour at the regular weight", () => {
+  const rule = css.match(/\.text-recommended \{([^}]*)\}/)![1];
+  assert.ok(rule.includes("color: hsl(var(--link))"));
+  assert.ok(!rule.includes("font-weight"));
+});

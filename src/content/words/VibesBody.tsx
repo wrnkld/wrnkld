@@ -21,7 +21,7 @@ export function VibesBody() {
         </p>
 
         <p>
-          Most of these tools generate <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">Tailwind</a> + <a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-foreground/60 transition-colors">shadcn</a>-based
+          Most of these tools generate <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer">Tailwind</a> + <a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">shadcn</a>-based
           UIs. There are plenty of similarities between those components and our
           internal component library, but I can't do much with the actual code.
           So I've built a cool prototype... now what? Some of these tools let you

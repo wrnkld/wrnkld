@@ -6,7 +6,7 @@ const PART_SLUGS: Record<number, string> = { 1: "tools", 2: "vibes", 3: "sleeves
 /** Inline "Pt N" cross-link to another essay in the series. */
 export function PartLink({ part }: { part: number }) {
   return (
-    <Link to={`/words/${PART_SLUGS[part]}`} className="text-foreground hover:text-foreground/60 transition-colors">
+    <Link to={`/words/${PART_SLUGS[part]}`}>
       Pt {part}
     </Link>
   );

@@ -57,14 +57,17 @@
 }
 
 /* Colour themes. Raspberry is the :root default above; each block below only
-   swaps the same semantic tokens, so nothing else on the site names a colour. */
+   swaps the same semantic tokens, so nothing else on the site names a colour.
+   Raspberry is the benchmark: accents sit at its OKLCH lightness (~0.47) at the
+   most chroma their hue allows, while green and blue ink is near-neutral
+   (OKLCH 0.255 / 0.016, secondary 0.47 / 0.02) to stand apart from the accent. */
 @layer base {
   :root[data-theme="blue"] {
     --background: 204 32% 92%;
-    --foreground: 218 34% 17%;
+    --foreground: 217.7 16.7% 14.3%; /* #1E232B */
     --surface: 204 30% 96%;
     --muted: 206 24% 88.5%;
-    --muted-foreground: 216 17% 38%;
+    --muted-foreground: 217.7 9.6% 36.6%; /* #555B66 */
     --border: 206 22% 81.5%;
     --surface-hover: 204 100% 98.5%;
     --link: 205.063291 100% 30.980392%; /* #005C9E */
@@ -73,10 +76,10 @@
   }
   :root[data-theme="green"] {
     --background: 100 17.647059% 93.333333%; /* #EDF1EB */
-    --foreground: 152 30% 15%;
+    --foreground: 149.5 14.4% 12.8%; /* #1C2521 */
     --surface: 118 18% 95.5%;
     --muted: 120 16% 87.5%;
-    --muted-foreground: 150 16% 34%;
+    --muted-foreground: 148.8 7.6% 34.4%; /* #515F58 */
     --border: 120 14% 80.5%;
     --surface-hover: 110 100% 98.5%;
     --link: 156.756757 100% 21.764706%; /* #006F44: AA on the existing muted surface */
@@ -139,11 +142,16 @@
   .font-body    { font-family: var(--font-body); }
   .font-mono    { font-family: var(--font-mono); }
 
-    /* Weight keeps recommendations and vinyl distinguishable without relying on colour alone. */
-    .text-recommended {
-      color: hsl(var(--link));
-      font-weight: 600;
-    }
+  /* Recommendations and vinyl take the theme accent at the regular weight. */
+  .text-recommended { color: hsl(var(--link)); }
+
+  /* Every link inside running text (essay prose and sidenotes) takes the theme
+     accent, so no page sets its own inline link colour. */
+  :is(.essay-prose, .essay-notes) a {
+    color: hsl(var(--link));
+    transition: color 200ms ease-out;
+  }
+  :is(.essay-prose, .essay-notes) a:hover { color: hsl(var(--link-hover)); }
 
   /* Lead paragraph: the intro blurb on detail pages, matched to the
      homepage's opening voice. */
