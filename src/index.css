@@ -79,7 +79,7 @@
     --muted-foreground: 150 16% 34%;
     --border: 120 14% 80.5%;
     --surface-hover: 110 100% 98.5%;
-    --link: 156.724138 100% 22.745098%; /* #007447 */
+    --link: 156.756757 100% 21.764706%; /* #006F44: AA on the existing muted surface */
     --link-hover: 156.724138 100% 18%;
     --sankey-automatic: 316 20% 38%;
   }
