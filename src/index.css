@@ -48,7 +48,6 @@
     /* Theme switcher dots: one bright swatch per theme, used only by the control. */
     --swatch-raspberry: 342.253521 73.958333% 37.647059%;
     --swatch-blue: 202 72% 58%;
-    --swatch-yellow: 50 96% 52%;
     --swatch-green: 146 48% 42%;
 
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -71,18 +70,6 @@
     --link: 204 78% 30%;
     --link-hover: 204 78% 23%;
     --sankey-automatic: 40 19.4% 35%;
-  }
-  :root[data-theme="yellow"] {
-    --background: 48 44% 89.5%;
-    --foreground: 38 36% 15%;
-    --surface: 48 42% 94.5%;
-    --muted: 47 34% 85%;
-    --muted-foreground: 40 20% 33%;
-    --border: 46 28% 78%;
-    --surface-hover: 50 100% 97.5%;
-    --link: 40 92% 26%;
-    --link-hover: 40 92% 20%;
-    --sankey-automatic: 222 22% 40%;
   }
   :root[data-theme="green"] {
     --background: 118 20% 91.5%;

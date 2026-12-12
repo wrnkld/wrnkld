@@ -39,8 +39,8 @@ function palette(id: string) {
   return { ...base, ...tokens(block[1]) };
 }
 
-test("offers four themes in the requested order with raspberry as the default", () => {
-  assert.deepEqual(THEMES.map((t) => t.id), ["raspberry", "blue", "yellow", "green"]);
+test("offers raspberry, light blue and green with raspberry as the default", () => {
+  assert.deepEqual(THEMES.map((t) => t.id), ["raspberry", "blue", "green"]);
   assert.equal(DEFAULT_THEME, "raspberry");
 });
 
@@ -64,14 +64,17 @@ test("falls back to raspberry for a saved orange theme", () => {
   assert.equal(resolveTheme("orange"), "raspberry");
 });
 
-test("snaps a pointer position to each of the four dots", () => {
-  const width = 8 + (130 - 8) * 4 / 6;
+test("falls back to raspberry for a saved yellow theme", () => {
+  assert.equal(resolveTheme("yellow"), "raspberry");
+});
+
+test("snaps a pointer position to each of the three dots", () => {
+  const width = 69;
   assert.equal(themeIndexAt(0, width, 4), 0);
   assert.equal(themeIndexAt(34.5, width, 4), 1);
   assert.equal(themeIndexAt(55, width, 4), 2);
-  assert.equal(themeIndexAt(88, width, 4), 3);
   assert.equal(themeIndexAt(-40, width, 4), 0);
-  assert.equal(themeIndexAt(400, width, 4), 3);
+  assert.equal(themeIndexAt(400, width, 4), 2);
 });
 
 for (const { id } of THEMES) {

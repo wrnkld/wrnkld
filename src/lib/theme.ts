@@ -3,7 +3,6 @@
 export const THEMES = [
   { id: "raspberry", name: "Raspberry" },
   { id: "blue", name: "Light blue" },
-  { id: "yellow", name: "Yellow" },
   { id: "green", name: "Green" },
 ] as const;
 
