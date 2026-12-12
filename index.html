@@ -8,6 +8,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved colour theme before first paint, so the default never flashes.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t && /^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Matthew Stevens</title>
     <meta name="description" content="Product design leader for complex software. I lead teams, stay hands-on, and work directly with customers to turn difficult problems into simple, elegant products." />
     <meta name="author" content="Matthew Stevens" />

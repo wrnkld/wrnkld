@@ -6,6 +6,7 @@ import { experience } from "@/data/experience";
 import { WORDS } from "@/content/words";
 import { Row } from "@/components/Row";
 import { HoverPreview } from "@/components/HoverPreview";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
 import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
 import studyDropScreen from "@/assets/projects/studydrop.png";
@@ -110,8 +111,9 @@ export default function Index() {
       {/* header */}
       <div className="pt-16 sm:pt-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="px-5 sm:px-10 py-4">
+          <div className="px-5 sm:px-10 py-4 flex items-center justify-between gap-4">
             <span className="heading-title">Matthew Stevens</span>
+            <ThemeSwitcher />
           </div>
         </div>
       </div>

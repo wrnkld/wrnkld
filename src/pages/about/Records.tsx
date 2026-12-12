@@ -24,7 +24,7 @@ export default function Records() {
   return (
     <DetailLayout title="Records">
       <p className="lead">
-        A relatively exhaustive list of records I like. Updated often. Vinyl in raspberry.
+        A relatively exhaustive list of records I like. Updated often. Vinyl is highlighted.
       </p>
 
       <CollectionSearch

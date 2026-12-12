@@ -5,7 +5,7 @@
 - [x] Fix the Tailwind lint error and verify tests, desktop/mobile pages, and interactions.
 
 # Records toggle
-- [x] Match Books with All / Vinyl and raspberry ownership highlighting.
+- [x] Match Books with All / Vinyl and accent ownership highlighting.
 - [x] Populate vinyl ownership flags from the owner's list of 60 records.
 - [x] Verify filtering, search, and desktop/mobile controls.
 
@@ -31,3 +31,5 @@
 - [x] Retrieve all 60 GIFs with authentic dimensions and reverse channel order.
 - [x] Add an edge-to-edge lazy-loaded gallery with direct-media copy and brief confirmation.
 - [x] Verify desktop/mobile layout, clipboard contents, and preserved article and sidenotes.
+# Colour themes
+- [x] Add the six-theme homepage switcher, five new palettes, persistence, and theme-neutral copy; verify across pages.

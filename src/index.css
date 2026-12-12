@@ -45,10 +45,97 @@
     --essay-notes-col: 16rem;
     --essay-notes-gap: 3rem;
 
+    /* Theme switcher dots: one bright swatch per theme, used only by the control. */
+    --swatch-raspberry: 342.253521 73.958333% 37.647059%;
+    --swatch-blue: 202 72% 58%;
+    --swatch-purple: 268 58% 52%;
+    --swatch-orange: 16 90% 55%;
+    --swatch-yellow: 50 96% 52%;
+    --swatch-green: 146 48% 42%;
+
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
     --font-body:    'Bricolage Grotesque', system-ui, sans-serif;
     --font-mono:    'Bricolage Grotesque', system-ui, sans-serif;
   }
+}
+
+/* Colour themes. Raspberry is the :root default above; each block below only
+   swaps the same semantic tokens, so nothing else on the site names a colour. */
+@layer base {
+  :root[data-theme="blue"] {
+    --background: 204 32% 92%;
+    --foreground: 218 34% 17%;
+    --surface: 204 30% 96%;
+    --muted: 206 24% 88.5%;
+    --muted-foreground: 216 17% 38%;
+    --border: 206 22% 81.5%;
+    --surface-hover: 204 100% 98.5%;
+    --link: 204 78% 30%;
+    --link-hover: 204 78% 23%;
+    --sankey-automatic: 40 19.4% 35%;
+  }
+  :root[data-theme="purple"] {
+    --background: 266 30% 93%;
+    --foreground: 262 34% 18%;
+    --surface: 266 28% 96.5%;
+    --muted: 266 22% 89.5%;
+    --muted-foreground: 262 17% 39%;
+    --border: 266 20% 83%;
+    --surface-hover: 266 100% 98.8%;
+    --link: 268 52% 43%;
+    --link-hover: 268 52% 33%;
+    --sankey-automatic: 40 19.4% 35%;
+  }
+  :root[data-theme="orange"] {
+    --background: 26 40% 91.5%;
+    --foreground: 16 36% 16%;
+    --surface: 26 38% 95.5%;
+    --muted: 26 30% 87.5%;
+    --muted-foreground: 18 20% 36%;
+    --border: 26 26% 81%;
+    --surface-hover: 30 100% 98.5%;
+    --link: 20 86% 34%;
+    --link-hover: 20 86% 26%;
+    --sankey-automatic: 186 26% 30%;
+  }
+  :root[data-theme="yellow"] {
+    --background: 48 44% 89.5%;
+    --foreground: 38 36% 15%;
+    --surface: 48 42% 94.5%;
+    --muted: 47 34% 85%;
+    --muted-foreground: 40 20% 33%;
+    --border: 46 28% 78%;
+    --surface-hover: 50 100% 97.5%;
+    --link: 40 92% 26%;
+    --link-hover: 40 92% 20%;
+    --sankey-automatic: 222 22% 40%;
+  }
+  :root[data-theme="green"] {
+    --background: 118 20% 91.5%;
+    --foreground: 152 30% 15%;
+    --surface: 118 18% 95.5%;
+    --muted: 120 16% 87.5%;
+    --muted-foreground: 150 16% 34%;
+    --border: 120 14% 80.5%;
+    --surface-hover: 110 100% 98.5%;
+    --link: 150 62% 24%;
+    --link-hover: 150 62% 18%;
+    --sankey-automatic: 316 20% 38%;
+  }
+}
+
+/* Applied for a moment while the theme changes, so colours ease over 200ms
+   without touching the site's everyday hover timings. */
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: color 200ms ease-out, background-color 200ms ease-out,
+    border-color 200ms ease-out, fill 200ms ease-out, stroke 200ms ease-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-switching *,
+  :root.theme-switching *::before,
+  :root.theme-switching *::after { transition: none !important; }
 }
 
 @layer base {
