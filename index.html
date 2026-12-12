@@ -12,7 +12,7 @@
       // Apply the saved colour theme before first paint, so the default never flashes.
       try {
         var t = localStorage.getItem("theme");
-        if (t && /^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t;
+        if (["blue", "yellow", "green"].includes(t)) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
     <title>Matthew Stevens</title>

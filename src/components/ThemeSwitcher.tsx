@@ -5,7 +5,7 @@ import { THEMES, applyTheme, currentTheme, themeIndexAt } from "@/lib/theme";
 /** Horizontal padding inside the track, in px (matches `px-1`). */
 const INSET = 4;
 
-/** A small pill of six dots; the ball sits on the active theme and can be
+/** A small pill of four dots; the ball sits on the active theme and can be
  *  dragged, clicked, or moved with the arrow keys. */
 export function ThemeSwitcher() {
   const [index, setIndex] = useState(() => THEMES.findIndex((t) => t.id === currentTheme()));
@@ -52,7 +52,7 @@ export function ThemeSwitcher() {
       onPointerMove={(event) => dragging.current && selectAt(event)}
       onPointerUp={() => (dragging.current = false)}
       onPointerCancel={() => (dragging.current = false)}
-      className="relative grid h-6 w-[130px] shrink-0 cursor-pointer touch-pan-y select-none grid-cols-6 rounded-full bg-muted px-1"
+      className="relative grid h-6 w-[89.333333px] shrink-0 cursor-pointer touch-pan-y select-none grid-cols-4 rounded-full bg-muted px-1"
     >
       {THEMES.map((theme, i) => (
         <Button

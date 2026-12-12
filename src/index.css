@@ -48,8 +48,6 @@
     /* Theme switcher dots: one bright swatch per theme, used only by the control. */
     --swatch-raspberry: 342.253521 73.958333% 37.647059%;
     --swatch-blue: 202 72% 58%;
-    --swatch-purple: 268 58% 52%;
-    --swatch-orange: 16 90% 55%;
     --swatch-yellow: 50 96% 52%;
     --swatch-green: 146 48% 42%;
 
@@ -73,30 +71,6 @@
     --link: 204 78% 30%;
     --link-hover: 204 78% 23%;
     --sankey-automatic: 40 19.4% 35%;
-  }
-  :root[data-theme="purple"] {
-    --background: 266 30% 93%;
-    --foreground: 262 34% 18%;
-    --surface: 266 28% 96.5%;
-    --muted: 266 22% 89.5%;
-    --muted-foreground: 262 17% 39%;
-    --border: 266 20% 83%;
-    --surface-hover: 266 100% 98.8%;
-    --link: 268 52% 43%;
-    --link-hover: 268 52% 33%;
-    --sankey-automatic: 40 19.4% 35%;
-  }
-  :root[data-theme="orange"] {
-    --background: 26 40% 91.5%;
-    --foreground: 16 36% 16%;
-    --surface: 26 38% 95.5%;
-    --muted: 26 30% 87.5%;
-    --muted-foreground: 18 20% 36%;
-    --border: 26 26% 81%;
-    --surface-hover: 30 100% 98.5%;
-    --link: 20 86% 34%;
-    --link-hover: 20 86% 26%;
-    --sankey-automatic: 186 26% 30%;
   }
   :root[data-theme="yellow"] {
     --background: 48 44% 89.5%;
