@@ -67,8 +67,8 @@
     --muted-foreground: 216 17% 38%;
     --border: 206 22% 81.5%;
     --surface-hover: 204 100% 98.5%;
-    --link: 204 78% 30%;
-    --link-hover: 204 78% 23%;
+    --link: 205.063291 100% 30.980392%; /* #005C9E */
+    --link-hover: 205.063291 100% 23%;
     --sankey-automatic: 40 19.4% 35%;
   }
   :root[data-theme="green"] {
@@ -79,8 +79,8 @@
     --muted-foreground: 150 16% 34%;
     --border: 120 14% 80.5%;
     --surface-hover: 110 100% 98.5%;
-    --link: 150 62% 24%;
-    --link-hover: 150 62% 18%;
+    --link: 156.724138 100% 22.745098%; /* #007447 */
+    --link-hover: 156.724138 100% 18%;
     --sankey-automatic: 316 20% 38%;
   }
 }
