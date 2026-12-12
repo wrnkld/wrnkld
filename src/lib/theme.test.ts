@@ -39,8 +39,8 @@ function palette(id: string) {
   return { ...base, ...tokens(block[1]) };
 }
 
-test("offers raspberry, light blue and green with raspberry as the default", () => {
-  assert.deepEqual(THEMES.map((t) => t.id), ["raspberry", "blue", "green"]);
+test("offers raspberry, green and light blue in RGB order with raspberry as the default", () => {
+  assert.deepEqual(THEMES.map((t) => t.id), ["raspberry", "green", "blue"]);
   assert.equal(DEFAULT_THEME, "raspberry");
 });
 

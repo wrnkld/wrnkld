@@ -2,8 +2,8 @@
  *  matches a `:root[data-theme]` block and a `--swatch-*` token in index.css. */
 export const THEMES = [
   { id: "raspberry", name: "Raspberry" },
-  { id: "blue", name: "Light blue" },
   { id: "green", name: "Green" },
+  { id: "blue", name: "Light blue" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];
