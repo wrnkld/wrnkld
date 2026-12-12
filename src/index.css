@@ -152,8 +152,11 @@
   .font-body    { font-family: var(--font-body); }
   .font-mono    { font-family: var(--font-mono); }
 
-    /* Recommendations use the site's one accent token — same colour as links. */
-    .text-recommended { color: hsl(var(--link)); }
+    /* Weight keeps recommendations and vinyl distinguishable without relying on colour alone. */
+    .text-recommended {
+      color: hsl(var(--link));
+      font-weight: 600;
+    }
 
   /* Lead paragraph: the intro blurb on detail pages, matched to the
      homepage's opening voice. */
