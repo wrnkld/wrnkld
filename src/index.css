@@ -72,7 +72,7 @@
     --sankey-automatic: 40 19.4% 35%;
   }
   :root[data-theme="green"] {
-    --background: 118 20% 91.5%;
+    --background: 100 17.647059% 93.333333%; /* #EDF1EB */
     --foreground: 152 30% 15%;
     --surface: 118 18% 95.5%;
     --muted: 120 16% 87.5%;
