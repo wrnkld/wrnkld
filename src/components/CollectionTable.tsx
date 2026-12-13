@@ -41,7 +41,17 @@ export function CollectionTable<T extends Row>({
 
   return (
     <div className="full-bleed overflow-hidden table-gutter">
-      <Table className="w-full">
+      <Table className="w-full table-fixed">
+        <colgroup>
+          {columns.map((column, index) => (
+            <col
+              key={column.key}
+              className={column.hiddenOnMobile
+                ? "hidden md:table-column md:w-32"
+                : index === 0 ? "w-[40%] md:w-[35%]" : undefined}
+            />
+          ))}
+        </colgroup>
         <TableHeader>
           <TableRow className="border-b border-border/70 hover:bg-transparent">
             {columns.map((column) => (
