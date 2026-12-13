@@ -134,7 +134,7 @@ export default function Index() {
       <Band headline="Things I've built">
         <div className="-mx-5 sm:-mx-10 border-t border-border/70">
           <ProjectRow
-            title="StudyDrop"
+            title="studydrop"
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
             image={studyDropScreen}
