@@ -109,10 +109,6 @@ export default function MonteCarlo() {
         <img src={mcdIntegrations} alt="Monte Carlo add integration page showing integration categories and popular connections" className="w-full h-auto border border-border/40" />
       </div>
 
-      <div className="full-bleed">
-        <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
-      </div>
-
       <h2 className="heading-project">Design engineer</h2>
       <p className="text-body">
         Contributed directly to the production frontend through AI-assisted development, with more than 300 closed pull requests spanning AI workflows, product features, design systems, accessibility, and UX improvements.
@@ -157,6 +153,10 @@ export default function MonteCarlo() {
             ))}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="full-bleed">
+        <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
       </div>
 
       <h2 className="heading-project">Design system for agents</h2>
