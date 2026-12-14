@@ -8,10 +8,6 @@ import { WORDS } from "@/content/words";
 import { Row } from "@/components/Row";
 import { HoverPreview } from "@/components/HoverPreview";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import monteCarloScreen from "@/assets/montecarlo/mcd-writes.png";
-import taniumScreen from "@/assets/tanium/tanium-asset-vendor.png";
-import studyDropScreen from "@/assets/projects/studydrop.png";
-import sleevesScreen from "@/assets/projects/sleeves.png";
 import {
   Table,
   TableBody,
@@ -87,13 +83,13 @@ const FEATURED = [
   {
     company: "Monte Carlo AI",
     to: "/work/montecarlo",
-    image: monteCarloScreen,
+    image: "/hover-previews/monte-carlo.png",
     blurb: "Agent trust platform. Founding designer, now Head of Design.",
   },
   {
     company: "Tanium",
     to: "/work/tanium",
-    image: taniumScreen,
+    image: "/hover-previews/tanium.png",
     blurb:
       "Enterprise cybersecurity. Senior IC across five products.",
   },
@@ -138,13 +134,13 @@ export default function Index() {
             title="studydrop"
             blurb="A simpler way to do UX research."
             href="https://studydrop.app"
-            image={studyDropScreen}
+            image="/hover-previews/studydrop.png"
           />
           <ProjectRow
             title="Sleeves"
             blurb="Track records, make lists, and follow friends."
             href="https://sleeves.app"
-            image={sleevesScreen}
+            image="/hover-previews/sleeves.png"
           />
         </div>
       </Band>

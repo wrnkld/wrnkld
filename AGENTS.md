@@ -6,8 +6,7 @@
 - Keep case-study Sankey datasets separate from the reusable d3-sankey SVG renderer so customer counts can be tested without rendering a page.
 - Keep confirmed full-research summary totals separate from the partial research matrix and representative rows so presentation changes cannot alter reported totals.
 - Keep PR count provenance in the PR dataset (illustrative flags) without inventing GitHub identifiers; identifiers and counts come from the user's research screenshot.
-- Homepage case-study features reuse existing case-study screenshots rather than duplicate media, keeping previews consistent with the linked work.
-- Import standalone project preview PNGs from src/assets/projects so they ship on any deployment; do not retain unused hosted pointers.
+- Serve all four homepage hover previews as unmodified PNGs from public/hover-previews via direct absolute URLs; do not use bundled imports, hosted pointers, or image-processing services.
 - Keep optional homepage section dates separate from heading text and allow their shared heading row to wrap, preserving semantic hierarchy on narrow screens.
 - Typography roles (page title 500, section heading muted, `.text-body`, `.text-meta`) plus sizes come from shared `.heading-title`, `.heading-intro`, `.heading-section`, `.heading-project`, and `.company-name` classes in index.css, keeping the hierarchy changeable in one place.
 - Detail-page prose uses the full standard container (no extra max-width); `DetailLayout caseStudy` only widens xl media bleed; Experience/Books/Records keep the default layout.
