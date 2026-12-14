@@ -3,6 +3,7 @@ import { DetailLayout } from "@/components/DetailLayout";
 import { CollectionTable, type Column } from "@/components/CollectionTable";
 import { CollectionSearch } from "@/components/CollectionSearch";
 import { books } from "@/data/books";
+import { COLLECTION_RECENCY_SORT } from "@/lib/collectionRecency";
 
 type Book = (typeof books)[number];
 
@@ -57,7 +58,7 @@ export default function Books() {
       <CollectionTable
         items={filtered}
         columns={columns}
-        initialSort={{ key: "id", direction: "desc" }}
+        initialSort={COLLECTION_RECENCY_SORT}
       />
 
       {filtered.length === 0 && (

@@ -4,6 +4,7 @@ import { CollectionTable, type Column } from "@/components/CollectionTable";
 import { CollectionSearch } from "@/components/CollectionSearch";
 import { records } from "@/data/records";
 import { selectRecords } from "@/data/recordSelection";
+import { COLLECTION_RECENCY_SORT } from "@/lib/collectionRecency";
 
 type Record = (typeof records)[number];
 
@@ -44,7 +45,7 @@ export default function Records() {
       <CollectionTable
         items={filtered}
         columns={columns}
-        initialSort={{ key: "id", direction: "desc" }}
+        initialSort={COLLECTION_RECENCY_SORT}
         isHighlighted={(record) => Boolean(record.vinyl)}
       />
 

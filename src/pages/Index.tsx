@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { books } from "@/data/books";
 import { records } from "@/data/records";
+import { selectNewest } from "@/lib/collectionRecency";
 import { experience } from "@/data/experience";
 import { WORDS } from "@/content/words";
 import { Row } from "@/components/Row";
@@ -103,8 +104,8 @@ const FEATURED = [
 /* ---------- page ---------- */
 
 export default function Index() {
-  const recentBooks = [...books].sort((a, b) => b.id - a.id).slice(0, 3);
-  const recentRecords = [...records].sort((a, b) => b.id - a.id).slice(0, 3);
+  const recentBooks = selectNewest(books, 3);
+  const recentRecords = selectNewest(records, 3);
 
   return (
     <div className="homepage relative z-10 min-h-screen text-foreground">
