@@ -100,15 +100,6 @@ export default function MonteCarlo() {
         <img src={mcdWrite} alt="Monte Carlo write query detail with observability agent explaining performance" className="w-full h-auto border border-border/40" />
       </div>
 
-      <h2 className="heading-project">Integrations</h2>
-      <p className="text-body">
-        Designed a unified framework for connecting data warehouses, orchestration tools, repositories, BI platforms, and incident-response systems.
-      </p>
-
-      <div className="full-bleed">
-        <img src={mcdIntegrations} alt="Monte Carlo add integration page showing integration categories and popular connections" className="w-full h-auto border border-border/40" />
-      </div>
-
       <h2 className="heading-project">Design engineer</h2>
       <p className="text-body">
         Contributed directly to the production frontend through AI-assisted development, with more than 300 closed pull requests spanning AI workflows, product features, design systems, accessibility, and UX improvements.
@@ -155,10 +146,6 @@ export default function MonteCarlo() {
         </Table>
       </div>
 
-      <div className="full-bleed">
-        <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
-      </div>
-
       <h2 className="heading-project">Design system for agents</h2>
       <p className="text-body">
         Translated our design system into structured Markdown guidance for AI coding agents, defining component usage, interaction rules, and implementation constraints so AI-generated interfaces follow established product patterns.
@@ -168,6 +155,19 @@ export default function MonteCarlo() {
         {AGENT_DOCS.map((doc) => (
           <AgentDocRow key={doc.title} title={doc.title} body={doc.body} />
         ))}
+      </div>
+
+      <h2 className="heading-project">Integrations</h2>
+      <p className="text-body">
+        Designed a unified framework for connecting data warehouses, orchestration tools, repositories, BI platforms, and incident-response systems.
+      </p>
+
+      <div className="full-bleed">
+        <img src={mcdIntegrations} alt="Monte Carlo add integration page showing integration categories and popular connections" className="w-full h-auto border border-border/40" />
+      </div>
+
+      <div className="full-bleed">
+        <img src={mcdJob} alt="Monte Carlo job performance view showing run time trends and failure tracking for dbt jobs" className="w-full h-auto border border-border/40" />
       </div>
 
       <h2 className="heading-project">Customer advisory board</h2>
