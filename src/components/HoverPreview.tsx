@@ -73,10 +73,10 @@ export function HoverPreview({
             aria-hidden
             className="pointer-events-none fixed z-20 w-96 aspect-[8/5] object-cover object-left-top rounded-lg border border-border/40 bg-background shadow-hover-preview"
             style={position}
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.12, ease: "easeOut" }}
           />
         )}
       </AnimatePresence>, document.body)}
