@@ -6,7 +6,7 @@ import { selectNewest } from "@/lib/collectionRecency";
 import { experience } from "@/data/experience";
 import { WORDS } from "@/content/words";
 import { Row } from "@/components/Row";
-import { HoverPreview } from "@/components/HoverPreview";
+import { HoverPreview, HoverPreviewProvider } from "@/components/HoverPreview";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import {
   Table,
@@ -104,6 +104,7 @@ export default function Index() {
   const recentRecords = selectNewest(records, 3);
 
   return (
+    <HoverPreviewProvider>
     <div className="homepage relative z-10 min-h-screen text-foreground">
       {/* header */}
       <div className="pt-16 sm:pt-24">
@@ -212,6 +213,7 @@ export default function Index() {
         </div>
       </div>
     </div>
+    </HoverPreviewProvider>
   );
 }
 
